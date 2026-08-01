@@ -5,6 +5,7 @@
 
 import { isMacintosh } from '../../../../base/common/platform.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ICommandHandler } from '../../../../platform/commands/common/commands.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
@@ -32,7 +33,7 @@ registerAction2(class ToggleQueryDetailsAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ToggleQueryDetailsActionId,
-			title: nls.localize2('ToggleQueryDetailsAction.label', "Toggle Query Details"),
+			title: branding.isAnagu ? nls.localize2('anagu.toggleQueryDetails', "Alternar Detalhes da Pesquisa") : nls.localize2('ToggleQueryDetailsAction.label', "Toggle Query Details"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -57,7 +58,7 @@ registerAction2(class CloseReplaceAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.CloseReplaceWidgetActionId,
-			title: nls.localize2('CloseReplaceWidget.label', "Close Replace Widget"),
+			title: branding.isAnagu ? nls.localize2('anagu.closeReplaceWidget', "Fechar Campo de Substituição") : nls.localize2('CloseReplaceWidget.label', "Close Replace Widget"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -84,7 +85,7 @@ registerAction2(class ToggleCaseSensitiveCommandAction extends Action2 {
 
 		super({
 			id: Constants.SearchCommandIds.ToggleCaseSensitiveCommandId,
-			title: nls.localize2('ToggleCaseSensitiveCommandId.label', "Toggle Case Sensitive"),
+			title: branding.isAnagu ? nls.localize2('anagu.toggleCaseSensitive', "Diferenciar Maiúsculas e Minúsculas") : nls.localize2('ToggleCaseSensitiveCommandId.label', "Toggle Case Sensitive"),
 			category,
 			keybinding: Object.assign({
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -104,7 +105,7 @@ registerAction2(class ToggleWholeWordCommandAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ToggleWholeWordCommandId,
-			title: nls.localize2('ToggleWholeWordCommandId.label', "Toggle Whole Word"),
+			title: branding.isAnagu ? nls.localize2('anagu.toggleWholeWord', "Corresponder Palavra Inteira") : nls.localize2('ToggleWholeWordCommandId.label', "Toggle Whole Word"),
 			keybinding: Object.assign({
 				weight: KeybindingWeight.WorkbenchContrib,
 				when: Constants.SearchContext.SearchViewFocusedKey,
@@ -122,7 +123,7 @@ registerAction2(class ToggleRegexCommandAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ToggleRegexCommandId,
-			title: nls.localize2('ToggleRegexCommandId.label', "Toggle Regex"),
+			title: branding.isAnagu ? nls.localize2('anagu.toggleRegex', "Usar Expressão Regular") : nls.localize2('ToggleRegexCommandId.label', "Toggle Regex"),
 			keybinding: Object.assign({
 				weight: KeybindingWeight.WorkbenchContrib,
 				when: Constants.SearchContext.SearchViewFocusedKey,
@@ -140,7 +141,7 @@ registerAction2(class TogglePreserveCaseAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.TogglePreserveCaseId,
-			title: nls.localize2('TogglePreserveCaseId.label', "Toggle Preserve Case"),
+			title: branding.isAnagu ? nls.localize2('anagu.togglePreserveCase', "Preservar Maiúsculas e Minúsculas") : nls.localize2('TogglePreserveCaseId.label', "Toggle Preserve Case"),
 			keybinding: Object.assign({
 				weight: KeybindingWeight.WorkbenchContrib,
 				when: Constants.SearchContext.SearchViewFocusedKey,
@@ -160,7 +161,7 @@ registerAction2(class OpenMatchAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.OpenMatch,
-			title: nls.localize2('OpenMatch.label', "Open Match"),
+			title: branding.isAnagu ? nls.localize2('anagu.openMatch', "Abrir Correspondência") : nls.localize2('OpenMatch.label', "Open Match"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -193,7 +194,7 @@ registerAction2(class OpenMatchToSideAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.OpenMatchToSide,
-			title: nls.localize2('OpenMatchToSide.label', "Open Match To Side"),
+			title: branding.isAnagu ? nls.localize2('anagu.openMatchToSide', "Abrir Correspondência ao Lado") : nls.localize2('OpenMatchToSide.label', "Open Match To Side"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -218,7 +219,7 @@ registerAction2(class AddCursorsAtSearchResultsAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.AddCursorsAtSearchResults,
-			title: nls.localize2('AddCursorsAtSearchResults.label', "Add Cursors at Search Results"),
+			title: branding.isAnagu ? nls.localize2('anagu.addCursorsAtSearchResults', "Adicionar Cursores aos Resultados da Pesquisa") : nls.localize2('AddCursorsAtSearchResults.label', "Add Cursors at Search Results"),
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
 				when: ContextKeyExpr.and(Constants.SearchContext.SearchViewVisibleKey, Constants.SearchContext.FileMatchOrMatchFocusKey),
@@ -243,7 +244,7 @@ registerAction2(class FocusNextInputAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FocusNextInputActionId,
-			title: nls.localize2('FocusNextInputAction.label', "Focus Next Input"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusNextSearchInput', "Focar Próximo Campo") : nls.localize2('FocusNextInputAction.label', "Focus Next Input"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -272,7 +273,7 @@ registerAction2(class FocusPreviousInputAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FocusPreviousInputActionId,
-			title: nls.localize2('FocusPreviousInputAction.label', "Focus Previous Input"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusPreviousSearchInput', "Focar Campo Anterior") : nls.localize2('FocusPreviousInputAction.label', "Focus Previous Input"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -301,7 +302,7 @@ registerAction2(class FocusSearchFromResultsAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FocusSearchFromResults,
-			title: nls.localize2('FocusSearchFromResults.label', "Focus Search From Results"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusSearchFromResults', "Focar Pesquisa a partir dos Resultados") : nls.localize2('FocusSearchFromResults.label', "Focus Search From Results"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -323,7 +324,7 @@ registerAction2(class ToggleSearchOnTypeAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ToggleSearchOnTypeActionId,
-			title: nls.localize2('toggleTabs', "Toggle Search on Type"),
+			title: branding.isAnagu ? nls.localize2('anagu.toggleSearchOnType', "Alternar Pesquisa ao Digitar") : nls.localize2('toggleTabs', "Toggle Search on Type"),
 			category,
 		});
 
@@ -342,7 +343,7 @@ registerAction2(class FocusSearchListCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.FocusSearchListCommandID,
-			title: nls.localize2('focusSearchListCommandLabel', "Focus List"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusSearchList', "Focar Lista") : nls.localize2('focusSearchListCommandLabel', "Focus List"),
 			category,
 			f1: true
 		});
@@ -357,7 +358,7 @@ registerAction2(class FocusNextSearchResultAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FocusNextSearchResultActionId,
-			title: nls.localize2('FocusNextSearchResult.label', "Focus Next Search Result"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusNextSearchResult', "Focar Próximo Resultado da Pesquisa") : nls.localize2('FocusNextSearchResult.label', "Focus Next Search Result"),
 			keybinding: [{
 				primary: KeyCode.F4,
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -377,7 +378,7 @@ registerAction2(class FocusPreviousSearchResultAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FocusPreviousSearchResultActionId,
-			title: nls.localize2('FocusPreviousSearchResult.label', "Focus Previous Search Result"),
+			title: branding.isAnagu ? nls.localize2('anagu.focusPreviousSearchResult', "Focar Resultado Anterior da Pesquisa") : nls.localize2('FocusPreviousSearchResult.label', "Focus Previous Search Result"),
 			keybinding: [{
 				primary: KeyMod.Shift | KeyCode.F4,
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -397,7 +398,7 @@ registerAction2(class ReplaceInFilesAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ReplaceInFilesActionId,
-			title: nls.localize2('replaceInFiles', "Replace in Files"),
+			title: branding.isAnagu ? nls.localize2('anagu.replaceInFiles', "Substituir em Arquivos") : nls.localize2('replaceInFiles', "Replace in Files"),
 			keybinding: [{
 				primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.KeyH,
 				weight: KeybindingWeight.WorkbenchContrib,

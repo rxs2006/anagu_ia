@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ICommandHandler } from '../../../../platform/commands/common/commands.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { WorkbenchCompressibleAsyncDataTree, WorkbenchListFocusContextKey } from '../../../../platform/list/browser/listService.js';
@@ -27,7 +28,7 @@ registerAction2(class ClearSearchHistoryCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ClearSearchHistoryCommandId,
-			title: nls.localize2('clearSearchHistoryLabel', "Clear Search History"),
+			title: branding.isAnagu ? nls.localize2('anagu.clearSearchHistoryLabel', "Limpar Histórico de Pesquisa") : nls.localize2('clearSearchHistoryLabel', "Clear Search History"),
 			category,
 			f1: true
 		});
@@ -43,7 +44,7 @@ registerAction2(class CancelSearchAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.CancelSearchActionId,
-			title: nls.localize2('CancelSearchAction.label', "Cancel Search"),
+			title: branding.isAnagu ? nls.localize2('anagu.cancelSearch', "Cancelar Pesquisa") : nls.localize2('CancelSearchAction.label', "Cancel Search"),
 			icon: searchStopIcon,
 			category,
 			f1: true,
@@ -70,7 +71,7 @@ registerAction2(class RefreshAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.RefreshSearchResultsActionId,
-			title: nls.localize2('RefreshAction.label', "Refresh"),
+			title: branding.isAnagu ? nls.localize2('anagu.refreshSearch', "Atualizar") : nls.localize2('RefreshAction.label', "Refresh"),
 			icon: searchRefreshIcon,
 			precondition: Constants.SearchContext.ViewHasSearchPatternKey,
 			category,
@@ -92,7 +93,7 @@ registerAction2(class CollapseDeepestExpandedLevelAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.CollapseSearchResultsActionId,
-			title: nls.localize2('CollapseDeepestExpandedLevelAction.label', "Collapse All"),
+			title: branding.isAnagu ? nls.localize2('anagu.collapseAllSearch', "Recolher Tudo") : nls.localize2('CollapseDeepestExpandedLevelAction.label', "Collapse All"),
 			category,
 			icon: searchCollapseAllIcon,
 			f1: true,
@@ -114,7 +115,7 @@ registerAction2(class ExpandAllAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ExpandSearchResultsActionId,
-			title: nls.localize2('ExpandAllAction.label', "Expand All"),
+			title: branding.isAnagu ? nls.localize2('anagu.expandAllSearch', "Expandir Tudo") : nls.localize2('ExpandAllAction.label', "Expand All"),
 			category,
 			icon: searchExpandAllIcon,
 			f1: true,
@@ -136,7 +137,7 @@ registerAction2(class ClearSearchResultsAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ClearSearchResultsActionId,
-			title: nls.localize2('ClearSearchResultsAction.label', "Clear Search Results"),
+			title: branding.isAnagu ? nls.localize2('anagu.clearSearchResults', "Limpar Resultados da Pesquisa") : nls.localize2('ClearSearchResultsAction.label', "Clear Search Results"),
 			category,
 			icon: searchClearIcon,
 			f1: true,
@@ -159,7 +160,7 @@ registerAction2(class ViewAsTreeAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ViewAsTreeActionId,
-			title: nls.localize2('ViewAsTreeAction.label', "View as Tree"),
+			title: branding.isAnagu ? nls.localize2('anagu.viewSearchAsTree', "Exibir como Árvore") : nls.localize2('ViewAsTreeAction.label', "View as Tree"),
 			category,
 			icon: searchShowAsList,
 			f1: true,
@@ -184,7 +185,7 @@ registerAction2(class ViewAsListAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ViewAsListActionId,
-			title: nls.localize2('ViewAsListAction.label', "View as List"),
+			title: branding.isAnagu ? nls.localize2('anagu.viewSearchAsList', "Exibir como Lista") : nls.localize2('ViewAsListAction.label', "View as List"),
 			category,
 			icon: searchShowAsTree,
 			f1: true,
@@ -209,7 +210,7 @@ registerAction2(class SearchWithAIAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.SearchWithAIActionId,
-			title: nls.localize2('SearchWithAIAction.label', "Search with AI"),
+			title: branding.isAnagu ? nls.localize2('anagu.searchWithAI', "Pesquisar com IA") : nls.localize2('SearchWithAIAction.label', "Search with AI"),
 			category,
 			f1: true,
 			precondition: Constants.SearchContext.hasAIResultProvider,

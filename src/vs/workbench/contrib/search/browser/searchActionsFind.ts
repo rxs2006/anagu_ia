@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 import { dirname } from '../../../../base/common/resources.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ICommandService } from '../../../../platform/commands/common/commands.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
@@ -37,7 +38,7 @@ registerAction2(class RestrictSearchToFolderAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.RestrictSearchToFolderId,
-			title: nls.localize2('restrictResultsToFolder', "Restrict Search to Folder"),
+			title: branding.isAnagu ? nls.localize2('anagu.restrictResultsToFolder', "Restringir Pesquisa à Pasta") : nls.localize2('restrictResultsToFolder', "Restrict Search to Folder"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -65,7 +66,7 @@ registerAction2(class ExpandSelectedTreeCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ExpandRecursivelyCommandId,
-			title: nls.localize('search.expandRecursively', "Expand Recursively"),
+			title: branding.isAnagu ? nls.localize('anagu.search.expandRecursively', "Expandir Recursivamente") : nls.localize('search.expandRecursively', "Expand Recursively"),
 			category,
 			menu: [{
 				id: MenuId.SearchContext,
@@ -88,7 +89,7 @@ registerAction2(class ExcludeFolderFromSearchAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ExcludeFolderFromSearchId,
-			title: nls.localize2('excludeFolderFromSearch', "Exclude Folder from Search"),
+			title: branding.isAnagu ? nls.localize2('anagu.excludeFolderFromSearch', "Excluir Pasta da Pesquisa") : nls.localize2('excludeFolderFromSearch', "Exclude Folder from Search"),
 			category,
 			menu: [
 				{
@@ -109,7 +110,7 @@ registerAction2(class ExcludeFileTypeFromSearchAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.ExcludeFileTypeFromSearchId,
-			title: nls.localize2('excludeFileTypeFromSearch', "Exclude File Type from Search"),
+			title: branding.isAnagu ? nls.localize2('anagu.excludeFileTypeFromSearch', "Excluir Tipo de Arquivo da Pesquisa") : nls.localize2('excludeFileTypeFromSearch', "Exclude File Type from Search"),
 			category,
 			menu: [
 				{
@@ -130,7 +131,7 @@ registerAction2(class IncludeFileTypeInSearchAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.IncludeFileTypeInSearchId,
-			title: nls.localize2('includeFileTypeInSearch', "Include File Type from Search"),
+			title: branding.isAnagu ? nls.localize2('anagu.includeFileTypeInSearch', "Incluir Tipo de Arquivo na Pesquisa") : nls.localize2('includeFileTypeInSearch', "Include File Type from Search"),
 			category,
 			menu: [
 				{
@@ -153,7 +154,7 @@ registerAction2(class RevealInSideBarForSearchResultsAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.RevealInSideBarForSearchResults,
-			title: nls.localize2('revealInSideBar', "Reveal in Explorer View"),
+			title: branding.isAnagu ? nls.localize2('anagu.revealInSideBar', "Revelar em Projetos") : nls.localize2('revealInSideBar', "Reveal in Explorer View"),
 			category,
 			menu: [{
 				id: MenuId.SearchContext,
@@ -207,14 +208,14 @@ registerAction2(class FindInFilesAction extends Action2 {
 		super({
 			id: Constants.SearchCommandIds.FindInFilesActionId,
 			title: {
-				...nls.localize2('findInFiles', "Find in Files"),
-				mnemonicTitle: nls.localize({ key: 'miFindInFiles', comment: ['&& denotes a mnemonic'] }, "Find &&in Files"),
+				...(branding.isAnagu ? nls.localize2('anagu.findInFiles', "Localizar em Arquivos") : nls.localize2('findInFiles', "Find in Files")),
+				mnemonicTitle: branding.isAnagu ? nls.localize({ key: 'anagu.miFindInFiles', comment: ['&& denotes a mnemonic'] }, "Localizar em &&Arquivos") : nls.localize({ key: 'miFindInFiles', comment: ['&& denotes a mnemonic'] }, "Find &&in Files"),
 			},
 			metadata: {
-				description: nls.localize('findInFiles.description', "Open a workspace search"),
+				description: branding.isAnagu ? nls.localize('anagu.findInFiles.description', "Abre uma pesquisa no projeto") : nls.localize('findInFiles.description', "Open a workspace search"),
 				args: [
 					{
-						name: nls.localize('findInFiles.args', "A set of options for the search"),
+						name: branding.isAnagu ? nls.localize('anagu.findInFiles.args', "Conjunto de opções da pesquisa") : nls.localize('findInFiles.args', "A set of options for the search"),
 						schema: {
 							type: 'object',
 							properties: {
@@ -262,7 +263,7 @@ registerAction2(class FindInFolderAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FindInFolderId,
-			title: nls.localize2('findInFolder', "Find in Folder..."),
+			title: branding.isAnagu ? nls.localize2('anagu.findInFolder', "Localizar na Pasta...") : nls.localize2('findInFolder', "Find in Folder..."),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -289,7 +290,7 @@ registerAction2(class FindInWorkspaceAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.FindInWorkspaceId,
-			title: nls.localize2('findInWorkspace', "Find in Workspace..."),
+			title: branding.isAnagu ? nls.localize2('anagu.findInWorkspace', "Localizar no Projeto...") : nls.localize2('findInWorkspace', "Find in Workspace..."),
 			category,
 			menu: [
 				{

@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import * as Constants from '../common/constants.js';
 import { Action2, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
@@ -15,7 +16,7 @@ import { IQuickInputService } from '../../../../platform/quickinput/common/quick
 registerAction2(class ShowAllSymbolsAction extends Action2 {
 
 	static readonly ID = 'workbench.action.showAllSymbols';
-	static readonly LABEL = nls.localize('showTriggerActions', "Go to Symbol in Workspace...");
+	static readonly LABEL = branding.isAnagu ? nls.localize('anagu.showTriggerActions', "Ir para Símbolo no Projeto...") : nls.localize('showTriggerActions', "Go to Symbol in Workspace...");
 	static readonly ALL_SYMBOLS_PREFIX = '#';
 
 	constructor(
@@ -23,8 +24,8 @@ registerAction2(class ShowAllSymbolsAction extends Action2 {
 		super({
 			id: Constants.SearchCommandIds.ShowAllSymbolsActionId,
 			title: {
-				...nls.localize2('showTriggerActions', "Go to Symbol in Workspace..."),
-				mnemonicTitle: nls.localize({ key: 'miGotoSymbolInWorkspace', comment: ['&& denotes a mnemonic'] }, "Go to Symbol in &&Workspace..."),
+				...(branding.isAnagu ? nls.localize2('anagu.showTriggerActions', "Ir para Símbolo no Projeto...") : nls.localize2('showTriggerActions', "Go to Symbol in Workspace...")),
+				mnemonicTitle: branding.isAnagu ? nls.localize({ key: 'anagu.miGotoSymbolInWorkspace', comment: ['&& denotes a mnemonic'] }, "Ir para Símbolo no &&Projeto...") : nls.localize({ key: 'miGotoSymbolInWorkspace', comment: ['&& denotes a mnemonic'] }, "Go to Symbol in &&Workspace..."),
 			},
 			f1: true,
 			keybinding: {

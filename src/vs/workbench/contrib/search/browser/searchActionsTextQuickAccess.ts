@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import * as Constants from '../common/constants.js';
 import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
@@ -21,7 +22,7 @@ registerAction2(class TextSearchQuickAccessAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.QuickTextSearchActionId,
-			title: nls.localize2('quickTextSearch', "Quick Search"),
+			title: branding.isAnagu ? nls.localize2('anagu.quickTextSearch', "Pesquisa Rápida") : nls.localize2('quickTextSearch', "Quick Search"),
 			category,
 			f1: true
 		});

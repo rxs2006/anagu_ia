@@ -3,6 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IClipboardService } from '../../../../platform/clipboard/common/clipboardService.js';
 import { ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { ILabelService } from '../../../../platform/label/common/label.js';
@@ -23,7 +24,7 @@ registerAction2(class CopyMatchCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.CopyMatchCommandId,
-			title: nls.localize2('copyMatchLabel', "Copy"),
+			title: branding.isAnagu ? nls.localize2('anagu.copyMatch', "Copiar") : nls.localize2('copyMatchLabel', "Copy"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -51,7 +52,7 @@ registerAction2(class CopyPathCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.CopyPathCommandId,
-			title: nls.localize2('copyPathLabel', "Copy Path"),
+			title: branding.isAnagu ? nls.localize2('anagu.copySearchPath', "Copiar Caminho") : nls.localize2('copyPathLabel', "Copy Path"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -82,7 +83,7 @@ registerAction2(class CopyAllCommandAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.CopyAllCommandId,
-			title: nls.localize2('copyAllLabel', "Copy All"),
+			title: branding.isAnagu ? nls.localize2('anagu.copyAllSearch', "Copiar Tudo") : nls.localize2('copyAllLabel', "Copy All"),
 			category,
 			menu: [{
 				id: MenuId.SearchContext,
@@ -103,7 +104,7 @@ registerAction2(class GetSearchResultsAction extends Action2 {
 	constructor() {
 		super({
 			id: Constants.SearchCommandIds.GetSearchResultsActionId,
-			title: nls.localize2('getSearchResultsLabel', "Get Search Results"),
+			title: branding.isAnagu ? nls.localize2('anagu.getSearchResults', "Obter Resultados da Pesquisa") : nls.localize2('getSearchResultsLabel', "Get Search Results"),
 			category,
 			f1: false
 		});

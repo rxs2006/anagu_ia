@@ -6,6 +6,7 @@
 import './media/actions.css';
 
 import { localize, localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { IKeybindingService } from '../../../platform/keybinding/common/keybinding.js';
 import { DomEmitter } from '../../../base/browser/event.js';
 import { Color } from '../../../base/common/color.js';
@@ -61,7 +62,7 @@ class InspectContextKeysAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.inspectContextKeys',
-			title: localize2('inspect context keys', 'Inspect Context Keys'),
+			title: branding.isAnagu ? localize2('anagu.inspectContextKeys','Inspecionar Chaves de Contexto') : localize2('inspect context keys','Inspect Context Keys'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -127,7 +128,7 @@ class ToggleScreencastModeAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.toggleScreencastMode',
-			title: localize2('toggle screencast mode', 'Toggle Screencast Mode'),
+			title: branding.isAnagu ? localize2('anagu.toggleScreencast','Alternar Modo Screencast') : localize2('toggle screencast mode','Toggle Screencast Mode'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -425,7 +426,7 @@ class LogStorageAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.logStorage',
-			title: localize2({ key: 'logStorage', comment: ['A developer only action to log the contents of the storage for the current window.'] }, "Log Storage Database Contents"),
+			title: branding.isAnagu ? localize2('anagu.logStorage','Registrar Conteúdo do Banco de Dados de Armazenamento') : localize2({ key: 'logStorage', comment: ['A developer only action to log the contents of the storage for the current window.'] }, 'Log Storage Database Contents'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -446,7 +447,7 @@ class LogWorkingCopiesAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.logWorkingCopies',
-			title: localize2({ key: 'logWorkingCopies', comment: ['A developer only action to log the working copies that exist.'] }, "Log Working Copies"),
+			title: branding.isAnagu ? localize2('anagu.logWorkingCopies','Registrar Cópias de Trabalho') : localize2({ key: 'logWorkingCopies', comment: ['A developer only action to log the working copies that exist.'] }, 'Log Working Copies'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -486,7 +487,7 @@ class RemoveLargeStorageEntriesAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.removeLargeStorageDatabaseEntries',
-			title: localize2('removeLargeStorageDatabaseEntries', 'Remove Large Storage Database Entries...'),
+			title: branding.isAnagu ? localize2('anagu.removeLargeStorage','Remover Grandes Entradas do Banco de Armazenamento...') : localize2('removeLargeStorageDatabaseEntries','Remove Large Storage Database Entries...'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -724,7 +725,7 @@ class PolicyDiagnosticsAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.showPolicyDiagnostics',
-			title: localize2('policyDiagnostics', 'Policy Diagnostics'),
+			title: branding.isAnagu ? localize2('anagu.policyDiagnostics','Diagnóstico de Políticas') : localize2('policyDiagnostics','Policy Diagnostics'),
 			category: Categories.Developer,
 			f1: true
 		});
@@ -1247,7 +1248,7 @@ class SyncAccountPolicyAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.syncAccountPolicy',
-			title: localize2('syncAccountPolicy', 'Sync Account Policy'),
+			title: branding.isAnagu ? localize2('anagu.syncAccountPolicy','Sincronizar Política da Conta') : localize2('syncAccountPolicy','Sync Account Policy'),
 			category: Categories.Developer,
 			f1: true
 		});

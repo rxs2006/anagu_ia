@@ -1,0 +1,363 @@
+--- a/src/vs/workbench/contrib/terminal/browser/terminalMenus.ts
++++ b/src/vs/workbench/contrib/terminal/browser/terminalMenus.ts
+@@ -7,6 +7,7 @@
+ import { Codicon } from '../../../../base/common/codicons.js';
+ import { Schemas } from '../../../../base/common/network.js';
+ import { localize, localize2 } from '../../../../nls.js';
++import { branding } from '../../../../anagu/common/branding.js';
+ import { IMenu, MenuId, MenuRegistry } from '../../../../platform/actions/common/actions.js';
+ import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
+ import { IExtensionTerminalProfile, ITerminalProfile, TerminalLocation, TerminalSettingId } from '../../../../platform/terminal/common/terminal.js';
+@@ -47,7 +48,7 @@
+ 					group: TerminalMenuBarGroup.Create,
+ 					command: {
+ 						id: TerminalCommandId.New,
+-						title: localize({ key: 'miNewTerminal', comment: ['&& denotes a mnemonic'] }, "&&New Terminal")
++						title: branding.isAnagu ? localize({ key: 'anagu.miNewTerminal', comment:['&& denotes a mnemonic'] }, "&&Novo Terminal") : localize({ key: 'miNewTerminal', comment:['&& denotes a mnemonic'] }, "&&New Terminal")
+ 					},
+ 					order: 1
+ 				}
+@@ -58,7 +59,7 @@
+ 					group: TerminalMenuBarGroup.Create,
+ 					command: {
+ 						id: TerminalCommandId.NewInNewWindow,
+-						title: localize({ key: 'miNewInNewWindow', comment: ['&& denotes a mnemonic'] }, "New Terminal &&Window"),
++						title: branding.isAnagu ? localize({ key:'anagu.miNewInNewWindow', comment:['&& denotes a mnemonic'] }, "Nova &&Janela de Terminal") : localize({ key: 'miNewInNewWindow', comment:['&& denotes a mnemonic'] }, "New Terminal &&Window"),
+ 						precondition: ContextKeyExpr.has(TerminalContextKeyStrings.IsOpen)
+ 					},
+ 					order: 2,
+@@ -71,7 +72,7 @@
+ 					group: TerminalMenuBarGroup.Create,
+ 					command: {
+ 						id: TerminalCommandId.Split,
+-						title: localize({ key: 'miSplitTerminal', comment: ['&& denotes a mnemonic'] }, "&&Split Terminal"),
++						title: branding.isAnagu ? localize({ key:'anagu.miSplitTerminal', comment:['&& denotes a mnemonic'] }, "&&Dividir Terminal") : localize({ key: 'miSplitTerminal', comment:['&& denotes a mnemonic'] }, "&&Split Terminal"),
+ 						precondition: ContextKeyExpr.has(TerminalContextKeyStrings.IsOpen)
+ 					},
+ 					order: 2,
+@@ -84,7 +85,7 @@
+ 					group: TerminalMenuBarGroup.Run,
+ 					command: {
+ 						id: TerminalCommandId.RunActiveFile,
+-						title: localize({ key: 'miRunActiveFile', comment: ['&& denotes a mnemonic'] }, "Run &&Active File")
++						title: branding.isAnagu ? localize({ key:'anagu.miRunActiveFile', comment:['&& denotes a mnemonic'] }, "Executar &&Arquivo Ativo") : localize({ key: 'miRunActiveFile', comment:['&& denotes a mnemonic'] }, "Run &&Active File")
+ 					},
+ 					order: 3,
+ 					when: TerminalContextKeys.processSupported
+@@ -96,7 +97,7 @@
+ 					group: TerminalMenuBarGroup.Run,
+ 					command: {
+ 						id: TerminalCommandId.RunSelectedText,
+-						title: localize({ key: 'miRunSelectedText', comment: ['&& denotes a mnemonic'] }, "Run &&Selected Text")
++						title: branding.isAnagu ? localize({ key:'anagu.miRunSelectedText', comment:['&& denotes a mnemonic'] }, "Executar &&Texto Selecionado") : localize({ key: 'miRunSelectedText', comment:['&& denotes a mnemonic'] }, "Run &&Selected Text")
+ 					},
+ 					order: 4,
+ 					when: TerminalContextKeys.processSupported
+@@ -122,7 +123,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.CopySelection,
+-						title: localize('workbench.action.terminal.copySelection.short', "Copy")
++						title: localize('workbench.action.terminal.copySelection.short', branding.isAnagu ? "Copiar" : "Copy")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 1
+@@ -133,7 +134,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.CopySelectionAsHtml,
+-						title: localize('workbench.action.terminal.copySelectionAsHtml', "Copy as HTML")
++						title: localize('workbench.action.terminal.copySelectionAsHtml', branding.isAnagu ? "Copiar como HTML" : "Copy as HTML")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 2
+@@ -144,7 +145,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.Paste,
+-						title: localize('workbench.action.terminal.paste.short', "Paste")
++						title: localize('workbench.action.terminal.paste.short', branding.isAnagu ? "Colar" : "Paste")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 3
+@@ -155,7 +156,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.Clear,
+-						title: localize('workbench.action.terminal.clear', "Clear")
++						title: localize('workbench.action.terminal.clear', branding.isAnagu ? "Limpar" : "Clear")
+ 					},
+ 					group: TerminalContextMenuGroup.Clear,
+ 				}
+@@ -176,7 +177,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.SelectAll,
+-						title: localize('workbench.action.terminal.selectAll', "Select All"),
++						title: localize('workbench.action.terminal.selectAll', branding.isAnagu ? "Selecionar Tudo" : "Select All"),
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 3
+@@ -242,7 +243,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.CopySelection,
+-						title: localize('workbench.action.terminal.copySelection.short', "Copy")
++						title: localize('workbench.action.terminal.copySelection.short', branding.isAnagu ? "Copiar" : "Copy")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 1
+@@ -253,7 +254,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.CopySelectionAsHtml,
+-						title: localize('workbench.action.terminal.copySelectionAsHtml', "Copy as HTML")
++						title: localize('workbench.action.terminal.copySelectionAsHtml', branding.isAnagu ? "Copiar como HTML" : "Copy as HTML")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 2
+@@ -264,7 +265,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.Paste,
+-						title: localize('workbench.action.terminal.paste.short', "Paste")
++						title: localize('workbench.action.terminal.paste.short', branding.isAnagu ? "Colar" : "Paste")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 3
+@@ -275,7 +276,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.Clear,
+-						title: localize('workbench.action.terminal.clear', "Clear")
++						title: localize('workbench.action.terminal.clear', branding.isAnagu ? "Limpar" : "Clear")
+ 					},
+ 					group: TerminalContextMenuGroup.Clear,
+ 				}
+@@ -285,7 +286,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.SelectAll,
+-						title: localize('workbench.action.terminal.selectAll', "Select All"),
++						title: localize('workbench.action.terminal.selectAll', branding.isAnagu ? "Selecionar Tudo" : "Select All"),
+ 					},
+ 					group: TerminalContextMenuGroup.Edit,
+ 					order: 3
+@@ -311,7 +312,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.NewWithProfile,
+-						title: localize('workbench.action.terminal.newWithProfile.short', "New Terminal With Profile...")
++						title: localize('workbench.action.terminal.newWithProfile.short', branding.isAnagu ? "Novo Terminal com Perfil..." : "New Terminal With Profile...")
+ 					},
+ 					group: TerminalContextMenuGroup.Create
+ 				}
+@@ -336,7 +337,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.SelectDefaultProfile,
+-						title: localize2('workbench.action.terminal.selectDefaultProfile', 'Select Default Profile'),
++						title: localize2('workbench.action.terminal.selectDefaultProfile', branding.isAnagu ? 'Selecionar Perfil Padrão' : 'Select Default Profile'),
+ 					},
+ 					group: '3_configure'
+ 				}
+@@ -346,7 +347,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.ConfigureTerminalSettings,
+-						title: localize('workbench.action.terminal.openSettings', "Configure Terminal Settings")
++						title: localize('workbench.action.terminal.openSettings', branding.isAnagu ? "Configurar Terminal" : "Configure Terminal Settings")
+ 					},
+ 					group: '3_configure'
+ 				}
+@@ -356,7 +357,7 @@
+ 				item: {
+ 					command: {
+ 						id: 'workbench.action.tasks.runTask',
+-						title: localize('workbench.action.tasks.runTask', "Run Task...")
++						title: localize('workbench.action.tasks.runTask', branding.isAnagu ? "Executar Tarefa..." : "Run Task...")
+ 					},
+ 					when: TaskExecutionSupportedContext,
+ 					group: '4_tasks',
+@@ -368,7 +369,7 @@
+ 				item: {
+ 					command: {
+ 						id: 'workbench.action.tasks.configureTaskRunner',
+-						title: localize('workbench.action.tasks.configureTaskRunner', "Configure Tasks...")
++						title: localize('workbench.action.tasks.configureTaskRunner', branding.isAnagu ? "Configurar Tarefas..." : "Configure Tasks...")
+ 					},
+ 					when: TaskExecutionSupportedContext,
+ 					group: '4_tasks',
+@@ -385,7 +386,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.SwitchTerminal,
+-						title: localize2('workbench.action.terminal.switchTerminal', 'Switch Terminal')
++						title: localize2('workbench.action.terminal.switchTerminal', branding.isAnagu ? 'Alternar Terminal' : 'Switch Terminal')
+ 					},
+ 					group: 'navigation',
+ 					order: 0,
+@@ -487,7 +488,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.Clear,
+-						title: localize('workbench.action.terminal.clearLong', "Clear Terminal"),
++						title: localize('workbench.action.terminal.clearLong', branding.isAnagu ? "Limpar Terminal" : "Clear Terminal"),
+ 						icon: Codicon.clearAll
+ 					},
+ 					group: 'navigation',
+@@ -501,7 +502,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.RunActiveFile,
+-						title: localize('workbench.action.terminal.runActiveFile', "Run Active File"),
++						title: localize('workbench.action.terminal.runActiveFile', branding.isAnagu ? "Executar Arquivo Ativo" : "Run Active File"),
+ 						icon: Codicon.run
+ 					},
+ 					group: 'navigation',
+@@ -515,7 +516,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.RunSelectedText,
+-						title: localize('workbench.action.terminal.runSelectedText', "Run Selected Text"),
++						title: localize('workbench.action.terminal.runSelectedText', branding.isAnagu ? "Executar Texto Selecionado" : "Run Selected Text"),
+ 						icon: Codicon.selection
+ 					},
+ 					group: 'navigation',
+@@ -529,7 +530,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.StartVoice,
+-						title: localize('workbench.action.terminal.startVoice', "Start Dictation"),
++						title: localize('workbench.action.terminal.startVoice', branding.isAnagu ? "Iniciar Ditado" : "Start Dictation"),
+ 					},
+ 					group: 'navigation',
+ 					order: 9,
+@@ -542,7 +543,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.StopVoice,
+-						title: localize('workbench.action.terminal.stopVoice', "Stop Dictation"),
++						title: localize('workbench.action.terminal.stopVoice', branding.isAnagu ? "Parar Ditado" : "Stop Dictation"),
+ 					},
+ 					group: 'navigation',
+ 					order: 9,
+@@ -593,7 +594,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.RenameActiveTab,
+-						title: localize('workbench.action.terminal.renameInstance', "Rename...")
++						title: localize('workbench.action.terminal.renameInstance', branding.isAnagu ? "Renomear..." : "Rename...")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit
+ 				}
+@@ -603,7 +604,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.ChangeIconActiveTab,
+-						title: localize('workbench.action.terminal.changeIcon', "Change Icon...")
++						title: localize('workbench.action.terminal.changeIcon', branding.isAnagu ? "Alterar Ícone..." : "Change Icon...")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit
+ 				}
+@@ -613,7 +614,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.ChangeColorActiveTab,
+-						title: localize('workbench.action.terminal.changeColor', "Change Color...")
++						title: localize('workbench.action.terminal.changeColor', branding.isAnagu ? "Alterar Cor..." : "Change Color...")
+ 					},
+ 					group: TerminalContextMenuGroup.Edit
+ 				}
+@@ -633,7 +634,7 @@
+ 				item: {
+ 					command: {
+ 						id: TerminalCommandId.JoinActiveTab,
+-						title: localize('workbench.action.terminal.joinInstance', "Join Terminals")
++						title: localize('workbench.action.terminal.joinInstance', branding.isAnagu ? "Unir Terminais" : "Join Terminals")
+ 					},
+ 					when: TerminalContextKeys.tabsSingularSelection.toNegated(),
+ 					group: TerminalContextMenuGroup.Config
+@@ -726,7 +727,7 @@
+ 		MenuRegistry.appendMenuItem(menuId, {
+ 			command: {
+ 				id: TerminalCommandId.Clear,
+-				title: localize('workbench.action.terminal.clearLong', "Clear Terminal"),
++				title: localize('workbench.action.terminal.clearLong', branding.isAnagu ? "Limpar Terminal" : "Clear Terminal"),
+ 				icon: Codicon.clearAll
+ 			},
+ 			group: 'navigation',
+@@ -737,7 +738,7 @@
+ 		MenuRegistry.appendMenuItem(menuId, {
+ 			command: {
+ 				id: TerminalCommandId.RunActiveFile,
+-				title: localize('workbench.action.terminal.runActiveFile', "Run Active File"),
++				title: localize('workbench.action.terminal.runActiveFile', branding.isAnagu ? "Executar Arquivo Ativo" : "Run Active File"),
+ 				icon: Codicon.run
+ 			},
+ 			group: 'navigation',
+@@ -748,7 +749,7 @@
+ 		MenuRegistry.appendMenuItem(menuId, {
+ 			command: {
+ 				id: TerminalCommandId.RunSelectedText,
+-				title: localize('workbench.action.terminal.runSelectedText', "Run Selected Text"),
++				title: localize('workbench.action.terminal.runSelectedText', branding.isAnagu ? "Executar Texto Selecionado" : "Run Selected Text"),
+ 				icon: Codicon.selection
+ 			},
+ 			group: 'navigation',
+@@ -759,7 +760,7 @@
+ 		MenuRegistry.appendMenuItem(menuId, {
+ 			command: {
+ 				id: TerminalCommandId.StartVoice,
+-				title: localize('workbench.action.terminal.startVoiceEditor', "Start Dictation"),
++				title: localize('workbench.action.terminal.startVoiceEditor', branding.isAnagu ? "Iniciar Ditado" : "Start Dictation"),
+ 				icon: Codicon.mic
+ 			},
+ 			group: 'navigation',
+@@ -770,7 +771,7 @@
+ 		MenuRegistry.appendMenuItem(menuId, {
+ 			command: {
+ 				id: TerminalCommandId.StopVoice,
+-				title: localize('workbench.action.terminal.stopVoiceEditor', "Stop Dictation"),
++				title: localize('workbench.action.terminal.stopVoiceEditor', branding.isAnagu ? "Parar Ditado" : "Stop Dictation"),
+ 				icon: Codicon.run
+ 			},
+ 			group: 'navigation',
+@@ -828,13 +829,13 @@
+ 	}
+ 
+ 	if (dropdownActions.length > 0) {
+-		dropdownActions.push(new SubmenuAction('split.profile', localize('split.profile', 'Split Terminal with Profile'), submenuActions));
++		dropdownActions.push(new SubmenuAction('split.profile', localize('split.profile', branding.isAnagu ? 'Dividir Terminal com Perfil' : 'Split Terminal with Profile'), submenuActions));
+ 		dropdownActions.push(new Separator());
+ 	}
+ 	const actions = dropdownMenu.getActions();
+ 	dropdownActions.push(...Separator.join(...actions.map(a => a[1])));
+ 
+-	const dropdownAction = disposableStore.add(new Action('refresh profiles', localize('launchProfile', 'Launch Profile...'), 'codicon-chevron-down', true));
++	const dropdownAction = disposableStore.add(new Action('refresh profiles', localize('launchProfile', branding.isAnagu ? 'Abrir Perfil...' : 'Launch Profile...'), 'codicon-chevron-down', true));
+ 	return { dropdownAction, dropdownMenuActions: dropdownActions, className: `terminal-tab-actions-${terminalService.resolveLocation(location)}` };
+ }
+ 
+@@ -892,10 +893,10 @@
+ 	const options: ICreateTerminalOptions = { config: profile, location };
+ 	const splitOptions: ICreateTerminalOptions = { config: profile, location: splitLocation };
+ 	const sanitizedProfileName = profile.profileName.replace(/[\n\r\t]/g, '');
+-	dropdownActions.push(disposableStore.add(new Action(TerminalCommandId.NewWithProfile, isDefault ? localize('defaultTerminalProfile', "{0} (Default)", sanitizedProfileName) : sanitizedProfileName, undefined, true, async () => {
++	dropdownActions.push(disposableStore.add(new Action(TerminalCommandId.NewWithProfile, isDefault ? localize('defaultTerminalProfile', branding.isAnagu ? "{0} (Padrão)" : "{0} (Default)", sanitizedProfileName) : sanitizedProfileName, undefined, true, async () => {
+ 		await terminalService.createAndFocusTerminal(options);
+ 	})));
+-	submenuActions.push(disposableStore.add(new Action(TerminalCommandId.Split, isDefault ? localize('defaultTerminalProfile', "{0} (Default)", sanitizedProfileName) : sanitizedProfileName, undefined, true, async () => {
++	submenuActions.push(disposableStore.add(new Action(TerminalCommandId.Split, isDefault ? localize('defaultTerminalProfile', branding.isAnagu ? "{0} (Padrão)" : "{0} (Default)", sanitizedProfileName) : sanitizedProfileName, undefined, true, async () => {
+ 		await terminalService.createAndFocusTerminal(splitOptions);
+ 	})));
+ }
+@@ -911,7 +912,7 @@
+ 	disposableStore: DisposableStore
+ ): void {
+ 	const isDefault = contributed.title === defaultProfileName;
+-	const title = isDefault ? localize('defaultTerminalProfile', "{0} (Default)", contributed.title.replace(/[\n\r\t]/g, '')) : contributed.title.replace(/[\n\r\t]/g, '');
++	const title = isDefault ? localize('defaultTerminalProfile', branding.isAnagu ? "{0} (Padrão)" : "{0} (Default)", contributed.title.replace(/[\n\r\t]/g, '')) : contributed.title.replace(/[\n\r\t]/g, '');
+ 	dropdownActions.push(disposableStore.add(new Action('contributed', title, undefined, true, () => terminalService.createAndFocusTerminal({
+ 		config: {
+ 			extensionIdentifier: contributed.extensionIdentifier,

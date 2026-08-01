@@ -5,6 +5,7 @@
 
 import * as DOM from '../../../../base/browser/dom.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import * as SearchEditorConstants from '../../searchEditor/browser/constants.js';
 import { WorkbenchCompressibleAsyncDataTree } from '../../../../platform/list/browser/listService.js';
 import { IViewsService } from '../../../services/views/common/viewsService.js';
@@ -22,7 +23,7 @@ import { OpenSearchEditorArgs } from '../../searchEditor/browser/searchEditor.co
 import { Schemas } from '../../../../base/common/network.js';
 
 
-export const category = nls.localize2('search', "Search");
+export const category = branding.isAnagu ? nls.localize2('anagu.search', "Pesquisar") : nls.localize2('search', "Search");
 
 export function isSearchViewFocused(viewsService: IViewsService): boolean {
 	const searchView = getSearchView(viewsService);

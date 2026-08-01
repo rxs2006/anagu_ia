@@ -1,0 +1,65 @@
+--- a/src/vs/workbench/contrib/terminal/browser/terminalView.ts
++++ b/src/vs/workbench/contrib/terminal/browser/terminalView.ts
+@@ -4,6 +4,7 @@
+  *--------------------------------------------------------------------------------------------*/
+ 
+ import * as nls from '../../../../nls.js';
++import { branding } from '../../../../anagu/common/branding.js';
+ import * as dom from '../../../../base/browser/dom.js';
+ import * as domStylesheetsJs from '../../../../base/browser/domStylesheets.js';
+ import * as cssJs from '../../../../base/browser/cssValue.js';
+@@ -205,10 +206,24 @@
+ 			if (e.affectsConfiguration(TerminalSettingId.FontFamily) || e.affectsConfiguration('editor.fontFamily')) {
+ 				if (!this._terminalConfigurationService.configFontIsMonospace()) {
+ 					const choices: IPromptChoice[] = [{
+-						label: nls.localize('terminal.useMonospace', "Use 'monospace'"),
++						label: branding.isAnagu
++							? nls.localize('anagu.terminal.useMonospace', "Usar 'monospace'")
++							: nls.localize('terminal.useMonospace', "Use 'monospace'"),
+ 						run: () => this.configurationService.updateValue(TerminalSettingId.FontFamily, 'monospace'),
+ 					}];
+-					this._notificationService.prompt(Severity.Warning, nls.localize('terminal.monospaceOnly', "The terminal only supports monospace fonts. Be sure to restart VS Code if this is a newly installed font."), choices);
++					this._notificationService.prompt(
++						Severity.Warning,
++						branding.isAnagu
++							? nls.localize(
++								'anagu.terminal.monospaceOnly',
++								"O terminal aceita apenas fontes monoespaçadas. Reinicie o Anagu IA caso esta fonte tenha sido instalada recentemente."
++							)
++							: nls.localize(
++								'terminal.monospaceOnly',
++								"The terminal only supports monospace fonts. Be sure to restart VS Code if this is a newly installed font."
++							),
++						choices
++					);
+ 				}
+ 			}
+ 		}));
+@@ -365,7 +380,13 @@
+ 		@ITerminalProfileService terminalProfileService: ITerminalProfileService,
+ 		@IConfigurationService configurationService: IConfigurationService,
+ 	) {
+-		super(null, action, getTerminalSelectOpenItems(_terminalService, _terminalGroupService), _terminalGroupService.activeGroupIndex, contextViewService, defaultSelectBoxStyles, { ariaLabel: nls.localize('terminals', 'Open Terminals.'), optionsAsChildren: true, useCustomDrawn: !hasNativeContextMenu(configurationService) });
++		super(null, action, getTerminalSelectOpenItems(_terminalService, _terminalGroupService), _terminalGroupService.activeGroupIndex, contextViewService, defaultSelectBoxStyles, {
++			ariaLabel: branding.isAnagu
++				? nls.localize('anagu.terminals', 'Terminais abertos.')
++				: nls.localize('terminals', 'Open Terminals.'),
++			optionsAsChildren: true,
++			useCustomDrawn: !hasNativeContextMenu(configurationService)
++		});
+ 		this._register(_terminalService.onDidChangeInstances(() => this._updateItems(), this));
+ 		this._register(_terminalService.onDidChangeActiveGroup(() => this._updateItems(), this));
+ 		this._register(_terminalService.onDidChangeActiveInstance(() => this._updateItems(), this));
+@@ -395,7 +416,11 @@
+ 			return { text: label };
+ 		});
+ 	} else {
+-		items = [{ text: nls.localize('terminalConnectingLabel', "Starting...") }];
++		items = [{
++			text: branding.isAnagu
++				? nls.localize('anagu.terminalConnectingLabel', "Iniciando...")
++				: nls.localize('terminalConnectingLabel', "Starting...")
++		}];
+ 	}
+ 	items.push(SeparatorSelectOption);
+ 	items.push({ text: switchTerminalShowTabsTitle });

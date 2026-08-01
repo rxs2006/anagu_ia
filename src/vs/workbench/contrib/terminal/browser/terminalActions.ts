@@ -22,6 +22,7 @@ import { EndOfLinePreference } from '../../../../editor/common/model.js';
 import { getIconClasses } from '../../../../editor/common/services/getIconClasses.js';
 import { IModelService } from '../../../../editor/common/services/model.js';
 import { localize, localize2 } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { AccessibleViewProviderId } from '../../../../platform/accessibility/browser/accessibleView.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '../../../../platform/accessibility/common/accessibility.js';
 import { Action2, IAction2Options, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
@@ -65,7 +66,9 @@ import { TerminalTabList } from './terminalTabsList.js';
 import { ResourceContextKey } from '../../../common/contextkeys.js';
 import { SeparatorSelectOption } from '../../../../base/browser/ui/selectBox/selectBox.js';
 
-export const switchTerminalShowTabsTitle = localize('showTerminalTabs', "Show Tabs");
+export const switchTerminalShowTabsTitle = branding.isAnagu
+	? localize('anagu.showTerminalTabs', "Mostrar Abas")
+	: localize('showTerminalTabs', "Show Tabs");
 
 const category = terminalStrings.actionCategory;
 
@@ -103,7 +106,9 @@ export async function getCwdForSplit(
 				} else if (folders.length > 1) {
 					// Only choose a path when there's more than 1 folder
 					const options: IPickOptions<IQuickPickItem> = {
-						placeHolder: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal")
+						placeHolder: branding.isAnagu
+							? localize('anagu.terminal.newWorkspacePlaceholder', "Selecione o diretório de trabalho do novo terminal")
+							: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal")
 					};
 					const workspace = await commandService.executeCommand<IWorkspaceFolder>(PICK_WORKSPACE_FOLDER_COMMAND_ID, [options]);
 					if (!workspace) {
@@ -126,7 +131,12 @@ export class TerminalLaunchHelpAction extends Action {
 	constructor(
 		@IOpenerService private readonly _openerService: IOpenerService
 	) {
-		super('workbench.action.terminal.launchHelp', localize('terminalLaunchHelp', "Open Help"));
+		super(
+			'workbench.action.terminal.launchHelp',
+			branding.isAnagu
+				? localize('anagu.terminalLaunchHelp', "Abrir Ajuda")
+				: localize('terminalLaunchHelp', "Open Help")
+		);
 	}
 
 	override async run(): Promise<void> {
@@ -296,7 +306,7 @@ function getTerminalServices(accessor: ServicesAccessor): ITerminalServicesColle
 export function registerTerminalActions() {
 	registerTerminalAction({
 		id: TerminalCommandId.NewInActiveWorkspace,
-		title: localize2('workbench.action.terminal.newInActiveWorkspace', 'Create New Terminal (In Active Workspace)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.newInActiveWorkspace', 'Criar Novo Terminal no Projeto Ativo') : localize2('workbench.action.terminal.newInActiveWorkspace', 'Create New Terminal (In Active Workspace)'),
 		run: async (c) => {
 			if (c.service.isProcessSupportRegistered) {
 				const instance = await c.service.createTerminal({ location: c.configService.defaultLocation });
@@ -314,7 +324,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.CreateTerminalEditor,
-		title: localize2('workbench.action.terminal.createTerminalEditor', 'Create New Terminal in Editor Area'),
+		title: branding.isAnagu ? localize2('anagu.terminal.createTerminalEditor', 'Criar Novo Terminal na Área do Editor') : localize2('workbench.action.terminal.createTerminalEditor', 'Create New Terminal in Editor Area'),
 		run: async (c, _, args) => {
 			function isCreateTerminalOptions(obj: unknown): obj is ICreateTerminalOptions {
 				return isObject(obj) && 'location' in obj;
@@ -327,7 +337,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.CreateTerminalEditorSameGroup,
-		title: localize2('workbench.action.terminal.createTerminalEditor', 'Create New Terminal in Editor Area'),
+		title: branding.isAnagu ? localize2('anagu.terminal.createTerminalEditor', 'Criar Novo Terminal na Área do Editor') : localize2('workbench.action.terminal.createTerminalEditor', 'Create New Terminal in Editor Area'),
 		f1: false,
 		run: async (c, accessor, args) => {
 			// Force the editor into the same editor group if it's locked. This command is only ever
@@ -344,7 +354,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.CreateTerminalEditorSide,
-		title: localize2('workbench.action.terminal.createTerminalEditorSide', 'Create New Terminal in Editor Area to the Side'),
+		title: branding.isAnagu ? localize2('anagu.terminal.createTerminalEditorSide', 'Criar Novo Terminal ao Lado na Área do Editor') : localize2('workbench.action.terminal.createTerminalEditorSide', 'Create New Terminal in Editor Area to the Side'),
 		run: async (c) => {
 			const instance = await c.service.createTerminal({
 				location: { viewColumn: SIDE_GROUP }
@@ -404,7 +414,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.FocusPreviousPane,
-		title: localize2('workbench.action.terminal.focusPreviousPane', 'Focus Previous Terminal in Terminal Group'),
+		title: branding.isAnagu ? localize2('anagu.terminal.focusPreviousPane', 'Focar Terminal Anterior no Grupo') : localize2('workbench.action.terminal.focusPreviousPane', 'Focus Previous Terminal in Terminal Group'),
 		keybinding: {
 			primary: KeyMod.Alt | KeyCode.LeftArrow,
 			secondary: [KeyMod.Alt | KeyCode.UpArrow],
@@ -425,7 +435,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.FocusNextPane,
-		title: localize2('workbench.action.terminal.focusNextPane', 'Focus Next Terminal in Terminal Group'),
+		title: branding.isAnagu ? localize2('anagu.terminal.focusNextPane', 'Focar Próximo Terminal no Grupo') : localize2('workbench.action.terminal.focusNextPane', 'Focus Next Terminal in Terminal Group'),
 		keybinding: {
 			primary: KeyMod.Alt | KeyCode.RightArrow,
 			secondary: [KeyMod.Alt | KeyCode.DownArrow],
@@ -446,7 +456,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.ResizePaneLeft,
-		title: localize2('workbench.action.terminal.resizePaneLeft', 'Resize Terminal Left'),
+		title: branding.isAnagu ? localize2('anagu.terminal.resizePaneLeft', 'Redimensionar Terminal para a Esquerda') : localize2('workbench.action.terminal.resizePaneLeft', 'Resize Terminal Left'),
 		keybinding: {
 			linux: { primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.LeftArrow },
 			mac: { primary: KeyMod.CtrlCmd | KeyMod.WinCtrl | KeyCode.LeftArrow },
@@ -459,7 +469,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.ResizePaneRight,
-		title: localize2('workbench.action.terminal.resizePaneRight', 'Resize Terminal Right'),
+		title: branding.isAnagu ? localize2('anagu.terminal.resizePaneRight', 'Redimensionar Terminal para a Direita') : localize2('workbench.action.terminal.resizePaneRight', 'Resize Terminal Right'),
 		keybinding: {
 			linux: { primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.RightArrow },
 			mac: { primary: KeyMod.CtrlCmd | KeyMod.WinCtrl | KeyCode.RightArrow },
@@ -472,7 +482,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.ResizePaneUp,
-		title: localize2('workbench.action.terminal.resizePaneUp', 'Resize Terminal Up'),
+		title: branding.isAnagu ? localize2('anagu.terminal.resizePaneUp', 'Redimensionar Terminal para Cima') : localize2('workbench.action.terminal.resizePaneUp', 'Resize Terminal Up'),
 		keybinding: {
 			mac: { primary: KeyMod.CtrlCmd | KeyMod.WinCtrl | KeyCode.UpArrow },
 			when: TerminalContextKeys.focus,
@@ -484,7 +494,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.ResizePaneDown,
-		title: localize2('workbench.action.terminal.resizePaneDown', 'Resize Terminal Down'),
+		title: branding.isAnagu ? localize2('anagu.terminal.resizePaneDown', 'Redimensionar Terminal para Baixo') : localize2('workbench.action.terminal.resizePaneDown', 'Resize Terminal Down'),
 		keybinding: {
 			mac: { primary: KeyMod.CtrlCmd | KeyMod.WinCtrl | KeyCode.DownArrow },
 			when: TerminalContextKeys.focus,
@@ -515,7 +525,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.FocusTabs,
-		title: localize2('workbench.action.terminal.focus.tabsView', 'Focus Terminal Tabs View'),
+		title: branding.isAnagu ? localize2('anagu.terminal.focusTabsView', 'Focar Visualização de Abas do Terminal') : localize2('workbench.action.terminal.focus.tabsView', 'Focus Terminal Tabs View'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.Backslash,
 			weight: KeybindingWeight.WorkbenchContrib,
@@ -527,7 +537,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.FocusNext,
-		title: localize2('workbench.action.terminal.focusNext', 'Focus Next Terminal Group'),
+		title: branding.isAnagu ? localize2('anagu.terminal.focusNextGroup', 'Focar Próximo Grupo de Terminais') : localize2('workbench.action.terminal.focusNext', 'Focus Next Terminal Group'),
 		precondition: sharedWhenClause.terminalAvailable,
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyCode.PageDown,
@@ -545,7 +555,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.FocusPrevious,
-		title: localize2('workbench.action.terminal.focusPrevious', 'Focus Previous Terminal Group'),
+		title: branding.isAnagu ? localize2('anagu.terminal.focusPreviousGroup', 'Focar Grupo de Terminais Anterior') : localize2('workbench.action.terminal.focusPrevious', 'Focus Previous Terminal Group'),
 		precondition: sharedWhenClause.terminalAvailable,
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyCode.PageUp,
@@ -563,7 +573,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.RunSelectedText,
-		title: localize2('workbench.action.terminal.runSelectedText', 'Run Selected Text In Active Terminal'),
+		title: branding.isAnagu ? localize2('anagu.terminal.runSelectedText', 'Executar Texto Selecionado no Terminal Ativo') : localize2('workbench.action.terminal.runSelectedText', 'Run Selected Text In Active Terminal'),
 		run: async (c, accessor) => {
 			const codeEditorService = accessor.get(ICodeEditorService);
 			const editor = codeEditorService.getActiveCodeEditor();
@@ -586,7 +596,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.RunActiveFile,
-		title: localize2('workbench.action.terminal.runActiveFile', 'Run Active File In Active Terminal'),
+		title: branding.isAnagu ? localize2('anagu.terminal.runActiveFile', 'Executar Arquivo Ativo no Terminal Ativo') : localize2('workbench.action.terminal.runActiveFile', 'Run Active File In Active Terminal'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: async (c, accessor) => {
 			const codeEditorService = accessor.get(ICodeEditorService);
@@ -602,7 +612,7 @@ export function registerTerminalActions() {
 			const isRemote = instance ? instance.hasRemoteAuthority : (workbenchEnvironmentService.remoteAuthority ? true : false);
 			const uri = editor.getModel().uri;
 			if ((!isRemote && uri.scheme !== Schemas.file && uri.scheme !== Schemas.vscodeUserData) || (isRemote && uri.scheme !== Schemas.vscodeRemote)) {
-				notificationService.warn(localize('workbench.action.terminal.runActiveFile.noFile', 'Only files on disk can be run in the terminal'));
+				notificationService.warn(branding.isAnagu ? localize('anagu.terminal.runActiveFile.noFile', 'Somente arquivos salvos em disco podem ser executados no terminal') : localize('workbench.action.terminal.runActiveFile.noFile', 'Only files on disk can be run in the terminal'));
 				return;
 			}
 
@@ -614,7 +624,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollDownLine,
-		title: localize2('workbench.action.terminal.scrollDown', 'Scroll Down (Line)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollDownLine', 'Rolar para Baixo uma Linha') : localize2('workbench.action.terminal.scrollDown', 'Scroll Down (Line)'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyMod.Alt | KeyCode.PageDown,
 			linux: { primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.DownArrow },
@@ -627,7 +637,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollDownPage,
-		title: localize2('workbench.action.terminal.scrollDownPage', 'Scroll Down (Page)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollDownPage', 'Rolar uma Página para Baixo') : localize2('workbench.action.terminal.scrollDownPage', 'Scroll Down (Page)'),
 		keybinding: {
 			primary: KeyMod.Shift | KeyCode.PageDown,
 			mac: { primary: KeyCode.PageDown },
@@ -640,7 +650,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollToBottom,
-		title: localize2('workbench.action.terminal.scrollToBottom', 'Scroll to Bottom'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollToBottom', 'Rolar até o Final') : localize2('workbench.action.terminal.scrollToBottom', 'Scroll to Bottom'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyCode.End,
 			linux: { primary: KeyMod.Shift | KeyCode.End },
@@ -653,7 +663,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollUpLine,
-		title: localize2('workbench.action.terminal.scrollUp', 'Scroll Up (Line)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollUpLine', 'Rolar para Cima uma Linha') : localize2('workbench.action.terminal.scrollUp', 'Scroll Up (Line)'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyMod.Alt | KeyCode.PageUp,
 			linux: { primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.UpArrow },
@@ -666,7 +676,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollUpPage,
-		title: localize2('workbench.action.terminal.scrollUpPage', 'Scroll Up (Page)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollUpPage', 'Rolar uma Página para Cima') : localize2('workbench.action.terminal.scrollUpPage', 'Scroll Up (Page)'),
 		f1: true,
 		keybinding: {
 			primary: KeyMod.Shift | KeyCode.PageUp,
@@ -680,7 +690,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ScrollToTop,
-		title: localize2('workbench.action.terminal.scrollToTop', 'Scroll to Top'),
+		title: branding.isAnagu ? localize2('anagu.terminal.scrollToTop', 'Rolar até o Início') : localize2('workbench.action.terminal.scrollToTop', 'Scroll to Top'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyCode.Home,
 			linux: { primary: KeyMod.Shift | KeyCode.Home },
@@ -693,7 +703,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.ClearSelection,
-		title: localize2('workbench.action.terminal.clearSelection', 'Clear Selection'),
+		title: branding.isAnagu ? localize2('anagu.terminal.clearSelection', 'Limpar Seleção') : localize2('workbench.action.terminal.clearSelection', 'Clear Selection'),
 		keybinding: {
 			primary: KeyCode.Escape,
 			when: ContextKeyExpr.and(TerminalContextKeys.focusInAny, TerminalContextKeys.textSelected, TerminalContextKeys.notFindVisible),
@@ -819,13 +829,13 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.DetachSession,
-		title: localize2('workbench.action.terminal.detachSession', 'Detach Session'),
+		title: branding.isAnagu ? localize2('anagu.terminal.detachSession', 'Desanexar Sessão') : localize2('workbench.action.terminal.detachSession', 'Detach Session'),
 		run: (activeInstance) => activeInstance.detachProcessAndDispose(TerminalExitReason.User)
 	});
 
 	registerTerminalAction({
 		id: TerminalCommandId.AttachToSession,
-		title: localize2('workbench.action.terminal.attachToSession', 'Attach to Session'),
+		title: branding.isAnagu ? localize2('anagu.terminal.attachToSession', 'Anexar à Sessão') : localize2('workbench.action.terminal.attachToSession', 'Attach to Session'),
 		run: async (c, accessor) => {
 			const quickInputService = accessor.get(IQuickInputService);
 			const labelService = accessor.get(ILabelService);
@@ -854,7 +864,7 @@ export function registerTerminalActions() {
 				};
 			});
 			if (items.length === 0) {
-				notificationService.info(localize('noUnattachedTerminals', 'There are no unattached terminals to attach to'));
+				notificationService.info(branding.isAnagu ? localize('anagu.noUnattachedTerminals', 'Não há terminais desanexados disponíveis') : localize('noUnattachedTerminals', 'There are no unattached terminals to attach to'));
 				return;
 			}
 			const selected = await quickInputService.pick<IRemoteTerminalPick>(items, { canPickMany: false });
@@ -931,7 +941,7 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.SelectToPreviousCommand,
-		title: localize2('workbench.action.terminal.selectToPreviousCommand', 'Select to Previous Command'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectToPreviousCommand', 'Selecionar até o Comando Anterior') : localize2('workbench.action.terminal.selectToPreviousCommand', 'Select to Previous Command'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.UpArrow,
 			when: TerminalContextKeys.focus,
@@ -946,7 +956,7 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.SelectToNextCommand,
-		title: localize2('workbench.action.terminal.selectToNextCommand', 'Select to Next Command'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectToNextCommand', 'Selecionar até o Próximo Comando') : localize2('workbench.action.terminal.selectToNextCommand', 'Select to Next Command'),
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyMod.Shift | KeyCode.DownArrow,
 			when: TerminalContextKeys.focus,
@@ -961,7 +971,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.SelectToPreviousLine,
-		title: localize2('workbench.action.terminal.selectToPreviousLine', 'Select to Previous Line'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectToPreviousLine', 'Selecionar até a Linha Anterior') : localize2('workbench.action.terminal.selectToPreviousLine', 'Select to Previous Line'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: async (xterm, _, instance) => {
 			xterm.markTracker.selectToPreviousLine();
@@ -972,7 +982,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.SelectToNextLine,
-		title: localize2('workbench.action.terminal.selectToNextLine', 'Select to Next Line'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectToNextLine', 'Selecionar até a Próxima Linha') : localize2('workbench.action.terminal.selectToNextLine', 'Select to Next Line'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: async (xterm, _, instance) => {
 			xterm.markTracker.selectToNextLine();
@@ -993,7 +1003,7 @@ export function registerTerminalActions() {
 					required: ['cwd'],
 					properties: {
 						cwd: {
-							description: localize('workbench.action.terminal.newWithCwd.cwd', "The directory to start the terminal at"),
+							description: branding.isAnagu ? localize('anagu.terminal.newWithCwd.cwd', "Diretório inicial do terminal") : localize('workbench.action.terminal.newWithCwd.cwd', "The directory to start the terminal at"),
 							type: 'string'
 						}
 					},
@@ -1023,7 +1033,7 @@ export function registerTerminalActions() {
 					required: ['name'],
 					properties: {
 						name: {
-							description: localize('workbench.action.terminal.renameWithArg.name', "The new name for the terminal"),
+							description: branding.isAnagu ? localize('anagu.terminal.renameWithArg.name', "Novo nome do terminal") : localize('workbench.action.terminal.renameWithArg.name', "The new name for the terminal"),
 							type: 'string',
 							minLength: 1
 						}
@@ -1037,7 +1047,7 @@ export function registerTerminalActions() {
 			const notificationService = accessor.get(INotificationService);
 			const name = args ? toOptionalString((<{ name?: string }>args).name) : undefined;
 			if (!name) {
-				notificationService.warn(localize('workbench.action.terminal.renameWithArg.noName', "No name argument provided"));
+				notificationService.warn(branding.isAnagu ? localize('anagu.terminal.renameWithArg.noName', "Nenhum nome foi informado") : localize('workbench.action.terminal.renameWithArg.noName', "No name argument provided"));
 				return;
 			}
 			activeInstance.rename(name);
@@ -1046,7 +1056,7 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.Relaunch,
-		title: localize2('workbench.action.terminal.relaunch', 'Relaunch Active Terminal'),
+		title: branding.isAnagu ? localize2('anagu.terminal.relaunch', 'Reiniciar Terminal Ativo') : localize2('workbench.action.terminal.relaunch', 'Relaunch Active Terminal'),
 		run: (activeInstance) => activeInstance.relaunch()
 	});
 
@@ -1124,7 +1134,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.JoinActiveTab,
-		title: localize2('workbench.action.terminal.joinInstance', 'Join Terminals'),
+		title: branding.isAnagu ? localize2('anagu.terminal.joinInstance', 'Unir Terminais') : localize2('workbench.action.terminal.joinInstance', 'Join Terminals'),
 		precondition: ContextKeyExpr.and(sharedWhenClause.terminalAvailable, TerminalContextKeys.tabsSingularSelection.toNegated()),
 		run: async (c, accessor) => {
 			const instances = getSelectedViewInstances(accessor);
@@ -1136,7 +1146,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.Join,
-		title: localize2('workbench.action.terminal.join', 'Join Terminals...'),
+		title: branding.isAnagu ? localize2('anagu.terminal.join', 'Unir Terminais...') : localize2('workbench.action.terminal.join', 'Join Terminals...'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: async (c, accessor) => {
 			const themeService = accessor.get(IThemeService);
@@ -1145,7 +1155,7 @@ export function registerTerminalActions() {
 
 			const picks: ITerminalQuickPickItem[] = [];
 			if (c.groupService.instances.length <= 1) {
-				notificationService.warn(localize('workbench.action.terminal.join.insufficientTerminals', 'Insufficient terminals for the join action'));
+				notificationService.warn(branding.isAnagu ? localize('anagu.terminal.join.insufficientTerminals', 'São necessários pelo menos dois terminais para realizar a união') : localize('workbench.action.terminal.join.insufficientTerminals', 'Insufficient terminals for the join action'));
 				return;
 			}
 			const otherInstances = c.groupService.instances.filter(i => i.instanceId !== c.groupService.activeInstance?.instanceId);
@@ -1171,7 +1181,7 @@ export function registerTerminalActions() {
 				}
 			}
 			if (picks.length === 0) {
-				notificationService.warn(localize('workbench.action.terminal.join.onlySplits', 'All terminals are joined already'));
+				notificationService.warn(branding.isAnagu ? localize('anagu.terminal.join.onlySplits', 'Todos os terminais já estão unidos') : localize('workbench.action.terminal.join.onlySplits', 'All terminals are joined already'));
 				return;
 			}
 			const result = await quickInputService.pick(picks, {});
@@ -1183,7 +1193,7 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.SplitInActiveWorkspace,
-		title: localize2('workbench.action.terminal.splitInActiveWorkspace', 'Split Terminal (In Active Workspace)'),
+		title: branding.isAnagu ? localize2('anagu.terminal.splitInActiveWorkspace', 'Dividir Terminal no Projeto Ativo') : localize2('workbench.action.terminal.splitInActiveWorkspace', 'Split Terminal (In Active Workspace)'),
 		run: async (instance, c) => {
 			const newInstance = await c.service.createTerminal({ location: { parentTerminal: instance } });
 			if (newInstance?.target !== TerminalLocation.Editor) {
@@ -1194,7 +1204,7 @@ export function registerTerminalActions() {
 
 	registerActiveXtermAction({
 		id: TerminalCommandId.SelectAll,
-		title: localize2('workbench.action.terminal.selectAll', 'Select All'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectAll', 'Selecionar Tudo') : localize2('workbench.action.terminal.selectAll', 'Select All'),
 		precondition: sharedWhenClause.terminalAvailable,
 		keybinding: [{
 			// Don't use ctrl+a by default as that would override the common go to start
@@ -1212,7 +1222,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.New,
-		title: localize2('workbench.action.terminal.new', 'Create New Terminal'),
+		title: branding.isAnagu ? localize2('anagu.terminal.new', 'Criar Novo Terminal') : localize2('workbench.action.terminal.new', 'Create New Terminal'),
 		precondition: ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.webExtensionContributedProfile),
 		icon: newTerminalIcon,
 		keybinding: {
@@ -1275,7 +1285,7 @@ export function registerTerminalActions() {
 	}
 	registerTerminalAction({
 		id: TerminalCommandId.Kill,
-		title: localize2('workbench.action.terminal.kill', 'Kill the Active Terminal Instance'),
+		title: branding.isAnagu ? localize2('anagu.terminal.kill', 'Encerrar Terminal Ativo') : localize2('workbench.action.terminal.kill', 'Kill the Active Terminal Instance'),
 		precondition: ContextKeyExpr.or(sharedWhenClause.terminalAvailable, TerminalContextKeys.isOpen),
 		icon: killTerminalIcon,
 		run: async (c) => killInstance(c, c.groupService.activeInstance)
@@ -1290,7 +1300,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.KillAll,
-		title: localize2('workbench.action.terminal.killAll', 'Kill All Terminals'),
+		title: branding.isAnagu ? localize2('anagu.terminal.killAll', 'Encerrar Todos os Terminais') : localize2('workbench.action.terminal.killAll', 'Kill All Terminals'),
 		precondition: ContextKeyExpr.or(sharedWhenClause.terminalAvailable, TerminalContextKeys.isOpen),
 		icon: Codicon.trash,
 		run: async (c) => {
@@ -1304,7 +1314,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.KillEditor,
-		title: localize2('workbench.action.terminal.killEditor', 'Kill the Active Terminal in Editor Area'),
+		title: branding.isAnagu ? localize2('anagu.terminal.killEditor', 'Encerrar Terminal Ativo na Área do Editor') : localize2('workbench.action.terminal.killEditor', 'Kill the Active Terminal in Editor Area'),
 		precondition: sharedWhenClause.terminalAvailable,
 		keybinding: {
 			primary: KeyMod.CtrlCmd | KeyCode.KeyW,
@@ -1353,7 +1363,7 @@ export function registerTerminalActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.Clear,
-		title: localize2('workbench.action.terminal.clear', 'Clear'),
+		title: branding.isAnagu ? localize2('anagu.terminal.clear', 'Limpar') : localize2('workbench.action.terminal.clear', 'Clear'),
 		precondition: sharedWhenClause.terminalAvailable,
 		keybinding: [{
 			primary: 0,
@@ -1370,20 +1380,20 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.SelectDefaultProfile,
-		title: localize2('workbench.action.terminal.selectDefaultShell', 'Select Default Profile'),
+		title: branding.isAnagu ? localize2('anagu.terminal.selectDefaultProfile', 'Selecionar Perfil Padrão') : localize2('workbench.action.terminal.selectDefaultShell', 'Select Default Profile'),
 		run: (c) => c.service.showProfileQuickPick('setDefault')
 	});
 
 	registerTerminalAction({
 		id: TerminalCommandId.ConfigureTerminalSettings,
-		title: localize2('workbench.action.terminal.openSettings', 'Configure Terminal Settings'),
+		title: branding.isAnagu ? localize2('anagu.terminal.openSettings', 'Configurar Terminal') : localize2('workbench.action.terminal.openSettings', 'Configure Terminal Settings'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: (c, accessor) => accessor.get(IPreferencesService).openSettings({ jsonEditor: false, query: '@feature:terminal' })
 	});
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.SetDimensions,
-		title: localize2('workbench.action.terminal.setFixedDimensions', 'Set Fixed Dimensions'),
+		title: branding.isAnagu ? localize2('anagu.terminal.setFixedDimensions', 'Definir Dimensões Fixas') : localize2('workbench.action.terminal.setFixedDimensions', 'Set Fixed Dimensions'),
 		precondition: sharedWhenClause.terminalAvailable_and_opened,
 		run: (activeInstance) => activeInstance.setFixedDimensions()
 	});
@@ -1402,7 +1412,7 @@ export function registerTerminalActions() {
 
 	registerTerminalAction({
 		id: TerminalCommandId.SwitchTerminal,
-		title: localize2('workbench.action.terminal.switchTerminal', 'Switch Terminal'),
+		title: branding.isAnagu ? localize2('anagu.terminal.switchTerminal', 'Alternar Terminal') : localize2('workbench.action.terminal.switchTerminal', 'Switch Terminal'),
 		precondition: sharedWhenClause.terminalAvailable,
 		run: async (c, accessor, args) => {
 			const item = toOptionalString(args);
@@ -1506,7 +1516,7 @@ function getSelectedViewInstances(accessor: ServicesAccessor, args?: unknown, ar
 export function validateTerminalName(name: string): { content: string; severity: Severity } | null {
 	if (!name || name.trim().length === 0) {
 		return {
-			content: localize('emptyTerminalNameInfo', "Providing no name will reset it to the default value"),
+			content: branding.isAnagu ? localize('anagu.emptyTerminalNameInfo', "Deixar o nome vazio restaurará o valor padrão") : localize('emptyTerminalNameInfo', "Providing no name will reset it to the default value"),
 			severity: Severity.Info
 		};
 	}
@@ -1535,7 +1545,7 @@ export function refreshTerminalActions(detectedProfiles: ITerminalProfile[]): ID
 		constructor() {
 			super({
 				id: TerminalCommandId.NewWithProfile,
-				title: localize2('workbench.action.terminal.newWithProfile', 'Create New Terminal (With Profile)'),
+				title: branding.isAnagu ? localize2('anagu.terminal.newWithProfile', 'Criar Novo Terminal com Perfil') : localize2('workbench.action.terminal.newWithProfile', 'Create New Terminal (With Profile)'),
 				f1: true,
 				precondition: ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.webExtensionContributedProfile),
 				metadata: {
@@ -1547,18 +1557,18 @@ export function refreshTerminalActions(detectedProfiles: ITerminalProfile[]): ID
 							required: ['profileName'],
 							properties: {
 								profileName: {
-									description: localize('workbench.action.terminal.newWithProfile.profileName', "The name of the profile to create"),
+									description: branding.isAnagu ? localize('anagu.terminal.newWithProfile.profileName', "Nome do perfil que será utilizado") : localize('workbench.action.terminal.newWithProfile.profileName', "The name of the profile to create"),
 									type: 'string',
 									enum: profileEnum.values,
 									markdownEnumDescriptions: profileEnum.markdownDescriptions
 								},
 								location: {
-									description: localize('newWithProfile.location', "Where to create the terminal"),
+									description: branding.isAnagu ? localize('anagu.newWithProfile.location', "Local onde o terminal será criado") : localize('newWithProfile.location', "Where to create the terminal"),
 									type: 'string',
 									enum: ['view', 'editor'],
 									enumDescriptions: [
-										localize('newWithProfile.location.view', 'Create the terminal in the terminal view'),
-										localize('newWithProfile.location.editor', 'Create the terminal in the editor'),
+										branding.isAnagu ? localize('anagu.newWithProfile.location.view', 'Criar o terminal no painel de Terminal') : localize('newWithProfile.location.view', 'Create the terminal in the terminal view'),
+										branding.isAnagu ? localize('anagu.newWithProfile.location.editor', 'Criar o terminal na área do editor') : localize('newWithProfile.location.editor', 'Create the terminal in the editor'),
 									]
 								}
 							}
@@ -1616,7 +1626,9 @@ export function refreshTerminalActions(detectedProfiles: ITerminalProfile[]): ID
 			if (folders.length > 1) {
 				// multi-root workspace, create root picker
 				const options: IPickOptions<IQuickPickItem> = {
-					placeHolder: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal")
+					placeHolder: branding.isAnagu
+							? localize('anagu.terminal.newWorkspacePlaceholder', "Selecione o diretório de trabalho do novo terminal")
+							: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal")
 				};
 				const workspace = await commandService.executeCommand<IWorkspaceFolder>(PICK_WORKSPACE_FOLDER_COMMAND_ID, [options]);
 				if (!workspace) {
@@ -1671,7 +1683,7 @@ async function pickTerminalCwd(accessor: ServicesAccessor, cancel?: Cancellation
 	const folderPicks: Item[] = shrinkedPairs.map(pair => {
 		const label = pair.folder.name;
 		const description = pair.isOverridden
-			? localize('workbench.action.terminal.overriddenCwdDescription', "(Overridden) {0}", labelService.getUriLabel(pair.cwd, { relative: !pair.isAbsolute }))
+			? branding.isAnagu ? localize('anagu.terminal.overriddenCwdDescription', "(Substituído) {0}", labelService.getUriLabel(pair.cwd, { relative: !pair.isAbsolute })) : localize('workbench.action.terminal.overriddenCwdDescription', "(Overridden) {0}", labelService.getUriLabel(pair.cwd, { relative: !pair.isAbsolute }))
 			: labelService.getUriLabel(dirname(pair.cwd), { relative: true });
 
 		return {
@@ -1682,7 +1694,9 @@ async function pickTerminalCwd(accessor: ServicesAccessor, cancel?: Cancellation
 		};
 	});
 	const options: IPickOptions<Item> = {
-		placeHolder: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal"),
+		placeHolder: branding.isAnagu
+							? localize('anagu.terminal.newWorkspacePlaceholder', "Selecione o diretório de trabalho do novo terminal")
+							: localize('workbench.action.terminal.newWorkspacePlaceholder', "Select current working directory for new terminal"),
 		matchOnDescription: true,
 		canPickMany: false,
 	};
@@ -1746,7 +1760,7 @@ async function renameWithQuickPick(c: ITerminalServicesCollection, accessor: Ser
 	if (instance) {
 		const title = await accessor.get(IQuickInputService).input({
 			value: instance.title,
-			prompt: localize('workbench.action.terminal.rename.prompt', "Enter terminal name"),
+			prompt: branding.isAnagu ? localize('anagu.terminal.rename.prompt', "Digite o nome do terminal") : localize('workbench.action.terminal.rename.prompt', "Enter terminal name"),
 		});
 		if (title) {
 			instance.rename(title);

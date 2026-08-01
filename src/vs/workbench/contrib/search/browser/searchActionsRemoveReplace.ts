@@ -5,6 +5,7 @@
 
 import { ITreeNavigator } from '../../../../base/browser/ui/tree/tree.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { IInstantiationService, ServicesAccessor } from '../../../../platform/instantiation/common/instantiation.js';
 import { getSelectionKeyboardEvent, WorkbenchCompressibleAsyncDataTree } from '../../../../platform/list/browser/listService.js';
@@ -57,7 +58,7 @@ registerAction2(class RemoveAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.RemoveActionId,
-			title: nls.localize2('RemoveAction.label', "Dismiss"),
+			title: branding.isAnagu ? nls.localize2('anagu.dismissSearchResult', "Remover dos Resultados") : nls.localize2('RemoveAction.label', "Dismiss"),
 			category,
 			icon: searchRemoveIcon,
 			keybinding: {
@@ -152,7 +153,7 @@ registerAction2(class ReplaceAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ReplaceActionId,
-			title: nls.localize2('match.replace.label', "Replace"),
+			title: branding.isAnagu ? nls.localize2('anagu.replaceMatch', "Substituir") : nls.localize2('match.replace.label', "Replace"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -188,7 +189,7 @@ registerAction2(class ReplaceAllAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ReplaceAllInFileActionId,
-			title: nls.localize2('file.replaceAll.label', "Replace All"),
+			title: branding.isAnagu ? nls.localize2('anagu.replaceAll', "Substituir Tudo") : nls.localize2('file.replaceAll.label', "Replace All"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -224,7 +225,7 @@ registerAction2(class ReplaceAllInFolderAction extends Action2 {
 	) {
 		super({
 			id: Constants.SearchCommandIds.ReplaceAllInFolderActionId,
-			title: nls.localize2('file.replaceAll.label', "Replace All"),
+			title: branding.isAnagu ? nls.localize2('anagu.replaceAll', "Substituir Tudo") : nls.localize2('file.replaceAll.label', "Replace All"),
 			category,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
