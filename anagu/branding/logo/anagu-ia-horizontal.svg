@@ -1,0 +1,68 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 1180 360"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">Anagu IA</title>
+  <desc id="desc">Assinatura horizontal oficial refinada do Anagu IA.</desc>
+
+  <defs>
+    <linearGradient id="blueGrad" x1="80" y1="430" x2="250" y2="75" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2F80ED"/>
+      <stop offset="1" stop-color="#1264E8"/>
+    </linearGradient>
+    <linearGradient id="cyanGrad" x1="260" y1="85" x2="430" y2="430" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#2CCCE4"/>
+      <stop offset="1" stop-color="#10B9D3"/>
+    </linearGradient>
+    <linearGradient id="goldGrad" x1="190" y1="300" x2="275" y2="220" gradientUnits="userSpaceOnUse">
+      <stop offset="0" stop-color="#F4B740"/>
+      <stop offset="1" stop-color="#FFB800"/>
+    </linearGradient>
+  </defs>
+
+  <g transform="translate(18,-4) scale(0.70)">
+
+  <!-- Estrutura externa -->
+  <path d="M92 414 L219 104 C229 80 260 80 271 104"
+        fill="none" stroke="url(#blueGrad)" stroke-width="44"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M92 414 C84 433 106 451 126 440 L270 359"
+        fill="none" stroke="url(#blueGrad)" stroke-width="44"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <path d="M271 104 L421 401 C432 423 411 446 390 435 L286 317"
+        fill="none" stroke="url(#cyanGrad)" stroke-width="44"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <!-- Circuito dourado isolado dos dois lados -->
+  <path d="M205 292 L210 254 L270 220"
+        fill="none" stroke="url(#goldGrad)" stroke-width="22"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="205" cy="292" r="15" fill="#F4B740"/>
+  <circle cx="270" cy="220" r="17" fill="#FFB800"/>
+
+  <!-- Circuito ciano interno isolado -->
+  <path d="M217 348 L278 318 L333 382"
+        fill="none" stroke="url(#cyanGrad)" stroke-width="23"
+        stroke-linecap="round" stroke-linejoin="round"/>
+
+  <circle cx="278" cy="318" r="17" fill="#2CCCE4"/>
+
+  </g>
+
+  <text x="398" y="218"
+        font-family="Segoe UI, Inter, Arial, sans-serif"
+        font-size="112"
+        font-weight="700"
+        letter-spacing="-3.5"
+        fill="#0F2F57">Anagu</text>
+
+  <text x="778" y="218"
+        font-family="Segoe UI, Inter, Arial, sans-serif"
+        font-size="112"
+        font-weight="700"
+        letter-spacing="-3"
+        fill="#2CCCE4">IA</text>
+</svg>

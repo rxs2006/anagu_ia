@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg"
+     viewBox="0 0 512 512"
+     role="img"
+     aria-labelledby="title desc">
+  <title id="title">Símbolo negativo Anagu IA</title>
+  <desc id="desc">Versão negativa refinada do Anagu IA para fundos escuros.</desc>
+
+  <g fill="none"
+     stroke="#FFFFFF"
+     stroke-linecap="round"
+     stroke-linejoin="round">
+
+    <path d="M92 414 L219 104 C229 80 260 80 271 104" stroke-width="44"/>
+    <path d="M92 414 C84 433 106 451 126 440 L270 359" stroke-width="44"/>
+    <path d="M271 104 L421 401 C432 423 411 446 390 435 L286 317" stroke-width="44"/>
+
+    <path d="M205 292 L210 254 L270 220" stroke-width="22"/>
+    <path d="M217 348 L278 318 L333 382" stroke-width="23"/>
+  </g>
+
+  <circle cx="205" cy="292" r="15" fill="#FFFFFF"/>
+  <circle cx="270" cy="220" r="17" fill="#FFFFFF"/>
+  <circle cx="278" cy="318" r="17" fill="#FFFFFF"/>
+</svg>
