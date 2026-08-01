@@ -14,6 +14,10 @@ import { NotebookSetting } from '../../notebook/common/notebookCommon.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '../../../../platform/accessibility/common/accessibility.js';
 import { URI } from '../../../../base/common/uri.js';
 import product from '../../../../platform/product/common/product.js';
+import {
+	anaguStartEntries,
+	anaguWalkthroughs
+} from '../../anaguWelcome/common/anaguWelcomeContent.js';
 
 interface IGettingStartedContentProvider {
 	(): string;
@@ -111,7 +115,7 @@ export type BuiltinGettingStartedStartEntry = {
 type GettingStartedWalkthroughContent = BuiltinGettingStartedCategory[];
 type GettingStartedStartEntryContent = BuiltinGettingStartedStartEntry[];
 
-export const startEntries: GettingStartedStartEntryContent = [
+export const vscodeStartEntries: GettingStartedStartEntryContent = [
 	{
 		id: 'welcome.showNewFileEntries',
 		title: localize('gettingStarted.newFile.title', "New File..."),
@@ -223,6 +227,11 @@ export const startEntries: GettingStartedStartEntryContent = [
 	},
 ];
 
+export const startEntries: GettingStartedStartEntryContent =
+	product.applicationName === 'anagu-ia'
+		? anaguStartEntries
+		: vscodeStartEntries;
+
 const Button = (title: string, href: string) => `[${title}](${href})`;
 
 const CopilotStepTitle = localize('gettingStarted.copilotSetup.title', "Use AI features with Copilot for free");
@@ -249,7 +258,7 @@ function createCopilotSetupStep(id: string, button: string, when: string, includ
 	};
 }
 
-export const walkthroughs: GettingStartedWalkthroughContent = [
+export const vscodeWalkthroughs: GettingStartedWalkthroughContent = [
 	{
 		id: 'Setup',
 		title: localize('gettingStarted.setup.title', "Get started with VS Code"),
@@ -619,3 +628,8 @@ export const walkthroughs: GettingStartedWalkthroughContent = [
 		}
 	}
 ];
+
+export const walkthroughs: GettingStartedWalkthroughContent =
+	product.applicationName === 'anagu-ia'
+		? anaguWalkthroughs
+		: vscodeWalkthroughs;

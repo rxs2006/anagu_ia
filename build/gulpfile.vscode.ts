@@ -99,6 +99,8 @@ const vscodeResourceIncludes = [
 	// Welcome
 	'out-build/vs/workbench/contrib/welcomeGettingStarted/common/media/**/*.{svg,png}',
 	'out-build/vs/workbench/contrib/welcomeOnboarding/browser/media/*.svg',
+	'vs/workbench/contrib/anaguWelcome/browser/media/**/*.svg',
+	'vs/workbench/contrib/anaguWelcome/browser/media/**/*.png',	
 
 	// Chat Pet
 	'out-build/vs/workbench/contrib/chat/browser/widget/media/chatPet/*.{gif,png}',
