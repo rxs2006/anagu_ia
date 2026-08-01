@@ -63,6 +63,7 @@ import { SET_VARIABLE_ID, VIEW_MEMORY_ID, VariablesView } from './variablesView.
 import { ADD_WATCH_ID, ADD_WATCH_LABEL, REMOVE_WATCH_EXPRESSIONS_COMMAND_ID, REMOVE_WATCH_EXPRESSIONS_LABEL, WatchExpressionsView } from './watchExpressionsView.js';
 import { WelcomeView } from './welcomeView.js';
 import { DebugChatContextContribution } from './debugChatIntegration.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 // Register services
 import './debug.service.contribution.js';
@@ -261,8 +262,19 @@ MenuRegistry.appendMenuItem(MenuId.EditorTitle, { submenu: MenuId.EditorTitleRun
 MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 	submenu: MenuId.MenubarDebugMenu,
 	title: {
-		...nls.localize2('runMenu', "Run"),
-		mnemonicTitle: nls.localize({ key: 'mRun', comment: ['&& denotes a mnemonic'] }, "&&Run")
+		value: branding.isAnagu
+			? nls.localize('anagu.runMenu', "Executar")
+			: nls.localize('runMenu', "Run"),
+		original: 'Run',
+		mnemonicTitle: branding.isAnagu
+			? nls.localize(
+				{ key: 'anagu.mRun', comment: ['&& denotes a mnemonic'] },
+				"&&Executar"
+			)
+			: nls.localize(
+				{ key: 'mRun', comment: ['&& denotes a mnemonic'] },
+				"&&Run"
+			)
 	},
 	order: 6,
 	when: IsSessionsWindowContext.negate()
