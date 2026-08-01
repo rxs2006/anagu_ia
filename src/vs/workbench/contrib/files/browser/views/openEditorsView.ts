@@ -5,6 +5,7 @@
 
 import './media/openeditors.css';
 import * as nls from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { RunOnceScheduler } from '../../../../../base/common/async.js';
 import { IAction, ActionRunner, WorkbenchActionExecutedEvent, WorkbenchActionExecutedClassification } from '../../../../../base/common/actions.js';
 import * as dom from '../../../../../base/browser/dom.js';
@@ -64,7 +65,9 @@ export class OpenEditorsView extends ViewPane {
 	private static readonly DEFAULT_VISIBLE_OPEN_EDITORS = 9;
 	private static readonly DEFAULT_MIN_VISIBLE_OPEN_EDITORS = 0;
 	static readonly ID = 'workbench.explorer.openEditorsView';
-	static readonly NAME: ILocalizedString = nls.localize2({ key: 'openEditors', comment: ['Open is an adjective'] }, "Open Editors");
+	static readonly NAME: ILocalizedString = branding.isAnagu
+	? nls.localize2('anagu.openEditors', "Arquivos Abertos")
+	: nls.localize2({ key: 'openEditors', comment: ['Open is an adjective'] }, "Open Editors");
 
 	private dirtyCountElement!: HTMLElement;
 	private listRefreshScheduler: RunOnceScheduler | undefined;
@@ -868,7 +871,9 @@ class OpenEditorsDragAndDrop implements IListDragAndDrop<OpenEditor | IEditorGro
 class OpenEditorsAccessibilityProvider implements IListAccessibilityProvider<OpenEditor | IEditorGroup> {
 
 	getWidgetAriaLabel(): string {
-		return nls.localize('openEditors', "Open Editors");
+		return branding.isAnagu
+			? nls.localize('anagu.openEditorsWidget', "Arquivos Abertos")
+			: nls.localize('openEditors', "Open Editors");
 	}
 
 	getAriaLabel(element: OpenEditor | IEditorGroup): string | null {

@@ -132,7 +132,7 @@ MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 	submenu: MenuId.MenubarPreferencesMenu,
 	title: {
-		value: branding.isAnagu ? 'Preferências' : 'Preferences',
+		value: branding.isAnagu ? branding.menu.preferences : 'Preferences',
 		original: 'Preferences',
 		mnemonicTitle: branding.isAnagu
 			? localize(

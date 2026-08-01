@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { isWindows, OperatingSystem, OS } from '../../../../base/common/platform.js';
 import { extname, basename, isAbsolute } from '../../../../base/common/path.js';
 import * as resources from '../../../../base/common/resources.js';
@@ -63,18 +64,18 @@ import { VSBuffer } from '../../../../base/common/buffer.js';
 import { getPathForFile } from '../../../../platform/dnd/browser/dnd.js';
 
 export const NEW_FILE_COMMAND_ID = 'explorer.newFile';
-export const NEW_FILE_LABEL = nls.localize2('newFile', "New File...");
+export const NEW_FILE_LABEL = (branding.isAnagu ? nls.localize2('anagu.newFile', "Novo Arquivo...") : nls.localize2('newFile', "New File..."));
 export const NEW_FOLDER_COMMAND_ID = 'explorer.newFolder';
-export const NEW_FOLDER_LABEL = nls.localize2('newFolder', "New Folder...");
-export const TRIGGER_RENAME_LABEL = nls.localize('rename', "Rename...");
-export const MOVE_FILE_TO_TRASH_LABEL = nls.localize('delete', "Delete");
-export const COPY_FILE_LABEL = nls.localize('copyFile', "Copy");
-export const PASTE_FILE_LABEL = nls.localize('pasteFile', "Paste");
+export const NEW_FOLDER_LABEL = (branding.isAnagu ? nls.localize2('anagu.newFolder', "Nova Pasta...") : nls.localize2('newFolder', "New Folder..."));
+export const TRIGGER_RENAME_LABEL = (branding.isAnagu ? nls.localize('anagu.rename', "Renomear...") : nls.localize('rename', "Rename..."));
+export const MOVE_FILE_TO_TRASH_LABEL = (branding.isAnagu ? nls.localize('anagu.delete', "Excluir") : nls.localize('delete', "Delete"));
+export const COPY_FILE_LABEL = (branding.isAnagu ? nls.localize('anagu.copyFile', "Copiar") : nls.localize('copyFile', "Copy"));
+export const PASTE_FILE_LABEL = (branding.isAnagu ? nls.localize('anagu.pasteFile', "Colar") : nls.localize('pasteFile', "Paste"));
 export const FileCopiedContext = new RawContextKey<boolean>('fileCopied', false);
 export const DOWNLOAD_COMMAND_ID = 'explorer.download';
-export const DOWNLOAD_LABEL = nls.localize('download', "Download...");
+export const DOWNLOAD_LABEL = (branding.isAnagu ? nls.localize('anagu.download', "Baixar...") : nls.localize('download', "Download..."));
 export const UPLOAD_COMMAND_ID = 'explorer.upload';
-export const UPLOAD_LABEL = nls.localize('upload', "Upload...");
+export const UPLOAD_LABEL = (branding.isAnagu ? nls.localize('anagu.upload', "Enviar...") : nls.localize('upload', "Upload..."));
 const CONFIRM_DELETE_SETTING_KEY = 'explorer.confirmDelete';
 const MAX_UNDO_FILE_SIZE = 5000000; // 5mb
 
@@ -88,9 +89,9 @@ async function refreshIfSeparator(value: string, explorerService: IExplorerServi
 async function deleteFiles(explorerService: IExplorerService, workingCopyFileService: IWorkingCopyFileService, dialogService: IDialogService, configurationService: IConfigurationService, filesConfigurationService: IFilesConfigurationService, elements: ExplorerItem[], useTrash: boolean, skipConfirm = false, ignoreIfNotExists = false): Promise<void> {
 	let primaryButton: string;
 	if (useTrash) {
-		primaryButton = isWindows ? nls.localize('deleteButtonLabelRecycleBin', "&&Move to Recycle Bin") : nls.localize({ key: 'deleteButtonLabelTrash', comment: ['&& denotes a mnemonic'] }, "&&Move to Trash");
+		primaryButton = isWindows ? (branding.isAnagu ? nls.localize('anagu.deleteButtonLabelRecycleBin', "&&Mover para a Lixeira") : nls.localize('deleteButtonLabelRecycleBin', "&&Move to Recycle Bin")) : (branding.isAnagu ? nls.localize('anagu.deleteButtonLabelTrash', "&&Mover para a Lixeira") : nls.localize({ key: 'deleteButtonLabelTrash', comment: ['&& denotes a mnemonic'] }, "&&Move to Trash"));
 	} else {
-		primaryButton = nls.localize({ key: 'deleteButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Delete");
+		primaryButton = (branding.isAnagu ? nls.localize('anagu.deleteButtonLabel', "&&Excluir") : nls.localize({ key: 'deleteButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Delete"));
 	}
 
 	// Handle dirty
@@ -105,21 +106,21 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 	if (dirtyWorkingCopies.size) {
 		let message: string;
 		if (distinctElements.length > 1) {
-			message = nls.localize('dirtyMessageFilesDelete', "You are deleting files with unsaved changes. Do you want to continue?");
+			message = (branding.isAnagu ? nls.localize('anagu.dirtyMessageFilesDelete', "Você está excluindo arquivos com alterações não salvas. Deseja continuar?") : nls.localize('dirtyMessageFilesDelete', "You are deleting files with unsaved changes. Do you want to continue?"));
 		} else if (distinctElements[0].isDirectory) {
 			if (dirtyWorkingCopies.size === 1) {
-				message = nls.localize('dirtyMessageFolderOneDelete', "You are deleting a folder {0} with unsaved changes in 1 file. Do you want to continue?", distinctElements[0].name);
+				message = (branding.isAnagu ? nls.localize('anagu.dirtyMessageFolderOneDelete', "Você está excluindo a pasta {0}, que contém alterações não salvas em 1 arquivo. Deseja continuar?", distinctElements[0].name) : nls.localize('dirtyMessageFolderOneDelete', "You are deleting a folder {0} with unsaved changes in 1 file. Do you want to continue?", distinctElements[0].name));
 			} else {
-				message = nls.localize('dirtyMessageFolderDelete', "You are deleting a folder {0} with unsaved changes in {1} files. Do you want to continue?", distinctElements[0].name, dirtyWorkingCopies.size);
+				message = (branding.isAnagu ? nls.localize('anagu.dirtyMessageFolderDelete', "Você está excluindo a pasta {0}, que contém alterações não salvas em {1} arquivos. Deseja continuar?", distinctElements[0].name, dirtyWorkingCopies.size) : nls.localize('dirtyMessageFolderDelete', "You are deleting a folder {0} with unsaved changes in {1} files. Do you want to continue?", distinctElements[0].name, dirtyWorkingCopies.size));
 			}
 		} else {
-			message = nls.localize('dirtyMessageFileDelete', "You are deleting {0} with unsaved changes. Do you want to continue?", distinctElements[0].name);
+			message = (branding.isAnagu ? nls.localize('anagu.dirtyMessageFileDelete', "Você está excluindo {0}, que possui alterações não salvas. Deseja continuar?", distinctElements[0].name) : nls.localize('dirtyMessageFileDelete', "You are deleting {0} with unsaved changes. Do you want to continue?", distinctElements[0].name));
 		}
 
 		const response = await dialogService.confirm({
 			type: 'warning',
 			message,
-			detail: nls.localize('dirtyWarning', "Your changes will be lost if you don't save them."),
+			detail: (branding.isAnagu ? nls.localize('anagu.dirtyWarning', "Suas alterações serão perdidas se não forem salvas.") : nls.localize('dirtyWarning', "Your changes will be lost if you don't save them.")),
 			primaryButton
 		});
 
@@ -136,18 +137,18 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 		if (readonlyResources.length) {
 			let message: string;
 			if (readonlyResources.length > 1) {
-				message = nls.localize('readonlyMessageFilesDelete', "You are deleting files that are configured to be read-only. Do you want to continue?");
+				message = (branding.isAnagu ? nls.localize('anagu.readonlyMessageFilesDelete', "Você está excluindo arquivos configurados como somente leitura. Deseja continuar?") : nls.localize('readonlyMessageFilesDelete', "You are deleting files that are configured to be read-only. Do you want to continue?"));
 			} else if (readonlyResources[0].isDirectory) {
-				message = nls.localize('readonlyMessageFolderOneDelete', "You are deleting a folder {0} that is configured to be read-only. Do you want to continue?", distinctElements[0].name);
+				message = (branding.isAnagu ? nls.localize('anagu.readonlyMessageFolderOneDelete', "Você está excluindo a pasta {0}, configurada como somente leitura. Deseja continuar?", distinctElements[0].name) : nls.localize('readonlyMessageFolderOneDelete', "You are deleting a folder {0} that is configured to be read-only. Do you want to continue?", distinctElements[0].name));
 			} else {
-				message = nls.localize('readonlyMessageFolderDelete', "You are deleting a file {0} that is configured to be read-only. Do you want to continue?", distinctElements[0].name);
+				message = (branding.isAnagu ? nls.localize('anagu.readonlyMessageFolderDelete', "Você está excluindo o arquivo {0}, configurado como somente leitura. Deseja continuar?", distinctElements[0].name) : nls.localize('readonlyMessageFolderDelete', "You are deleting a file {0} that is configured to be read-only. Do you want to continue?", distinctElements[0].name));
 			}
 
 			const response = await dialogService.confirm({
 				type: 'warning',
 				message,
-				detail: nls.localize('continueDetail', "The read-only protection will be overridden if you continue."),
-				primaryButton: nls.localize('continueButtonLabel', "Continue")
+				detail: (branding.isAnagu ? nls.localize('anagu.continueDetail', "A proteção de somente leitura será ignorada se você continuar.") : nls.localize('continueDetail', "The read-only protection will be overridden if you continue.")),
+				primaryButton: (branding.isAnagu ? nls.localize('anagu.continueButtonLabel', "Continuar") : nls.localize('continueButtonLabel', "Continue"))
 			});
 
 			if (!response.confirmed) {
@@ -159,8 +160,8 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 	let confirmation: IConfirmationResult;
 
 	// We do not support undo of folders, so in that case the delete action is irreversible
-	const deleteDetail = distinctElements.some(e => e.isDirectory) ? nls.localize('irreversible', "This action is irreversible!") :
-		distinctElements.length > 1 ? nls.localize('restorePlural', "You can restore these files using the Undo command.") : nls.localize('restore', "You can restore this file using the Undo command.");
+	const deleteDetail = distinctElements.some(e => e.isDirectory) ? (branding.isAnagu ? nls.localize('anagu.irreversible', "Esta ação é irreversível!") : nls.localize('irreversible', "This action is irreversible!")) :
+		distinctElements.length > 1 ? (branding.isAnagu ? nls.localize('anagu.restorePlural', "Você pode restaurar estes arquivos usando o comando Desfazer.") : nls.localize('restorePlural', "You can restore these files using the Undo command.")) : (branding.isAnagu ? nls.localize('anagu.restore', "Você pode restaurar este arquivo usando o comando Desfazer.") : nls.localize('restore', "You can restore this file using the Undo command."));
 
 	// Check if we need to ask for confirmation at all
 	if (skipConfirm || configurationService.getValue<boolean>(CONFIRM_DELETE_SETTING_KEY) === false) {
@@ -172,9 +173,9 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 		let { message, detail } = getMoveToTrashMessage(distinctElements);
 		detail += detail ? '\n' : '';
 		if (isWindows) {
-			detail += distinctElements.length > 1 ? nls.localize('undoBinFiles', "You can restore these files from the Recycle Bin.") : nls.localize('undoBin', "You can restore this file from the Recycle Bin.");
+			detail += distinctElements.length > 1 ? (branding.isAnagu ? nls.localize('anagu.undoBinFiles', "Você pode restaurar estes arquivos pela Lixeira.") : nls.localize('undoBinFiles', "You can restore these files from the Recycle Bin.")) : (branding.isAnagu ? nls.localize('anagu.undoBin', "Você pode restaurar este arquivo pela Lixeira.") : nls.localize('undoBin', "You can restore this file from the Recycle Bin."));
 		} else {
-			detail += distinctElements.length > 1 ? nls.localize('undoTrashFiles', "You can restore these files from the Trash.") : nls.localize('undoTrash', "You can restore this file from the Trash.");
+			detail += distinctElements.length > 1 ? (branding.isAnagu ? nls.localize('anagu.undoTrashFiles', "Você pode restaurar estes arquivos pela Lixeira.") : nls.localize('undoTrashFiles', "You can restore these files from the Trash.")) : (branding.isAnagu ? nls.localize('anagu.undoTrash', "Você pode restaurar este arquivo pela Lixeira.") : nls.localize('undoTrash', "You can restore this file from the Trash."));
 		}
 
 		confirmation = await dialogService.confirm({
@@ -182,7 +183,7 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 			detail,
 			primaryButton,
 			checkbox: {
-				label: nls.localize('doNotAskAgain', "Do not ask me again")
+				label: (branding.isAnagu ? nls.localize('anagu.doNotAskAgain', "Não perguntar novamente") : nls.localize('doNotAskAgain', "Do not ask me again"))
 			}
 		});
 	}
@@ -214,8 +215,8 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 	try {
 		const resourceFileEdits = distinctElements.map(e => new ResourceFileEdit(e.resource, undefined, { recursive: true, folder: e.isDirectory, ignoreIfNotExists, skipTrashBin: !useTrash, maxSize: MAX_UNDO_FILE_SIZE }));
 		const options = {
-			undoLabel: distinctElements.length > 1 ? nls.localize({ key: 'deleteBulkEdit', comment: ['Placeholder will be replaced by the number of files deleted'] }, "Delete {0} files", distinctElements.length) : nls.localize({ key: 'deleteFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file deleted'] }, "Delete {0}", distinctElements[0].name),
-			progressLabel: distinctElements.length > 1 ? nls.localize({ key: 'deletingBulkEdit', comment: ['Placeholder will be replaced by the number of files deleted'] }, "Deleting {0} files", distinctElements.length) : nls.localize({ key: 'deletingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file deleted'] }, "Deleting {0}", distinctElements[0].name),
+			undoLabel: distinctElements.length > 1 ? (branding.isAnagu ? nls.localize('anagu.deleteBulkEdit', "Excluir {0} arquivos", distinctElements.length) : nls.localize({ key: 'deleteBulkEdit', comment: ['Placeholder will be replaced by the number of files deleted'] }, "Delete {0} files", distinctElements.length)) : (branding.isAnagu ? nls.localize('anagu.deleteFileBulkEdit', "Excluir {0}", distinctElements[0].name) : nls.localize({ key: 'deleteFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file deleted'] }, "Delete {0}", distinctElements[0].name)),
+			progressLabel: distinctElements.length > 1 ? (branding.isAnagu ? nls.localize('anagu.deletingBulkEdit', "Excluindo {0} arquivos", distinctElements.length) : nls.localize({ key: 'deletingBulkEdit', comment: ['Placeholder will be replaced by the number of files deleted'] }, "Deleting {0} files", distinctElements.length)) : (branding.isAnagu ? nls.localize('anagu.deletingFileBulkEdit', "Excluindo {0}", distinctElements[0].name) : nls.localize({ key: 'deletingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file deleted'] }, "Deleting {0}", distinctElements[0].name)),
 		};
 		await explorerService.applyBulkEdit(resourceFileEdits, options);
 	} catch (error) {
@@ -225,12 +226,12 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 		let detailMessage: string | undefined;
 		let primaryButton: string;
 		if (useTrash) {
-			errorMessage = isWindows ? nls.localize('binFailed', "Failed to delete using the Recycle Bin. Do you want to permanently delete instead?") : nls.localize('trashFailed', "Failed to delete using the Trash. Do you want to permanently delete instead?");
+			errorMessage = isWindows ? (branding.isAnagu ? nls.localize('anagu.binFailed', "Não foi possível mover para a Lixeira. Deseja excluir permanentemente?") : nls.localize('binFailed', "Failed to delete using the Recycle Bin. Do you want to permanently delete instead?")) : (branding.isAnagu ? nls.localize('anagu.trashFailed', "Não foi possível mover para a Lixeira. Deseja excluir permanentemente?") : nls.localize('trashFailed', "Failed to delete using the Trash. Do you want to permanently delete instead?"));
 			detailMessage = deleteDetail;
-			primaryButton = nls.localize({ key: 'deletePermanentlyButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Delete Permanently");
+			primaryButton = (branding.isAnagu ? nls.localize('anagu.deletePermanentlyButtonLabel', "&&Excluir permanentemente") : nls.localize({ key: 'deletePermanentlyButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Delete Permanently"));
 		} else {
 			errorMessage = toErrorMessage(error, false);
-			primaryButton = nls.localize({ key: 'retryButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Retry");
+			primaryButton = (branding.isAnagu ? nls.localize('anagu.retryButtonLabel', "&&Tentar novamente") : nls.localize({ key: 'retryButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Retry"));
 		}
 
 		const res = await dialogService.confirm({
@@ -256,7 +257,7 @@ async function deleteFiles(explorerService: IExplorerService, workingCopyFileSer
 function getMoveToTrashMessage(distinctElements: ExplorerItem[]): { message: string; detail: string } {
 	if (containsBothDirectoryAndFile(distinctElements)) {
 		return {
-			message: nls.localize('confirmMoveTrashMessageFilesAndDirectories', "Are you sure you want to delete the following {0} files/directories and their contents?", distinctElements.length),
+			message: (branding.isAnagu ? nls.localize('anagu.confirmMoveTrashMessageFilesAndDirectories', "Deseja excluir os {0} arquivos e pastas selecionados, incluindo seus conteúdos?", distinctElements.length) : nls.localize('confirmMoveTrashMessageFilesAndDirectories', "Are you sure you want to delete the following {0} files/directories and their contents?", distinctElements.length)),
 			detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 		};
 	}
@@ -264,28 +265,28 @@ function getMoveToTrashMessage(distinctElements: ExplorerItem[]): { message: str
 	if (distinctElements.length > 1) {
 		if (distinctElements[0].isDirectory) {
 			return {
-				message: nls.localize('confirmMoveTrashMessageMultipleDirectories', "Are you sure you want to delete the following {0} directories and their contents?", distinctElements.length),
+				message: (branding.isAnagu ? nls.localize('anagu.confirmMoveTrashMessageMultipleDirectories', "Deseja excluir as {0} pastas selecionadas e seus conteúdos?", distinctElements.length) : nls.localize('confirmMoveTrashMessageMultipleDirectories', "Are you sure you want to delete the following {0} directories and their contents?", distinctElements.length)),
 				detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 			};
 		}
 
 		return {
-			message: nls.localize('confirmMoveTrashMessageMultiple', "Are you sure you want to delete the following {0} files?", distinctElements.length),
+			message: (branding.isAnagu ? nls.localize('anagu.confirmMoveTrashMessageMultiple', "Deseja excluir os {0} arquivos selecionados?", distinctElements.length) : nls.localize('confirmMoveTrashMessageMultiple', "Are you sure you want to delete the following {0} files?", distinctElements.length)),
 			detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 		};
 	}
 
 	if (distinctElements[0].isDirectory && !distinctElements[0].isSymbolicLink) {
-		return { message: nls.localize('confirmMoveTrashMessageFolder', "Are you sure you want to delete '{0}' and its contents?", distinctElements[0].name), detail: '' };
+		return { message: (branding.isAnagu ? nls.localize('anagu.confirmMoveTrashMessageFolder', "Deseja excluir '{0}' e todo o seu conteúdo?", distinctElements[0].name) : nls.localize('confirmMoveTrashMessageFolder', "Are you sure you want to delete '{0}' and its contents?", distinctElements[0].name)), detail: '' };
 	}
 
-	return { message: nls.localize('confirmMoveTrashMessageFile', "Are you sure you want to delete '{0}'?", distinctElements[0].name), detail: '' };
+	return { message: (branding.isAnagu ? nls.localize('anagu.confirmMoveTrashMessageFile', "Deseja excluir '{0}'?", distinctElements[0].name) : nls.localize('confirmMoveTrashMessageFile', "Are you sure you want to delete '{0}'?", distinctElements[0].name)), detail: '' };
 }
 
 function getDeleteMessage(distinctElements: ExplorerItem[]): { message: string; detail: string } {
 	if (containsBothDirectoryAndFile(distinctElements)) {
 		return {
-			message: nls.localize('confirmDeleteMessageFilesAndDirectories', "Are you sure you want to permanently delete the following {0} files/directories and their contents?", distinctElements.length),
+			message: (branding.isAnagu ? nls.localize('anagu.confirmDeleteMessageFilesAndDirectories', "Deseja excluir permanentemente os {0} arquivos e pastas selecionados, incluindo seus conteúdos?", distinctElements.length) : nls.localize('confirmDeleteMessageFilesAndDirectories', "Are you sure you want to permanently delete the following {0} files/directories and their contents?", distinctElements.length)),
 			detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 		};
 	}
@@ -293,22 +294,22 @@ function getDeleteMessage(distinctElements: ExplorerItem[]): { message: string; 
 	if (distinctElements.length > 1) {
 		if (distinctElements[0].isDirectory) {
 			return {
-				message: nls.localize('confirmDeleteMessageMultipleDirectories', "Are you sure you want to permanently delete the following {0} directories and their contents?", distinctElements.length),
+				message: (branding.isAnagu ? nls.localize('anagu.confirmDeleteMessageMultipleDirectories', "Deseja excluir permanentemente as {0} pastas selecionadas e seus conteúdos?", distinctElements.length) : nls.localize('confirmDeleteMessageMultipleDirectories', "Are you sure you want to permanently delete the following {0} directories and their contents?", distinctElements.length)),
 				detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 			};
 		}
 
 		return {
-			message: nls.localize('confirmDeleteMessageMultiple', "Are you sure you want to permanently delete the following {0} files?", distinctElements.length),
+			message: (branding.isAnagu ? nls.localize('anagu.confirmDeleteMessageMultiple', "Deseja excluir permanentemente os {0} arquivos selecionados?", distinctElements.length) : nls.localize('confirmDeleteMessageMultiple', "Are you sure you want to permanently delete the following {0} files?", distinctElements.length)),
 			detail: getFileNamesMessage(distinctElements.map(e => e.resource))
 		};
 	}
 
 	if (distinctElements[0].isDirectory) {
-		return { message: nls.localize('confirmDeleteMessageFolder', "Are you sure you want to permanently delete '{0}' and its contents?", distinctElements[0].name), detail: '' };
+		return { message: (branding.isAnagu ? nls.localize('anagu.confirmDeleteMessageFolder', "Deseja excluir permanentemente '{0}' e todo o seu conteúdo?", distinctElements[0].name) : nls.localize('confirmDeleteMessageFolder', "Are you sure you want to permanently delete '{0}' and its contents?", distinctElements[0].name)), detail: '' };
 	}
 
-	return { message: nls.localize('confirmDeleteMessageFile', "Are you sure you want to permanently delete '{0}'?", distinctElements[0].name), detail: '' };
+	return { message: (branding.isAnagu ? nls.localize('anagu.confirmDeleteMessageFile', "Deseja excluir permanentemente '{0}'?", distinctElements[0].name) : nls.localize('confirmDeleteMessageFile', "Are you sure you want to permanently delete '{0}'?", distinctElements[0].name)), detail: '' };
 }
 
 function containsBothDirectoryAndFile(distinctElements: ExplorerItem[]): boolean {
@@ -487,8 +488,8 @@ async function askForOverwrite(fileService: IFileService, dialogService: IDialog
 	// Ask for overwrite confirmation
 	const { confirmed } = await dialogService.confirm({
 		type: Severity.Warning,
-		message: nls.localize('confirmOverwrite', "A file or folder with the name '{0}' already exists in the destination folder. Do you want to replace it?", basename(targetResource.path)),
-		primaryButton: nls.localize('replaceButtonLabel', "&&Replace")
+		message: (branding.isAnagu ? nls.localize('anagu.confirmOverwrite', "Já existe um arquivo ou pasta chamado '{0}' no destino. Deseja substituí-lo?", basename(targetResource.path)) : nls.localize('confirmOverwrite', "A file or folder with the name '{0}' already exists in the destination folder. Do you want to replace it?", basename(targetResource.path))),
+		primaryButton: (branding.isAnagu ? nls.localize('anagu.replaceButtonLabel', "&&Substituir") : nls.localize('replaceButtonLabel', "&&Replace"))
 	});
 	return confirmed;
 }
@@ -497,7 +498,7 @@ async function askForOverwrite(fileService: IFileService, dialogService: IDialog
 export class GlobalCompareResourcesAction extends Action2 {
 
 	static readonly ID = 'workbench.files.action.compareFileWith';
-	static readonly LABEL = nls.localize2('globalCompareFile', "Compare Active File With...");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.globalCompareFile', "Comparar Arquivo Ativo Com...") : nls.localize2('globalCompareFile', "Compare Active File With..."));
 
 	constructor() {
 		super({
@@ -507,7 +508,7 @@ export class GlobalCompareResourcesAction extends Action2 {
 			category: Categories.File,
 			precondition: ContextKeyExpr.and(ActiveEditorContext, IsSessionsWindowContext.negate()),
 			metadata: {
-				description: nls.localize2('compareFileWithMeta', "Opens a picker to select a file to diff with the active editor.")
+				description: (branding.isAnagu ? nls.localize2('anagu.compareFileWithMeta', "Abre uma lista para selecionar um arquivo e compará-lo com o editor ativo.") : nls.localize2('compareFileWithMeta', "Opens a picker to select a file to diff with the active editor."))
 			}
 		});
 	}
@@ -541,11 +542,11 @@ export class ToggleAutoSaveAction extends Action2 {
 	constructor() {
 		super({
 			id: ToggleAutoSaveAction.ID,
-			title: nls.localize2('toggleAutoSave', "Toggle Auto Save"),
+			title: (branding.isAnagu ? nls.localize2('anagu.toggleAutoSave', "Alternar Salvamento Automático") : nls.localize2('toggleAutoSave', "Toggle Auto Save")),
 			f1: true,
 			category: Categories.File,
 			precondition: IsSessionsWindowContext.negate(),
-			metadata: { description: nls.localize2('toggleAutoSaveDescription', "Toggle the ability to save files automatically after typing") }
+			metadata: { description: (branding.isAnagu ? nls.localize2('anagu.toggleAutoSaveDescription', "Ativa ou desativa o salvamento automático de arquivos após a digitação.") : nls.localize2('toggleAutoSaveDescription', "Toggle the ability to save files automatically after typing")) }
 		});
 	}
 
@@ -601,7 +602,7 @@ abstract class BaseSaveAllAction extends Action {
 export class SaveAllInGroupAction extends BaseSaveAllAction {
 
 	static readonly ID = 'workbench.files.action.saveAllInGroup';
-	static readonly LABEL = nls.localize('saveAllInGroup', "Save All in Group");
+	static readonly LABEL = (branding.isAnagu ? nls.localize('anagu.saveAllInGroup', "Salvar Todos do Grupo") : nls.localize('saveAllInGroup', "Save All in Group"));
 
 	override get class(): string {
 		return 'explorer-action ' + ThemeIcon.asClassName(Codicon.saveAll);
@@ -615,7 +616,7 @@ export class SaveAllInGroupAction extends BaseSaveAllAction {
 export class CloseGroupAction extends Action {
 
 	static readonly ID = 'workbench.files.action.closeGroup';
-	static readonly LABEL = nls.localize('closeGroup', "Close Group");
+	static readonly LABEL = (branding.isAnagu ? nls.localize('anagu.closeGroup', "Fechar Grupo") : nls.localize('closeGroup', "Close Group"));
 
 	constructor(id: string, label: string, @ICommandService private readonly commandService: ICommandService) {
 		super(id, label, ThemeIcon.asClassName(Codicon.closeAll));
@@ -629,7 +630,7 @@ export class CloseGroupAction extends Action {
 export class FocusFilesExplorer extends Action2 {
 
 	static readonly ID = 'workbench.files.action.focusFilesExplorer';
-	static readonly LABEL = nls.localize2('focusFilesExplorer', "Focus on Files Explorer");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.focusFilesExplorer', "Focar em Projetos") : nls.localize2('focusFilesExplorer', "Focus on Files Explorer"));
 
 	constructor() {
 		super({
@@ -639,7 +640,7 @@ export class FocusFilesExplorer extends Action2 {
 			category: Categories.File,
 			precondition: IsSessionsWindowContext.negate(),
 			metadata: {
-				description: nls.localize2('focusFilesExplorerMetadata', "Moves focus to the file explorer view container.")
+				description: (branding.isAnagu ? nls.localize2('anagu.focusFilesExplorerMetadata', "Move o foco para a área de projetos e arquivos.") : nls.localize2('focusFilesExplorerMetadata', "Moves focus to the file explorer view container."))
 			}
 		});
 	}
@@ -653,7 +654,7 @@ export class FocusFilesExplorer extends Action2 {
 export class ShowActiveFileInExplorer extends Action2 {
 
 	static readonly ID = 'workbench.files.action.showActiveFileInExplorer';
-	static readonly LABEL = nls.localize2('showInExplorer', "Reveal Active File in Explorer View");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.showInExplorer', "Mostrar Arquivo Ativo em Projetos") : nls.localize2('showInExplorer', "Reveal Active File in Explorer View"));
 
 	constructor() {
 		super({
@@ -663,7 +664,7 @@ export class ShowActiveFileInExplorer extends Action2 {
 			category: Categories.File,
 			precondition: IsSessionsWindowContext.negate(),
 			metadata: {
-				description: nls.localize2('showInExplorerMetadata', "Reveals and selects the active file within the explorer view.")
+				description: (branding.isAnagu ? nls.localize2('anagu.showInExplorerMetadata', "Mostra e seleciona o arquivo ativo na área de projetos.") : nls.localize2('showInExplorerMetadata', "Reveals and selects the active file within the explorer view."))
 			}
 		});
 	}
@@ -681,7 +682,7 @@ export class ShowActiveFileInExplorer extends Action2 {
 export class OpenActiveFileInEmptyWorkspace extends Action2 {
 
 	static readonly ID = 'workbench.action.files.showOpenedFileInNewWindow';
-	static readonly LABEL = nls.localize2('openFileInEmptyWorkspace', "Open Active Editor in New Empty Workspace");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.openFileInEmptyWorkspace', "Abrir Editor Ativo em Nova Janela Vazia") : nls.localize2('openFileInEmptyWorkspace', "Open Active Editor in New Empty Workspace"));
 
 	constructor(
 	) {
@@ -692,7 +693,7 @@ export class OpenActiveFileInEmptyWorkspace extends Action2 {
 			category: Categories.File,
 			precondition: ContextKeyExpr.and(EmptyWorkspaceSupportContext, IsSessionsWindowContext.negate()),
 			metadata: {
-				description: nls.localize2('openFileInEmptyWorkspaceMetadata', "Opens the active editor in a new window with no folders open.")
+				description: (branding.isAnagu ? nls.localize2('anagu.openFileInEmptyWorkspaceMetadata', "Abre o editor ativo em uma nova janela sem projeto aberto.") : nls.localize2('openFileInEmptyWorkspaceMetadata', "Opens the active editor in a new window with no folders open."))
 			}
 		});
 	}
@@ -707,7 +708,7 @@ export class OpenActiveFileInEmptyWorkspace extends Action2 {
 		if (fileResource && fileService.hasProvider(fileResource)) {
 			hostService.openWindow([{ fileUri: fileResource }], { forceNewWindow: true });
 		} else {
-			dialogService.error(nls.localize('openFileToShowInNewWindow.unsupportedschema', "The active editor must contain an openable resource."));
+			dialogService.error((branding.isAnagu ? nls.localize('anagu.openFileToShowInNewWindow.unsupportedschema', "O editor ativo deve conter um recurso que possa ser aberto.") : nls.localize('openFileToShowInNewWindow.unsupportedschema', "The active editor must contain an openable resource.")));
 		}
 	}
 }
@@ -719,7 +720,7 @@ export function validateFileName(pathService: IPathService, item: ExplorerItem, 
 	// Name not provided
 	if (!name || name.length === 0 || /^\s+$/.test(name)) {
 		return {
-			content: nls.localize('emptyFileNameError', "A file or folder name must be provided."),
+			content: (branding.isAnagu ? nls.localize('anagu.emptyFileNameError', "Informe um nome para o arquivo ou pasta.") : nls.localize('emptyFileNameError', "A file or folder name must be provided.")),
 			severity: Severity.Error
 		};
 	}
@@ -727,7 +728,7 @@ export function validateFileName(pathService: IPathService, item: ExplorerItem, 
 	// Relative paths only
 	if (name[0] === '/' || name[0] === '\\') {
 		return {
-			content: nls.localize('fileNameStartsWithSlashError', "A file or folder name cannot start with a slash."),
+			content: (branding.isAnagu ? nls.localize('anagu.fileNameStartsWithSlashError', "O nome do arquivo ou pasta não pode começar com uma barra.") : nls.localize('fileNameStartsWithSlashError', "A file or folder name cannot start with a slash.")),
 			severity: Severity.Error
 		};
 	}
@@ -740,7 +741,7 @@ export function validateFileName(pathService: IPathService, item: ExplorerItem, 
 		const child = parent?.getChild(name);
 		if (child && child !== item) {
 			return {
-				content: nls.localize('fileNameExistsError', "A file or folder **{0}** already exists at this location. Please choose a different name.", name),
+				content: (branding.isAnagu ? nls.localize('anagu.fileNameExistsError', "Já existe um arquivo ou pasta chamado **{0}** neste local. Escolha outro nome.", name) : nls.localize('fileNameExistsError', "A file or folder **{0}** already exists at this location. Please choose a different name.", name)),
 				severity: Severity.Error
 			};
 		}
@@ -751,14 +752,14 @@ export function validateFileName(pathService: IPathService, item: ExplorerItem, 
 		// Escape * characters
 		const escapedName = name.replace(/\*/g, '\\*'); // CodeQL [SM02383] This only processes filenames which are enforced against having backslashes in them farther up in the stack.
 		return {
-			content: nls.localize('invalidFileNameError', "The name **{0}** is not valid as a file or folder name. Please choose a different name.", trimLongName(escapedName)),
+			content: (branding.isAnagu ? nls.localize('anagu.invalidFileNameError', "O nome **{0}** não é válido para um arquivo ou pasta. Escolha outro nome.", trimLongName(escapedName)) : nls.localize('invalidFileNameError', "The name **{0}** is not valid as a file or folder name. Please choose a different name.", trimLongName(escapedName))),
 			severity: Severity.Error
 		};
 	}
 
 	if (names.some(name => /^\s|\s$/.test(name))) {
 		return {
-			content: nls.localize('fileNameWhitespaceWarning', "Leading or trailing whitespace detected in file or folder name."),
+			content: (branding.isAnagu ? nls.localize('anagu.fileNameWhitespaceWarning', "Foram detectados espaços no início ou no final do nome do arquivo ou pasta.") : nls.localize('fileNameWhitespaceWarning', "Leading or trailing whitespace detected in file or folder name.")),
 			severity: Severity.Warning
 		};
 	}
@@ -792,7 +793,7 @@ function getWellFormedFileName(filename: string): string {
 export class CompareNewUntitledTextFilesAction extends Action2 {
 
 	static readonly ID = 'workbench.files.action.compareNewUntitledTextFiles';
-	static readonly LABEL = nls.localize2('compareNewUntitledTextFiles', "Compare New Untitled Text Files");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.compareNewUntitledTextFiles', "Comparar Novos Arquivos de Texto sem Título") : nls.localize2('compareNewUntitledTextFiles', "Compare New Untitled Text Files"));
 
 	constructor() {
 		super({
@@ -802,7 +803,7 @@ export class CompareNewUntitledTextFilesAction extends Action2 {
 			category: Categories.File,
 			precondition: IsSessionsWindowContext.negate(),
 			metadata: {
-				description: nls.localize2('compareNewUntitledTextFilesMeta', "Opens a new diff editor with two untitled files.")
+				description: (branding.isAnagu ? nls.localize2('anagu.compareNewUntitledTextFilesMeta', "Abre um novo comparador com dois arquivos sem título.") : nls.localize2('compareNewUntitledTextFilesMeta', "Opens a new diff editor with two untitled files."))
 			}
 		});
 	}
@@ -821,7 +822,7 @@ export class CompareNewUntitledTextFilesAction extends Action2 {
 export class CompareWithClipboardAction extends Action2 {
 
 	static readonly ID = 'workbench.files.action.compareWithClipboard';
-	static readonly LABEL = nls.localize2('compareWithClipboard', "Compare Active File with Clipboard");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.compareWithClipboard', "Comparar Arquivo Ativo com a Área de Transferência") : nls.localize2('compareWithClipboard', "Compare Active File with Clipboard"));
 
 	private registrationDisposal: IDisposable | undefined;
 	private static SCHEME_COUNTER = 0;
@@ -835,7 +836,7 @@ export class CompareWithClipboardAction extends Action2 {
 			precondition: IsSessionsWindowContext.negate(),
 			keybinding: { primary: KeyChord(KeyMod.CtrlCmd | KeyCode.KeyK, KeyCode.KeyC), weight: KeybindingWeight.WorkbenchContrib },
 			metadata: {
-				description: nls.localize2('compareWithClipboardMeta', "Opens a new diff editor to compare the active file with the contents of the clipboard.")
+				description: (branding.isAnagu ? nls.localize2('anagu.compareWithClipboardMeta', "Abre um comparador entre o arquivo ativo e o conteúdo da área de transferência.") : nls.localize2('compareWithClipboardMeta', "Opens a new diff editor to compare the active file with the contents of the clipboard."))
 			}
 		});
 	}
@@ -855,7 +856,7 @@ export class CompareWithClipboardAction extends Action2 {
 			}
 
 			const name = resources.basename(resource);
-			const editorLabel = nls.localize('clipboardComparisonLabel', "Clipboard ↔ {0}", name);
+			const editorLabel = (branding.isAnagu ? nls.localize('anagu.clipboardComparisonLabel', "Área de Transferência ↔ {0}", name) : nls.localize('clipboardComparisonLabel', "Clipboard ↔ {0}", name));
 
 			await editorService.openEditor({
 				original: { resource: resource.with({ scheme }) },
@@ -893,7 +894,7 @@ class ClipboardContentProvider implements ITextModelContentProvider {
 function onErrorWithRetry(notificationService: INotificationService, error: unknown, retry: () => Promise<unknown>): void {
 	notificationService.prompt(Severity.Error, toErrorMessage(error, false),
 		[{
-			label: nls.localize('retry', "Retry"),
+			label: (branding.isAnagu ? nls.localize('anagu.retry', "Tentar novamente") : nls.localize('retry', "Retry")),
 			run: () => retry()
 		}]
 	);
@@ -922,7 +923,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
 		// Can happen in empty workspace case (https://github.com/microsoft/vscode/issues/100604)
 
 		if (isFolder) {
-			throw new Error('Open a folder or workspace first.');
+			throw new Error(branding.isAnagu ? 'Abra um projeto ou uma pasta primeiro.' : 'Open a folder or workspace first.');
 		}
 
 		return commandService.executeCommand(NEW_UNTITLED_FILE_COMMAND_ID);
@@ -938,7 +939,7 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
 	}
 
 	if (folder.isReadonly) {
-		throw new Error('Parent folder is readonly.');
+		throw new Error(branding.isAnagu ? 'A pasta principal é somente leitura.' : 'Parent folder is readonly.');
 	}
 
 	const newStat = new NewExplorerItem(fileService, configService, filesConfigService, folder, isFolder);
@@ -951,8 +952,8 @@ async function openExplorerAndCreate(accessor: ServicesAccessor, isFolder: boole
 				isFolder = true;
 			}
 			await explorerService.applyBulkEdit([new ResourceFileEdit(undefined, resourceToCreate, { folder: isFolder })], {
-				undoLabel: nls.localize('createBulkEdit', "Create {0}", value),
-				progressLabel: nls.localize('creatingBulkEdit', "Creating {0}", value),
+				undoLabel: (branding.isAnagu ? nls.localize('anagu.createBulkEdit', "Criar {0}", value) : nls.localize('createBulkEdit', "Create {0}", value)),
+				progressLabel: (branding.isAnagu ? nls.localize('anagu.creatingBulkEdit', "Criando {0}", value) : nls.localize('creatingBulkEdit', "Creating {0}", value)),
 				confirmBeforeUndo: true
 			});
 			await refreshIfSeparator(value, explorerService);
@@ -1020,8 +1021,8 @@ export const renameHandler = async (accessor: ServicesAccessor) => {
 					try {
 						await explorerService.applyBulkEdit([new ResourceFileEdit(stat.resource, targetResource)], {
 							confirmBeforeUndo: configurationService.getValue<IFilesConfiguration>().explorer.confirmUndo === UndoConfirmLevel.Verbose,
-							undoLabel: nls.localize('renameBulkEdit', "Rename {0} to {1}", stat.name, value),
-							progressLabel: nls.localize('renamingBulkEdit', "Renaming {0} to {1}", stat.name, value),
+							undoLabel: (branding.isAnagu ? nls.localize('anagu.renameBulkEdit', "Renomear {0} para {1}", stat.name, value) : nls.localize('renameBulkEdit', "Rename {0} to {1}", stat.name, value)),
+							progressLabel: (branding.isAnagu ? nls.localize('anagu.renamingBulkEdit', "Renomeando {0} para {1}", stat.name, value) : nls.localize('renamingBulkEdit', "Renaming {0} to {1}", stat.name, value)),
 						});
 						await refreshIfSeparator(value, explorerService);
 					} catch (e) {
@@ -1139,8 +1140,8 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 
 	if (confirmPasteNative && toPaste.files.length >= 1) {
 		const message = toPaste.files.length > 1 ?
-			nls.localize('confirmMultiPasteNative', "Are you sure you want to paste the following {0} items?", toPaste.files.length) :
-			nls.localize('confirmPasteNative', "Are you sure you want to paste '{0}'?", basename(toPaste.type === 'paths' ? toPaste.files[0].fsPath : toPaste.files[0].name));
+			(branding.isAnagu ? nls.localize('anagu.confirmMultiPasteNative', "Deseja colar os {0} itens selecionados?", toPaste.files.length) : nls.localize('confirmMultiPasteNative', "Are you sure you want to paste the following {0} items?", toPaste.files.length)) :
+			(branding.isAnagu ? nls.localize('anagu.confirmPasteNative', "Deseja colar '{0}'?", basename(toPaste.type === 'paths' ? toPaste.files[0].fsPath : toPaste.files[0].name)) : nls.localize('confirmPasteNative', "Are you sure you want to paste '{0}'?", basename(toPaste.type === 'paths' ? toPaste.files[0].fsPath : toPaste.files[0].name)));
 		const detail = toPaste.files.length > 1 ? getFileNamesMessage(toPaste.files.map(item => {
 			if (URI.isUri(item)) {
 				return item.fsPath;
@@ -1159,9 +1160,9 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 			message,
 			detail,
 			checkbox: {
-				label: nls.localize('doNotAskAgain', "Do not ask me again")
+				label: (branding.isAnagu ? nls.localize('anagu.doNotAskAgain', "Não perguntar novamente") : nls.localize('doNotAskAgain', "Do not ask me again"))
 			},
-			primaryButton: nls.localize({ key: 'pasteButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Paste")
+			primaryButton: (branding.isAnagu ? nls.localize('anagu.pasteButtonLabel', "&&Colar") : nls.localize({ key: 'pasteButtonLabel', comment: ['&& denotes a mnemonic'] }, "&&Paste"))
 		});
 
 		if (!confirmation.confirmed) {
@@ -1190,7 +1191,7 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 			// Check if target is ancestor of pasted folder
 			const sourceTargetPairs = coalesce(await Promise.all(toPaste.files.map(async fileToPaste => {
 				if (element.resource.toString() !== fileToPaste.toString() && resources.isEqualOrParent(element.resource, fileToPaste)) {
-					throw new Error(nls.localize('fileIsAncestor', "File to paste is an ancestor of the destination folder"));
+					throw new Error((branding.isAnagu ? nls.localize('anagu.fileIsAncestor', "O item a ser colado é uma pasta ancestral do destino.") : nls.localize('fileIsAncestor', "File to paste is an ancestor of the destination folder")));
 				}
 				const fileToPasteStat = await fileService.stat(fileToPaste);
 
@@ -1224,10 +1225,10 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 					const resourceFileEdits = sourceTargetPairs.map(pair => new ResourceFileEdit(pair.source, pair.target, { overwrite: incrementalNaming === 'disabled' }));
 					const options = {
 						confirmBeforeUndo: configurationService.getValue<IFilesConfiguration>().explorer.confirmUndo === UndoConfirmLevel.Verbose,
-						progressLabel: sourceTargetPairs.length > 1 ? nls.localize({ key: 'movingBulkEdit', comment: ['Placeholder will be replaced by the number of files being moved'] }, "Moving {0} files", sourceTargetPairs.length)
-							: nls.localize({ key: 'movingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file moved.'] }, "Moving {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target)),
-						undoLabel: sourceTargetPairs.length > 1 ? nls.localize({ key: 'moveBulkEdit', comment: ['Placeholder will be replaced by the number of files being moved'] }, "Move {0} files", sourceTargetPairs.length)
-							: nls.localize({ key: 'moveFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file moved.'] }, "Move {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target))
+						progressLabel: sourceTargetPairs.length > 1 ? (branding.isAnagu ? nls.localize('anagu.movingBulkEdit', "Movendo {0} arquivos", sourceTargetPairs.length) : nls.localize({ key: 'movingBulkEdit', comment: ['Placeholder will be replaced by the number of files being moved'] }, "Moving {0} files", sourceTargetPairs.length))
+							: (branding.isAnagu ? nls.localize('anagu.movingFileBulkEdit', "Movendo {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target)) : nls.localize({ key: 'movingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file moved.'] }, "Moving {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target))),
+						undoLabel: sourceTargetPairs.length > 1 ? (branding.isAnagu ? nls.localize('anagu.moveBulkEdit', "Mover {0} arquivos", sourceTargetPairs.length) : nls.localize({ key: 'moveBulkEdit', comment: ['Placeholder will be replaced by the number of files being moved'] }, "Move {0} files", sourceTargetPairs.length))
+							: (branding.isAnagu ? nls.localize('anagu.moveFileBulkEdit', "Mover {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target)) : nls.localize({ key: 'moveFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file moved.'] }, "Move {0}", resources.basenameOrAuthority(sourceTargetPairs[0].target)))
 					};
 					await explorerService.applyBulkEdit(resourceFileEdits, options);
 				} else {
@@ -1277,7 +1278,7 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 			}
 		}
 	} catch (e) {
-		notificationService.error(toErrorMessage(new Error(nls.localize('fileDeleted', "The file(s) to paste have been deleted or moved since you copied them. {0}", getErrorMessage(e))), false));
+		notificationService.error(toErrorMessage(new Error((branding.isAnagu ? nls.localize('anagu.fileDeleted', "Os arquivos a serem colados foram excluídos ou movidos desde a cópia. {0}", getErrorMessage(e)) : nls.localize('fileDeleted', "The file(s) to paste have been deleted or moved since you copied them. {0}", getErrorMessage(e)))), false));
 	} finally {
 		if (pasteShouldMove) {
 			// Cut is done. Make sure to clear cut state.
@@ -1290,10 +1291,10 @@ export const pasteFileHandler = async (accessor: ServicesAccessor, fileList?: Fi
 		const undoLevel = configurationService.getValue<IFilesConfiguration>().explorer.confirmUndo;
 		const options = {
 			confirmBeforeUndo: undoLevel === UndoConfirmLevel.Default || undoLevel === UndoConfirmLevel.Verbose,
-			progressLabel: targets.length > 1 ? nls.localize({ key: 'copyingBulkEdit', comment: ['Placeholder will be replaced by the number of files being copied'] }, "Copying {0} files", targets.length)
-				: nls.localize({ key: 'copyingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file copied.'] }, "Copying {0}", resources.basenameOrAuthority(targets[0])),
-			undoLabel: targets.length > 1 ? nls.localize({ key: 'copyBulkEdit', comment: ['Placeholder will be replaced by the number of files being copied'] }, "Paste {0} files", targets.length)
-				: nls.localize({ key: 'copyFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file copied.'] }, "Paste {0}", resources.basenameOrAuthority(targets[0]))
+			progressLabel: targets.length > 1 ? (branding.isAnagu ? nls.localize('anagu.copyingBulkEdit', "Copiando {0} arquivos", targets.length) : nls.localize({ key: 'copyingBulkEdit', comment: ['Placeholder will be replaced by the number of files being copied'] }, "Copying {0} files", targets.length))
+				: (branding.isAnagu ? nls.localize('anagu.copyingFileBulkEdit', "Copiando {0}", resources.basenameOrAuthority(targets[0])) : nls.localize({ key: 'copyingFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file copied.'] }, "Copying {0}", resources.basenameOrAuthority(targets[0]))),
+			undoLabel: targets.length > 1 ? (branding.isAnagu ? nls.localize('anagu.copyBulkEdit', "Colar {0} arquivos", targets.length) : nls.localize({ key: 'copyBulkEdit', comment: ['Placeholder will be replaced by the number of files being copied'] }, "Paste {0} files", targets.length))
+				: (branding.isAnagu ? nls.localize('anagu.copyFileBulkEdit', "Colar {0}", resources.basenameOrAuthority(targets[0])) : nls.localize({ key: 'copyFileBulkEdit', comment: ['Placeholder will be replaced by the name of the file copied.'] }, "Paste {0}", resources.basenameOrAuthority(targets[0])))
 		};
 		await explorerService.applyBulkEdit(resourceFileEdits, options);
 	}
@@ -1362,7 +1363,7 @@ class BaseSetActiveEditorReadonlyInSession extends Action2 {
 export class SetActiveEditorReadonlyInSession extends BaseSetActiveEditorReadonlyInSession {
 
 	static readonly ID = 'workbench.action.files.setActiveEditorReadonlyInSession';
-	static readonly LABEL = nls.localize2('setActiveEditorReadonlyInSession', "Set Active Editor Read-only in Session");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.setActiveEditorReadonlyInSession', "Definir Editor Ativo como Somente Leitura nesta Sessão") : nls.localize2('setActiveEditorReadonlyInSession', "Set Active Editor Read-only in Session"));
 
 	constructor() {
 		super(
@@ -1376,7 +1377,7 @@ export class SetActiveEditorReadonlyInSession extends BaseSetActiveEditorReadonl
 export class SetActiveEditorWriteableInSession extends BaseSetActiveEditorReadonlyInSession {
 
 	static readonly ID = 'workbench.action.files.setActiveEditorWriteableInSession';
-	static readonly LABEL = nls.localize2('setActiveEditorWriteableInSession', "Set Active Editor Writeable in Session");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.setActiveEditorWriteableInSession', "Definir Editor Ativo como Editável nesta Sessão") : nls.localize2('setActiveEditorWriteableInSession', "Set Active Editor Writeable in Session"));
 
 	constructor() {
 		super(
@@ -1390,7 +1391,7 @@ export class SetActiveEditorWriteableInSession extends BaseSetActiveEditorReadon
 export class ToggleActiveEditorReadonlyInSession extends BaseSetActiveEditorReadonlyInSession {
 
 	static readonly ID = 'workbench.action.files.toggleActiveEditorReadonlyInSession';
-	static readonly LABEL = nls.localize2('toggleActiveEditorReadonlyInSession', "Toggle Active Editor Read-only in Session");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.toggleActiveEditorReadonlyInSession', "Alternar Somente Leitura do Editor Ativo nesta Sessão") : nls.localize2('toggleActiveEditorReadonlyInSession', "Toggle Active Editor Read-only in Session"));
 
 	constructor() {
 		super(
@@ -1404,7 +1405,7 @@ export class ToggleActiveEditorReadonlyInSession extends BaseSetActiveEditorRead
 export class ResetActiveEditorReadonlyInSession extends BaseSetActiveEditorReadonlyInSession {
 
 	static readonly ID = 'workbench.action.files.resetActiveEditorReadonlyInSession';
-	static readonly LABEL = nls.localize2('resetActiveEditorReadonlyInSession', "Reset Active Editor Read-only in Session");
+	static readonly LABEL = (branding.isAnagu ? nls.localize2('anagu.resetActiveEditorReadonlyInSession', "Redefinir Somente Leitura do Editor Ativo nesta Sessão") : nls.localize2('resetActiveEditorReadonlyInSession', "Reset Active Editor Read-only in Session"));
 
 	constructor() {
 		super(

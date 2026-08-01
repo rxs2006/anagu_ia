@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as nls from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IViewletViewOptions } from '../../../../browser/parts/views/viewsViewlet.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { IThemeService } from '../../../../../platform/theme/common/themeService.js';
@@ -26,7 +27,9 @@ import { IHoverService } from '../../../../../platform/hover/browser/hover.js';
 export class EmptyView extends ViewPane {
 
 	static readonly ID: string = 'workbench.explorer.emptyView';
-	static readonly NAME: ILocalizedString = nls.localize2('noWorkspace', "No Folder Opened");
+	static readonly NAME: ILocalizedString = branding.isAnagu
+		? nls.localize2('anagu.noWorkspace', "Nenhum Projeto Aberto")
+		: nls.localize2('noWorkspace', "No Folder Opened");
 	private _disposed: boolean = false;
 
 	constructor(

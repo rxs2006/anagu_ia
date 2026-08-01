@@ -263,8 +263,8 @@ MenuRegistry.appendMenuItem(MenuId.MenubarMainMenu, {
 	submenu: MenuId.MenubarDebugMenu,
 	title: {
 		value: branding.isAnagu
-			? nls.localize('anagu.runMenu', "Executar")
-			: nls.localize('runMenu', "Run"),
+			? branding.menu.run
+			: 'Run',
 		original: 'Run',
 		mnemonicTitle: branding.isAnagu
 			? nls.localize(

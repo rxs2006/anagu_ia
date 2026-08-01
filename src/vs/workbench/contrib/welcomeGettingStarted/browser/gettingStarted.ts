@@ -31,7 +31,6 @@ import './media/gettingStarted.css';
 import { ILanguageService } from '../../../../editor/common/languages/language.js';
 import { IMarkdownRendererService } from '../../../../platform/markdown/browser/markdownRenderer.js';
 import { localize } from '../../../../nls.js';
-import product from '../../../../platform/product/common/product.js';
 import { IAccessibilityService } from '../../../../platform/accessibility/common/accessibility.js';
 import { ICommandService } from '../../../../platform/commands/common/commands.js';
 import { ConfigurationTarget, IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
@@ -76,6 +75,7 @@ import { AccessibilityVerbositySettingId } from '../../accessibility/browser/acc
 import { AccessibleViewAction } from '../../accessibility/browser/accessibleViewActions.js';
 import { KeybindingLabel } from '../../../../base/browser/ui/keybindingLabel/keybindingLabel.js';
 import { ScrollbarVisibility } from '../../../../base/common/scrollable.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 const SLIDE_TRANSITION_TIME_MS = 250;
 const configurationKey = 'workbench.startupEditor';
@@ -907,10 +907,10 @@ export class GettingStartedPage extends EditorPane {
 		showOnStartupCheckbox.domNode.id = 'showOnStartup';
 		const showOnStartupLabel = $('label.caption', {
 			for: 'showOnStartup'
-		}, product.applicationName === 'anagu-ia'
+		}, branding.isAnagu
 			? localize(
 				'anagu.welcome.showOnStartup',
-				"Mostrar a página inicial ao iniciar"
+				branding.welcome.showOnStartup
 			)
 			: localize(
 				'welcomePage.showOnStartup',
@@ -936,10 +936,10 @@ export class GettingStartedPage extends EditorPane {
 
 		const header = $('.header', {},
 			$('h1.product-name.caption', {}, this.productService.nameLong),
-			$('p.subtitle.description', {}, product.applicationName === 'anagu-ia'
+			$('p.subtitle.description', {}, branding.isAnagu
 				? localize(
 					{ key: 'anagu.welcome.subtitle', comment: ['Subtítulo exibido na tela inicial do Anagu IA.'] },
-					"Desenvolvimento inteligente"
+					branding.welcome.subtitle
 				)
 				: localize(
 					{ key: 'gettingStarted.editingEvolved', comment: ['Shown as subtitle on the Welcome page.'] },
@@ -1119,23 +1119,23 @@ export class GettingStartedPage extends EditorPane {
 
 		const recentlyOpenedList = this.recentlyOpenedList.value = new GettingStartedIndexList(
 			{
-				title: product.applicationName === 'anagu-ia'
-					? localize('anagu.welcome.recent', "Recentes")
+				title: branding.isAnagu
+					? localize('anagu.welcome.recent', branding.welcome.recent)
 					: localize('recent', "Recent"),
 				klass: 'recently-opened',
 				limit: 5,
-				empty: product.applicationName === 'anagu-ia'
+				empty: branding.isAnagu
 					? $('.empty-recent', {},
 						localize(
 							'anagu.welcome.noRecents',
-							"Nenhum projeto recente."
+							branding.welcome.noRecentProjects
 						),
 						$('br'),
 						$('button.button-link', {
 							'x-dispatch': 'openFolder'
 						}, localize(
 							'anagu.welcome.openProject',
-							"Abrir um projeto"
+							branding.welcome.openProject
 						)))
 					: $('.empty-recent', {},
 						localize('noRecents', "You have no recent folders,"),
@@ -1148,7 +1148,7 @@ export class GettingStartedPage extends EditorPane {
 					$('button.button-link',
 						{
 							'x-dispatch': 'showMoreRecents',
-							title: product.applicationName === 'anagu-ia'
+							title: branding.isAnagu
 								? localize(
 									'anagu.welcome.showMoreRecents',
 									"Mostrar todos os projetos recentes {0}",
@@ -1159,8 +1159,8 @@ export class GettingStartedPage extends EditorPane {
 									"Show All Recent Folders {0}",
 									this.getKeybindingLabel(OpenRecentAction.ID)
 								)
-						}, product.applicationName === 'anagu-ia'
-							? localize('anagu.welcome.showAll', "Ver todos...")
+						}, branding.isAnagu
+							? localize('anagu.welcome.showAll', branding.welcome.showAll)
 							: localize('showAll', "More..."))),
 				renderElement: renderRecent,
 				contextService: this.contextService
@@ -1211,8 +1211,8 @@ export class GettingStartedPage extends EditorPane {
 
 		const startList = this.startList.value = new GettingStartedIndexList(
 			{
-				title: product.applicationName === 'anagu-ia'
-					? localize('anagu.welcome.start', "Começar")
+				title: branding.isAnagu
+					? localize('anagu.welcome.start', branding.welcome.start)
 					: localize('start', "Start"),
 				klass: 'start-container',
 				limit: 10,
@@ -1289,14 +1289,14 @@ export class GettingStartedPage extends EditorPane {
 
 		const gettingStartedList = this.gettingStartedList.value = new GettingStartedIndexList(
 			{
-				title: product.applicationName === 'anagu-ia'
-					? localize('anagu.welcome.walkthroughs', "Primeiros passos")
+				title: branding.isAnagu
+					? localize('anagu.welcome.walkthroughs', branding.welcome.walkthroughs)
 					: localize('walkthroughs', "Walkthroughs"),
 				klass: 'getting-started',
 				limit: 5,
-				footer: $('span.button-link.see-all-walkthroughs', { 'x-dispatch': 'seeAllWalkthroughs', 'tabindex': 0 }, product.applicationName === 'anagu-ia'
-				? localize('anagu.welcome.showAll', "Ver todos...")
-				: localize('showAll', "More...")),
+				footer: $('span.button-link.see-all-walkthroughs', { 'x-dispatch': 'seeAllWalkthroughs', 'tabindex': 0 }, branding.isAnagu
+					? localize('anagu.welcome.showAll', branding.welcome.showAll)
+					: localize('showAll', "More...")),
 				renderElement: renderGetttingStaredWalkthrough,
 				rankElement: rankWalkthrough,
 				contextService: this.contextService,

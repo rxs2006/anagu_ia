@@ -1,39 +1,31 @@
-/*---------------------------------------------------------------------------------------------
+﻿/*---------------------------------------------------------------------------------------------
  *  Copyright (c) Anagu IA contributors.
  *  Licensed under the MIT License.
  *--------------------------------------------------------------------------------------------*/
 
 import product from '../../platform/product/common/product.js';
+import { brandingEngine } from './brandingEngine.js';
+import { brandingIcons } from './brandingIcons.js';
+import { brandingMenu } from './brandingMenu.js';
+import { brandingStrings } from './brandingStrings.js';
+import { brandingWelcome } from './brandingWelcome.js';
 
 export const branding = {
+isAnagu: product.applicationName === 'anagu-ia',
 
-	isAnagu: product.applicationName === 'anagu-ia',
+product: {
+name: 'Anagu IA',
+developmentName: 'Anagu IA Dev',
+applicationName: product.applicationName,
+tagline: 'Desenvolvimento inteligente',
+language: 'pt-BR'
+},
 
-	productName: product.applicationName,
+menu: brandingMenu,
+strings: brandingStrings,
+welcome: brandingWelcome,
+engine: brandingEngine,
+icons: brandingIcons
+} as const;
 
-	menu: {
-		file: 'Arquivo',
-		edit: 'Editar',
-		selection: 'Seleção',
-		view: 'Exibir',
-		go: 'Ir',
-		run: 'Executar',
-		terminal: 'Terminal',
-		help: 'Ajuda'
-	},
-
-	welcome: {
-
-		title: 'Início',
-
-		subtitle: 'Desenvolvimento inteligente',
-
-		start: 'Começar',
-
-		recent: 'Recentes',
-
-		walkthroughs: 'Primeiros passos'
-
-	}
-
-};
+export type AnaguBranding = typeof branding;

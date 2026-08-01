@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize, localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { IWindowOpenable } from '../../../platform/window/common/window.js';
 import { IDialogService } from '../../../platform/dialogs/common/dialogs.js';
 import { MenuRegistry, MenuId, Action2, registerAction2 } from '../../../platform/actions/common/actions.js';
@@ -293,7 +294,7 @@ export class OpenRecentAction extends BaseOpenRecentAction {
 		super({
 			id: OpenRecentAction.ID,
 			title: {
-				...localize2('openRecent', "Open Recent..."),
+				...(branding.isAnagu ? localize2('anagu.openRecent','Projetos Recentes...') : localize2('openRecent', "Open Recent...")),
 				mnemonicTitle: localize({ key: 'miMore', comment: ['&& denotes a mnemonic'] }, "&&More..."),
 			},
 			category: Categories.File,
@@ -321,7 +322,7 @@ class QuickPickRecentAction extends BaseOpenRecentAction {
 	constructor() {
 		super({
 			id: 'workbench.action.quickOpenRecent',
-			title: localize2('quickOpenRecent', 'Quick Open Recent...'),
+			title: branding.isAnagu ? localize2('anagu.quickOpenRecent','Abrir Projeto Recente...') : localize2('quickOpenRecent','Quick Open Recent...'),
 			category: Categories.File,
 			f1: false // hide quick pickers from command palette to not confuse with the other entry that shows a input field
 		});
@@ -338,7 +339,7 @@ class ToggleFullScreenAction extends Action2 {
 		super({
 			id: 'workbench.action.toggleFullScreen',
 			title: {
-				...localize2('toggleFullScreen', "Toggle Full Screen"),
+				...(branding.isAnagu ? localize2('anagu.toggleFullScreen','Alternar Tela Cheia') : localize2('toggleFullScreen', "Toggle Full Screen")),
 				mnemonicTitle: localize({ key: 'miToggleFullScreen', comment: ['&& denotes a mnemonic'] }, "&&Full Screen"),
 			},
 			category: Categories.View,
@@ -374,7 +375,7 @@ export class ReloadWindowAction extends Action2 {
 	constructor() {
 		super({
 			id: ReloadWindowAction.ID,
-			title: localize2('reloadWindow', 'Reload Window'),
+			title: branding.isAnagu ? localize2('anagu.reloadWindow','Recarregar Janela') : localize2('reloadWindow','Reload Window'),
 			category: Categories.Developer,
 			f1: true,
 			keybinding: {
@@ -398,7 +399,7 @@ class ShowAboutDialogAction extends Action2 {
 		super({
 			id: 'workbench.action.showAboutDialog',
 			title: {
-				...localize2('about', "About"),
+				...(branding.isAnagu ? localize2('anagu.about','Sobre o Anagu IA') : localize2('about', "About")),
 				mnemonicTitle: localize({ key: 'miAbout', comment: ['&& denotes a mnemonic'] }, "&&About"),
 			},
 			category: Categories.Help,
@@ -425,7 +426,7 @@ class NewWindowAction extends Action2 {
 		super({
 			id: 'workbench.action.newWindow',
 			title: {
-				...localize2('newWindow', "New Window"),
+				...(branding.isAnagu ? localize2('anagu.newWindow','Nova Janela') : localize2('newWindow', "New Window")),
 				mnemonicTitle: localize({ key: 'miNewWindow', comment: ['&& denotes a mnemonic'] }, "New &&Window"),
 			},
 			f1: true,
@@ -521,7 +522,9 @@ MenuRegistry.appendMenuItem(MenuId.MenubarFileMenu, {
 });
 
 MenuRegistry.appendMenuItem(MenuId.MenubarFileMenu, {
-	title: localize({ key: 'miOpenRecent', comment: ['&& denotes a mnemonic'] }, "Open &&Recent"),
+	title: branding.isAnagu
+		? localize({ key:'anagu.miOpenRecent', comment:['&& denotes a mnemonic']}, "Projetos &&Recentes")
+		: localize({ key: 'miOpenRecent', comment: ['&& denotes a mnemonic'] }, "Open &&Recent"),
 	submenu: MenuId.MenubarRecentMenu,
 	group: '2_open',
 	order: 4,

@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import * as nls from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { URI } from '../../../../../base/common/uri.js';
 import * as perf from '../../../../../base/common/performance.js';
 import { WorkbenchActionExecutedEvent, WorkbenchActionExecutedClassification } from '../../../../../base/common/actions.js';
@@ -281,7 +282,9 @@ export class ExplorerView extends ViewPane implements IExplorerView {
 		const setHeader = () => {
 			titleElement.textContent = this.name;
 			this.updateTitle(this.name);
-			this.ariaHeaderLabel = nls.localize('explorerSection', "Explorer Section: {0}", this.name);
+			this.ariaHeaderLabel = branding.isAnagu
+				? nls.localize('anagu.explorerSection', "Projetos: {0}", this.name)
+				: nls.localize('explorerSection', "Explorer Section: {0}", this.name);
 			titleElement.setAttribute('aria-label', this.ariaHeaderLabel);
 		};
 
@@ -1037,7 +1040,9 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.files.action.createFileFromExplorer',
-			title: nls.localize('createNewFile', "New File..."),
+			title: branding.isAnagu
+				? nls.localize('anagu.createNewFile', "Novo Arquivo...")
+				: nls.localize('createNewFile', "New File..."),
 			f1: false,
 			icon: Codicon.newFile,
 			precondition: CanCreateContext,
@@ -1060,7 +1065,9 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.files.action.createFolderFromExplorer',
-			title: nls.localize('createNewFolder', "New Folder..."),
+			title: branding.isAnagu
+				? nls.localize('anagu.createNewFolder', "Nova Pasta...")
+				: nls.localize('createNewFolder', "New Folder..."),
 			f1: false,
 			icon: Codicon.newFolder,
 			precondition: CanCreateContext,
@@ -1083,7 +1090,9 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.files.action.refreshFilesExplorer',
-			title: nls.localize2('refreshExplorer', "Refresh Explorer"),
+			title: branding.isAnagu
+				? nls.localize2('anagu.refreshExplorer', "Atualizar Projetos")
+				: nls.localize2('refreshExplorer', "Refresh Explorer"),
 			f1: true,
 			icon: Codicon.refresh,
 			menu: {
@@ -1093,7 +1102,9 @@ registerAction2(class extends Action2 {
 				order: 30,
 			},
 			metadata: {
-				description: nls.localize2('refreshExplorerMetadata', "Forces a refresh of the Explorer.")
+				description: branding.isAnagu
+					? nls.localize2('anagu.refreshExplorerMetadata', "Atualiza a lista de projetos e arquivos.")
+					: nls.localize2('refreshExplorerMetadata', "Forces a refresh of the Explorer.")
 			},
 			precondition: ExplorerFindProviderActive.negate()
 		});
@@ -1111,7 +1122,9 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.files.action.collapseExplorerFolders',
-			title: nls.localize2('collapseExplorerFolders', "Collapse Folders in Explorer"),
+			title: branding.isAnagu
+				? nls.localize2('anagu.collapseExplorerFolders', "Recolher Pastas")
+				: nls.localize2('collapseExplorerFolders', "Collapse Folders in Explorer"),
 			f1: true,
 			icon: Codicon.collapseAll,
 			menu: {
@@ -1121,7 +1134,9 @@ registerAction2(class extends Action2 {
 				order: 40
 			},
 			metadata: {
-				description: nls.localize2('collapseExplorerFoldersMetadata', "Folds all folders in the Explorer.")
+				description: branding.isAnagu
+					? nls.localize2('anagu.collapseExplorerFoldersMetadata', "Recolhe todas as pastas.")
+					: nls.localize2('collapseExplorerFoldersMetadata', "Folds all folders in the Explorer.")
 			}
 		});
 	}
