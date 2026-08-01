@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize, localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { MenuId, Action2, registerAction2 } from '../../../platform/actions/common/actions.js';
 import { KeyMod, KeyCode } from '../../../base/common/keyCodes.js';
 import { KeybindingsRegistry, KeybindingWeight, IKeybindingRule } from '../../../platform/keybinding/common/keybindingsRegistry.js';
@@ -126,9 +127,9 @@ registerAction2(class QuickAccessAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.quickOpen',
-			title: localize2('quickOpen', "Go to File..."),
+			title: branding.isAnagu ? localize2('anagu.quickOpen','Ir para Arquivo...') : localize2('quickOpen', "Go to File..."),
 			metadata: {
-				description: `Quick access`,
+				description: `Acesso rápido`,
 				args: [{
 					name: 'prefix',
 					schema: {
@@ -156,7 +157,7 @@ registerAction2(class QuickAccessAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.quickOpenWithModes',
-			title: localize('quickOpenWithModes', "Quick Open"),
+			title: branding.isAnagu ? localize('anagu.quickOpenWithModes','Acesso Rápido') : localize('quickOpenWithModes', "Quick Open"),
 			icon: Codicon.search,
 			menu: {
 				id: MenuId.CommandCenterCenter,
@@ -231,14 +232,14 @@ class BaseQuickAccessNavigateAction extends Action2 {
 class QuickAccessNavigateNextAction extends BaseQuickAccessNavigateAction {
 
 	constructor() {
-		super('workbench.action.quickOpenNavigateNext', localize2('quickNavigateNext', 'Navigate Next in Quick Open'), true, true);
+		super('workbench.action.quickOpenNavigateNext', branding.isAnagu ? localize2('anagu.quickNavigateNext','Navegar para o Próximo no Acesso Rápido') : localize2('quickNavigateNext','Navigate Next in Quick Open'), true, true);
 	}
 }
 
 class QuickAccessNavigatePreviousAction extends BaseQuickAccessNavigateAction {
 
 	constructor() {
-		super('workbench.action.quickOpenNavigatePrevious', localize2('quickNavigatePrevious', 'Navigate Previous in Quick Open'), false, true);
+		super('workbench.action.quickOpenNavigatePrevious', branding.isAnagu ? localize2('anagu.quickNavigatePrevious','Navegar para o Anterior no Acesso Rápido') : localize2('quickNavigatePrevious','Navigate Previous in Quick Open'), false, true);
 	}
 }
 
@@ -247,7 +248,7 @@ class QuickAccessSelectNextAction extends BaseQuickAccessNavigateAction {
 	constructor() {
 		super(
 			'workbench.action.quickOpenSelectNext',
-			localize2('quickSelectNext', 'Select Next in Quick Open'),
+			branding.isAnagu ? localize2('anagu.quickSelectNext','Selecionar Próximo no Acesso Rápido') : localize2('quickSelectNext','Select Next in Quick Open'),
 			true,
 			false,
 			{
@@ -265,7 +266,7 @@ class QuickAccessSelectPreviousAction extends BaseQuickAccessNavigateAction {
 	constructor() {
 		super(
 			'workbench.action.quickOpenSelectPrevious',
-			localize2('quickSelectPrevious', 'Select Previous in Quick Open'),
+			branding.isAnagu ? localize2('anagu.quickSelectPrevious','Selecionar Anterior no Acesso Rápido') : localize2('quickSelectPrevious','Select Previous in Quick Open'),
 			false,
 			false,
 			{

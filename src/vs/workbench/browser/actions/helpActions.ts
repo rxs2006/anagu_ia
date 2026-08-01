@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize, localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import product from '../../../platform/product/common/product.js';
 import { isMacintosh, isLinux, language, isWeb } from '../../../base/common/platform.js';
 import { ITelemetryService } from '../../../platform/telemetry/common/telemetry.js';
@@ -28,8 +29,8 @@ class KeybindingsReferenceAction extends Action2 {
 		super({
 			id: KeybindingsReferenceAction.ID,
 			title: {
-				...localize2('keybindingsReference', "Keyboard Shortcuts Reference"),
-				mnemonicTitle: localize({ key: 'miKeyboardShortcuts', comment: ['&& denotes a mnemonic'] }, "&&Keyboard Shortcuts Reference"),
+				...(branding.isAnagu ? localize2('anagu.keybindingsReference', "Referência de Atalhos de Teclado") : localize2('keybindingsReference', "Keyboard Shortcuts Reference")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miKeyboardShortcuts', comment: ['&& denotes a mnemonic'] }, "Referência de &&Atalhos de Teclado") : localize({ key: 'miKeyboardShortcuts', comment: ['&& denotes a mnemonic'] }, "&&Keyboard Shortcuts Reference"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -66,8 +67,8 @@ class OpenIntroductoryVideosUrlAction extends Action2 {
 		super({
 			id: OpenIntroductoryVideosUrlAction.ID,
 			title: {
-				...localize2('openVideoTutorialsUrl', "Video Tutorials"),
-				mnemonicTitle: localize({ key: 'miVideoTutorials', comment: ['&& denotes a mnemonic'] }, "&&Video Tutorials"),
+				...(branding.isAnagu ? localize2('anagu.openVideoTutorialsUrl', "Tutoriais em Vídeo") : localize2('openVideoTutorialsUrl', "Video Tutorials")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miVideoTutorials', comment: ['&& denotes a mnemonic'] }, "Tutoriais em &&Vídeo") : localize({ key: 'miVideoTutorials', comment: ['&& denotes a mnemonic'] }, "&&Video Tutorials"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -98,8 +99,8 @@ class OpenTipsAndTricksUrlAction extends Action2 {
 		super({
 			id: OpenTipsAndTricksUrlAction.ID,
 			title: {
-				...localize2('openTipsAndTricksUrl', "Tips and Tricks"),
-				mnemonicTitle: localize({ key: 'miTipsAndTricks', comment: ['&& denotes a mnemonic'] }, "Tips and Tri&&cks"),
+				...(branding.isAnagu ? localize2('anagu.openTipsAndTricksUrl', "Dicas e Truques") : localize2('openTipsAndTricksUrl', "Tips and Tricks")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miTipsAndTricks', comment: ['&& denotes a mnemonic'] }, "Dicas e &&Truques") : localize({ key: 'miTipsAndTricks', comment: ['&& denotes a mnemonic'] }, "Tips and Tri&&cks"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -130,8 +131,8 @@ class OpenDocumentationUrlAction extends Action2 {
 		super({
 			id: OpenDocumentationUrlAction.ID,
 			title: {
-				...localize2('openDocumentationUrl', "Documentation"),
-				mnemonicTitle: localize({ key: 'miDocumentation', comment: ['&& denotes a mnemonic'] }, "&&Documentation"),
+				...(branding.isAnagu ? localize2('anagu.openDocumentationUrl', "Documentação") : localize2('openDocumentationUrl', "Documentation")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miDocumentation', comment: ['&& denotes a mnemonic'] }, "&&Documentação") : localize({ key: 'miDocumentation', comment: ['&& denotes a mnemonic'] }, "&&Documentation"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -162,7 +163,7 @@ class OpenNewsletterSignupUrlAction extends Action2 {
 	constructor() {
 		super({
 			id: OpenNewsletterSignupUrlAction.ID,
-			title: localize2('newsletterSignup', 'Signup for the VS Code Newsletter'),
+			title: branding.isAnagu ? localize2('anagu.newsletterSignup', 'Assinar a Newsletter do Anagu IA') : localize2('newsletterSignup', 'Signup for the VS Code Newsletter'),
 			category: Categories.Help,
 			f1: true
 		});
@@ -185,8 +186,8 @@ class OpenYouTubeUrlAction extends Action2 {
 		super({
 			id: OpenYouTubeUrlAction.ID,
 			title: {
-				...localize2('openYouTubeUrl', "Join Us on YouTube"),
-				mnemonicTitle: localize({ key: 'miYouTube', comment: ['&& denotes a mnemonic'] }, "&&Join Us on YouTube"),
+				...(branding.isAnagu ? localize2('anagu.openYouTubeUrl', "Acompanhe o Anagu IA no YouTube") : localize2('openYouTubeUrl', "Join Us on YouTube")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miYouTube', comment: ['&& denotes a mnemonic'] }, "Acompanhe no &&YouTube") : localize({ key: 'miYouTube', comment: ['&& denotes a mnemonic'] }, "&&Join Us on YouTube"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -217,8 +218,8 @@ class OpenRequestFeatureUrlAction extends Action2 {
 		super({
 			id: OpenRequestFeatureUrlAction.ID,
 			title: {
-				...localize2('openUserVoiceUrl', "Search Feature Requests"),
-				mnemonicTitle: localize({ key: 'miUserVoice', comment: ['&& denotes a mnemonic'] }, "&&Search Feature Requests"),
+				...(branding.isAnagu ? localize2('anagu.openUserVoiceUrl', "Pesquisar Solicitações de Recursos") : localize2('openUserVoiceUrl', "Search Feature Requests")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miUserVoice', comment: ['&& denotes a mnemonic'] }, "Pesquisar Solicitações de &&Recursos") : localize({ key: 'miUserVoice', comment: ['&& denotes a mnemonic'] }, "&&Search Feature Requests"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -249,8 +250,8 @@ class OpenLicenseUrlAction extends Action2 {
 		super({
 			id: OpenLicenseUrlAction.ID,
 			title: {
-				...localize2('openLicenseUrl', "View License"),
-				mnemonicTitle: localize({ key: 'miLicense', comment: ['&& denotes a mnemonic'] }, "View &&License"),
+				...(branding.isAnagu ? localize2('anagu.openLicenseUrl', "Exibir Licença") : localize2('openLicenseUrl', "View License")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miLicense', comment: ['&& denotes a mnemonic'] }, "Exibir &&Licença") : localize({ key: 'miLicense', comment: ['&& denotes a mnemonic'] }, "View &&License"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -287,8 +288,8 @@ class OpenPrivacyStatementUrlAction extends Action2 {
 		super({
 			id: OpenPrivacyStatementUrlAction.ID,
 			title: {
-				...localize2('openPrivacyStatement', "Privacy Statement"),
-				mnemonicTitle: localize({ key: 'miPrivacyStatement', comment: ['&& denotes a mnemonic'] }, "Privac&&y Statement"),
+				...(branding.isAnagu ? localize2('anagu.openPrivacyStatement', "Política de Privacidade") : localize2('openPrivacyStatement', "Privacy Statement")),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miPrivacyStatement', comment: ['&& denotes a mnemonic'] }, "Política de &&Privacidade") : localize({ key: 'miPrivacyStatement', comment: ['&& denotes a mnemonic'] }, "Privac&&y Statement"),
 			},
 			category: Categories.Help,
 			f1: true,
@@ -317,7 +318,7 @@ class GetStartedWithAccessibilityFeatures extends Action2 {
 	constructor() {
 		super({
 			id: GetStartedWithAccessibilityFeatures.ID,
-			title: localize2('getStartedWithAccessibilityFeatures', 'Get Started with Accessibility Features'),
+			title: branding.isAnagu ? localize2('anagu.getStartedWithAccessibilityFeatures', 'Introdução aos Recursos de Acessibilidade') : localize2('getStartedWithAccessibilityFeatures', 'Get Started with Accessibility Features'),
 			category: Categories.Help,
 			f1: true,
 			precondition: IsSessionsWindowContext.negate(),
@@ -341,7 +342,7 @@ class AskVSCodeCopilot extends Action2 {
 	constructor() {
 		super({
 			id: AskVSCodeCopilot.ID,
-			title: localize2('askVScode', 'Ask @vscode'),
+			title: branding.isAnagu ? localize2('anagu.askAssistant', 'Perguntar ao Anagu IA') : localize2('askVScode', 'Ask @vscode'),
 			category: Categories.Help,
 			f1: true,
 			precondition: ContextKeyExpr.and(ContextKeyExpr.equals('chatSetupHidden', false), ContextKeyExpr.equals('chatSetupDisabledInWorkspace', false), IsSessionsWindowContext.negate())
@@ -350,7 +351,11 @@ class AskVSCodeCopilot extends Action2 {
 
 	async run(accessor: ServicesAccessor): Promise<void> {
 		const commandService = accessor.get(ICommandService);
-		commandService.executeCommand('workbench.action.chat.open', { mode: 'agent', query: '@vscode ', isPartialQuery: true });
+		commandService.executeCommand('workbench.action.chat.open', {
+			mode: 'agent',
+			query: branding.isAnagu ? '' : '@vscode ',
+			isPartialQuery: true
+		});
 
 	}
 }
@@ -358,7 +363,7 @@ class AskVSCodeCopilot extends Action2 {
 MenuRegistry.appendMenuItem(MenuId.MenubarHelpMenu, {
 	command: {
 		id: AskVSCodeCopilot.ID,
-		title: localize2('askVScode', 'Ask @vscode'),
+		title: branding.isAnagu ? localize2('anagu.askAssistant', 'Perguntar ao Anagu IA') : localize2('askVScode', 'Ask @vscode'),
 	},
 	order: 7,
 	group: '1_welcome',

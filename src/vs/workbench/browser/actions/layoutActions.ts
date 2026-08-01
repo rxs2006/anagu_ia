@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { ILocalizedString, localize, localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { MenuId, MenuRegistry, registerAction2, Action2 } from '../../../platform/actions/common/actions.js';
 import { Categories } from '../../../platform/action/common/actionCommonCategories.js';
 import { IConfigurationService } from '../../../platform/configuration/common/configuration.js';
@@ -69,8 +70,8 @@ registerAction2(class extends Action2 {
 		super({
 			id: 'workbench.action.toggleCenteredLayout',
 			title: {
-				...localize2('toggleCenteredLayout', "Toggle Centered Layout"),
-				mnemonicTitle: localize({ key: 'miToggleCenteredLayout', comment: ['&& denotes a mnemonic'] }, "&&Centered Layout"),
+				...branding.isAnagu ? localize2('anagu.toggleCenteredLayout', "Alternar Layout Centralizado") : localize2('toggleCenteredLayout', "Toggle Centered Layout"),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miToggleCenteredLayout', comment: ['&& denotes a mnemonic'] }, "Layout &&Centralizado") : localize({ key: 'miToggleCenteredLayout', comment: ['&& denotes a mnemonic'] }, "&&Centered Layout"),
 			},
 			precondition: ContextKeyExpr.and(IsAuxiliaryWindowFocusedContext.toNegated(), IsSessionsWindowContext.negate()),
 			category: Categories.View,
@@ -121,7 +122,7 @@ class MoveSidebarRightAction extends MoveSidebarPositionAction {
 	static readonly ID = 'workbench.action.moveSideBarRight';
 
 	constructor() {
-		super(MoveSidebarRightAction.ID, localize2('moveSidebarRight', "Move Primary Side Bar Right"), Position.RIGHT);
+		super(MoveSidebarRightAction.ID, branding.isAnagu ? localize2('anagu.moveSidebarRight', "Mover Barra Lateral Principal para a Direita") : localize2('moveSidebarRight', "Move Primary Side Bar Right"), Position.RIGHT);
 	}
 }
 
@@ -129,7 +130,7 @@ class MoveSidebarLeftAction extends MoveSidebarPositionAction {
 	static readonly ID = 'workbench.action.moveSideBarLeft';
 
 	constructor() {
-		super(MoveSidebarLeftAction.ID, localize2('moveSidebarLeft', "Move Primary Side Bar Left"), Position.LEFT);
+		super(MoveSidebarLeftAction.ID, branding.isAnagu ? localize2('anagu.moveSidebarLeft', "Mover Barra Lateral Principal para a Esquerda") : localize2('moveSidebarLeft', "Move Primary Side Bar Left"), Position.LEFT);
 	}
 }
 
@@ -141,7 +142,7 @@ registerAction2(MoveSidebarLeftAction);
 export class ToggleSidebarPositionAction extends Action2 {
 
 	static readonly ID = 'workbench.action.toggleSidebarPosition';
-	static readonly LABEL = localize('toggleSidebarPosition', "Toggle Primary Side Bar Position");
+	static readonly LABEL = branding.isAnagu ? localize('anagu.toggleSidebarPosition', "Alternar Posição da Barra Lateral Principal") : localize('toggleSidebarPosition', "Toggle Primary Side Bar Position");
 
 	static getLabel(layoutService: IWorkbenchLayoutService): string {
 		return layoutService.getSideBarPosition() === Position.LEFT ? localize('moveSidebarRight', "Move Primary Side Bar Right") : localize('moveSidebarLeft', "Move Primary Side Bar Left");
@@ -150,7 +151,7 @@ export class ToggleSidebarPositionAction extends Action2 {
 	constructor() {
 		super({
 			id: ToggleSidebarPositionAction.ID,
-			title: localize2('toggleSidebarPosition', "Toggle Primary Side Bar Position"),
+			title: branding.isAnagu ? localize2('anagu.toggleSidebarPosition', "Alternar Posição da Barra Lateral Principal") : localize2('toggleSidebarPosition', "Toggle Primary Side Bar Position"),
 			category: Categories.View,
 			f1: true,
 			precondition: IsSessionsWindowContext.negate()
@@ -173,7 +174,7 @@ registerAction2(ToggleSidebarPositionAction);
 const configureLayoutIcon = registerIcon('configure-layout-icon', Codicon.layout, localize('cofigureLayoutIcon', 'Icon represents workbench layout configuration.'));
 MenuRegistry.appendMenuItem(MenuId.LayoutControlMenu, {
 	submenu: MenuId.LayoutControlMenuSubmenu,
-	title: localize('configureLayout', "Configure Layout"),
+	title: branding.isAnagu ? localize('anagu.configureLayout', "Configurar Layout") : localize('configureLayout', "Configure Layout"),
 	icon: configureLayoutIcon,
 	group: '1_workbench_layout',
 	when: ContextKeyExpr.and(
@@ -189,7 +190,7 @@ MenuRegistry.appendMenuItems([{
 		group: '3_workbench_layout_move',
 		command: {
 			id: ToggleSidebarPositionAction.ID,
-			title: localize('move side bar right', "Move Primary Side Bar Right")
+			title: branding.isAnagu ? localize('anagu.moveSideBarRightContext', "Mover Barra Lateral Principal para a Direita") : localize('move side bar right', "Move Primary Side Bar Right")
 		},
 		when: ContextKeyExpr.and(ContextKeyExpr.notEquals('config.workbench.sideBar.location', 'right'), ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.Sidebar))),
 		order: 1
@@ -200,7 +201,7 @@ MenuRegistry.appendMenuItems([{
 		group: '3_workbench_layout_move',
 		command: {
 			id: ToggleSidebarPositionAction.ID,
-			title: localize('move sidebar left', "Move Primary Side Bar Left")
+			title: branding.isAnagu ? localize('anagu.moveSideBarLeftContext', "Mover Barra Lateral Principal para a Esquerda") : localize('move sidebar left', "Move Primary Side Bar Left")
 		},
 		when: ContextKeyExpr.and(ContextKeyExpr.equals('config.workbench.sideBar.location', 'right'), ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.Sidebar))),
 		order: 1
@@ -211,7 +212,7 @@ MenuRegistry.appendMenuItems([{
 		group: '3_workbench_layout_move',
 		command: {
 			id: ToggleSidebarPositionAction.ID,
-			title: localize('move second sidebar left', "Move Secondary Side Bar Left")
+			title: branding.isAnagu ? localize('anagu.moveSecondarySidebarLeft', "Mover Barra Lateral Secundária para a Esquerda") : localize('move second sidebar left', "Move Secondary Side Bar Left")
 		},
 		when: ContextKeyExpr.and(ContextKeyExpr.notEquals('config.workbench.sideBar.location', 'right'), ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.AuxiliaryBar))),
 		order: 1
@@ -222,7 +223,7 @@ MenuRegistry.appendMenuItems([{
 		group: '3_workbench_layout_move',
 		command: {
 			id: ToggleSidebarPositionAction.ID,
-			title: localize('move second sidebar right', "Move Secondary Side Bar Right")
+			title: branding.isAnagu ? localize('anagu.moveSecondarySidebarRight', "Mover Barra Lateral Secundária para a Direita") : localize('move second sidebar right', "Move Secondary Side Bar Right")
 		},
 		when: ContextKeyExpr.and(ContextKeyExpr.equals('config.workbench.sideBar.location', 'right'), ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.AuxiliaryBar))),
 		order: 1
@@ -233,7 +234,7 @@ MenuRegistry.appendMenuItem(MenuId.MenubarAppearanceMenu, {
 	group: '3_workbench_layout_move',
 	command: {
 		id: ToggleSidebarPositionAction.ID,
-		title: localize({ key: 'miMoveSidebarRight', comment: ['&& denotes a mnemonic'] }, "&&Move Primary Side Bar Right")
+		title: branding.isAnagu ? localize({ key: 'anagu.miMoveSidebarRight', comment: ['&& denotes a mnemonic'] }, "Mover Barra Lateral Principal para a &&Direita") : localize({ key: 'miMoveSidebarRight', comment: ['&& denotes a mnemonic'] }, "&&Move Primary Side Bar Right")
 	},
 	when: ContextKeyExpr.and(ContextKeyExpr.notEquals('config.workbench.sideBar.location', 'right'), IsSessionsWindowContext.negate()),
 	order: 2
@@ -243,7 +244,7 @@ MenuRegistry.appendMenuItem(MenuId.MenubarAppearanceMenu, {
 	group: '3_workbench_layout_move',
 	command: {
 		id: ToggleSidebarPositionAction.ID,
-		title: localize({ key: 'miMoveSidebarLeft', comment: ['&& denotes a mnemonic'] }, "&&Move Primary Side Bar Left")
+		title: branding.isAnagu ? localize({ key: 'anagu.miMoveSidebarLeft', comment: ['&& denotes a mnemonic'] }, "Mover Barra Lateral Principal para a &&Esquerda") : localize({ key: 'miMoveSidebarLeft', comment: ['&& denotes a mnemonic'] }, "&&Move Primary Side Bar Left")
 	},
 	when: ContextKeyExpr.and(ContextKeyExpr.equals('config.workbench.sideBar.location', 'right'), IsSessionsWindowContext.negate()),
 	order: 2
@@ -257,8 +258,8 @@ registerAction2(class extends Action2 {
 		super({
 			id: 'workbench.action.toggleEditorVisibility',
 			title: {
-				...localize2('toggleEditor', "Toggle Editor Area Visibility"),
-				mnemonicTitle: localize({ key: 'miShowEditorArea', comment: ['&& denotes a mnemonic'] }, "Show &&Editor Area"),
+				...branding.isAnagu ? localize2('anagu.toggleEditorArea', "Alternar Visibilidade da Área do Editor") : localize2('toggleEditor', "Toggle Editor Area Visibility"),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miShowEditorArea', comment: ['&& denotes a mnemonic'] }, "Mostrar Área do &&Editor") : localize({ key: 'miShowEditorArea', comment: ['&& denotes a mnemonic'] }, "Show &&Editor Area"),
 			},
 			category: Categories.View,
 			f1: true,
@@ -275,7 +276,7 @@ registerAction2(class extends Action2 {
 
 MenuRegistry.appendMenuItem(MenuId.MenubarViewMenu, {
 	group: '2_appearance',
-	title: localize({ key: 'miAppearance', comment: ['&& denotes a mnemonic'] }, "&&Appearance"),
+	title: branding.isAnagu ? localize({ key: 'anagu.miAppearance', comment: ['&& denotes a mnemonic'] }, "&&Aparência") : localize({ key: 'miAppearance', comment: ['&& denotes a mnemonic'] }, "&&Appearance"),
 	submenu: MenuId.MenubarAppearanceMenu,
 	when: IsSessionsWindowContext.negate(),
 	order: 1
@@ -286,19 +287,19 @@ MenuRegistry.appendMenuItem(MenuId.MenubarViewMenu, {
 export class ToggleSidebarVisibilityAction extends Action2 {
 
 	static readonly ID = 'workbench.action.toggleSidebarVisibility';
-	static readonly LABEL = localize('compositePart.hideSideBarLabel', "Hide Primary Side Bar");
+	static readonly LABEL = branding.isAnagu ? localize('anagu.hidePrimarySideBar', "Ocultar Barra Lateral Principal") : localize('compositePart.hideSideBarLabel', "Hide Primary Side Bar");
 
 	constructor() {
 		super({
 			id: ToggleSidebarVisibilityAction.ID,
-			title: localize2('toggleSidebar', 'Toggle Primary Side Bar Visibility'),
+			title: branding.isAnagu ? localize2('anagu.togglePrimarySidebar', 'Alternar Visibilidade da Barra Lateral Principal') : localize2('toggleSidebar', 'Toggle Primary Side Bar Visibility'),
 			toggled: {
 				condition: SideBarVisibleContext,
-				title: localize('primary sidebar', "Primary Side Bar"),
-				mnemonicTitle: localize({ key: 'primary sidebar mnemonic', comment: ['&& denotes a mnemonic'] }, "&&Primary Side Bar"),
+				title: branding.isAnagu ? localize('anagu.primarySidebar', "Barra Lateral Principal") : localize('primary sidebar', "Primary Side Bar"),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.primarySidebarMnemonic', comment: ['&& denotes a mnemonic'] }, "Barra Lateral &&Principal") : localize({ key: 'primary sidebar mnemonic', comment: ['&& denotes a mnemonic'] }, "&&Primary Side Bar"),
 			},
 			metadata: {
-				description: localize('openAndCloseSidebar', 'Open/Show and Close/Hide Sidebar'),
+				description: branding.isAnagu ? localize('anagu.openAndCloseSidebar', 'Mostrar ou ocultar a barra lateral') : localize('openAndCloseSidebar', 'Open/Show and Close/Hide Sidebar'),
 			},
 			category: Categories.View,
 			f1: true,
@@ -329,8 +330,8 @@ export class ToggleSidebarVisibilityAction extends Action2 {
 
 		// Announce visibility change to screen readers
 		const alertMessage = isCurrentlyVisible
-			? localize('sidebarHidden', "Primary Side Bar hidden")
-			: localize('sidebarVisible', "Primary Side Bar shown");
+			? branding.isAnagu ? localize('anagu.sidebarHidden', "Barra Lateral Principal ocultada") : localize('sidebarHidden', "Primary Side Bar hidden")
+			: branding.isAnagu ? localize('anagu.sidebarVisible', "Barra Lateral Principal exibida") : localize('sidebarVisible', "Primary Side Bar shown");
 		alert(alertMessage);
 	}
 }
@@ -344,7 +345,7 @@ MenuRegistry.appendMenuItems([
 			group: '3_workbench_layout_move',
 			command: {
 				id: ToggleSidebarVisibilityAction.ID,
-				title: localize('compositePart.hideSideBarLabel', "Hide Primary Side Bar"),
+				title: branding.isAnagu ? localize('anagu.hidePrimarySideBar', "Ocultar Barra Lateral Principal") : localize('compositePart.hideSideBarLabel', "Hide Primary Side Bar"),
 			},
 			when: ContextKeyExpr.and(SideBarVisibleContext, ContextKeyExpr.equals('viewContainerLocation', ViewContainerLocationToString(ViewContainerLocation.Sidebar))),
 			order: 2
@@ -355,7 +356,7 @@ MenuRegistry.appendMenuItems([
 			group: 'navigation',
 			command: {
 				id: ToggleSidebarVisibilityAction.ID,
-				title: localize('toggleSideBar', "Toggle Primary Side Bar"),
+				title: branding.isAnagu ? localize('anagu.toggleSideBar', "Alternar Barra Lateral Principal") : localize('toggleSideBar', "Toggle Primary Side Bar"),
 				icon: panelLeftOffIcon,
 				toggled: { condition: SideBarVisibleContext, icon: panelLeftIcon }
 			},
@@ -374,7 +375,7 @@ MenuRegistry.appendMenuItems([
 			group: 'navigation',
 			command: {
 				id: ToggleSidebarVisibilityAction.ID,
-				title: localize('toggleSideBar', "Toggle Primary Side Bar"),
+				title: branding.isAnagu ? localize('anagu.toggleSideBar', "Alternar Barra Lateral Principal") : localize('toggleSideBar', "Toggle Primary Side Bar"),
 				icon: panelRightOffIcon,
 				toggled: { condition: SideBarVisibleContext, icon: panelRightIcon }
 			},
@@ -402,8 +403,8 @@ export class ToggleStatusbarVisibilityAction extends Action2 {
 		super({
 			id: ToggleStatusbarVisibilityAction.ID,
 			title: {
-				...localize2('toggleStatusbar', "Toggle Status Bar Visibility"),
-				mnemonicTitle: localize({ key: 'miStatusbar', comment: ['&& denotes a mnemonic'] }, "S&&tatus Bar"),
+				...branding.isAnagu ? localize2('anagu.toggleStatusbar', "Alternar Visibilidade da Barra de Status") : localize2('toggleStatusbar', "Toggle Status Bar Visibility"),
+				mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miStatusbar', comment: ['&& denotes a mnemonic'] }, "Barra de &&Status") : localize({ key: 'miStatusbar', comment: ['&& denotes a mnemonic'] }, "S&&tatus Bar"),
 			},
 			category: Categories.View,
 			f1: true,
@@ -460,8 +461,8 @@ export class HideEditorTabsAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_TABS_MODE}`, EditorTabsMode.NONE).negate(), InEditorZenModeContext.negate())!;
-		const title = localize2('hideEditorTabs', 'Hide Editor Tabs');
-		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.NONE, title, HideEditorTabsAction.ID, precondition, localize2('hideEditorTabsDescription', "Hide Tab Bar"));
+		const title = branding.isAnagu ? localize2('anagu.hideEditorTabs', 'Ocultar Abas do Editor') : localize2('hideEditorTabs', 'Hide Editor Tabs');
+		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.NONE, title, HideEditorTabsAction.ID, precondition, branding.isAnagu ? localize2('anagu.hideEditorTabsDescription', "Oculta a barra de abas") : localize2('hideEditorTabsDescription', "Hide Tab Bar"));
 	}
 }
 
@@ -473,8 +474,8 @@ export class ZenHideEditorTabsAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${ZenModeSettings.SHOW_TABS}`, EditorTabsMode.NONE).negate(), InEditorZenModeContext)!;
-		const title = localize2('hideEditorTabsZenMode', 'Hide Editor Tabs in Zen Mode');
-		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.NONE, title, ZenHideEditorTabsAction.ID, precondition, localize2('hideEditorTabsZenModeDescription', "Hide Tab Bar in Zen Mode"));
+		const title = branding.isAnagu ? localize2('anagu.hideEditorTabsZenMode', 'Ocultar Abas do Editor no Modo Zen') : localize2('hideEditorTabsZenMode', 'Hide Editor Tabs in Zen Mode');
+		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.NONE, title, ZenHideEditorTabsAction.ID, precondition, branding.isAnagu ? localize2('anagu.hideEditorTabsZenModeDescription', "Oculta a barra de abas no Modo Zen") : localize2('hideEditorTabsZenModeDescription', "Hide Tab Bar in Zen Mode"));
 	}
 }
 
@@ -486,9 +487,9 @@ export class ShowMultipleEditorTabsAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_TABS_MODE}`, EditorTabsMode.MULTIPLE).negate(), InEditorZenModeContext.negate())!;
-		const title = localize2('showMultipleEditorTabs', 'Show Multiple Editor Tabs');
+		const title = branding.isAnagu ? localize2('anagu.showMultipleEditorTabs', 'Mostrar Várias Abas do Editor') : localize2('showMultipleEditorTabs', 'Show Multiple Editor Tabs');
 
-		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.MULTIPLE, title, ShowMultipleEditorTabsAction.ID, precondition, localize2('showMultipleEditorTabsDescription', "Show Tab Bar with multiple tabs"));
+		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.MULTIPLE, title, ShowMultipleEditorTabsAction.ID, precondition, branding.isAnagu ? localize2('anagu.showMultipleEditorTabsDescription', "Mostra a barra com várias abas") : localize2('showMultipleEditorTabsDescription', "Show Tab Bar with multiple tabs"));
 	}
 }
 
@@ -500,9 +501,9 @@ export class ZenShowMultipleEditorTabsAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${ZenModeSettings.SHOW_TABS}`, EditorTabsMode.MULTIPLE).negate(), InEditorZenModeContext)!;
-		const title = localize2('showMultipleEditorTabsZenMode', 'Show Multiple Editor Tabs in Zen Mode');
+		const title = branding.isAnagu ? localize2('anagu.showMultipleEditorTabsZenMode', 'Mostrar Várias Abas no Modo Zen') : localize2('showMultipleEditorTabsZenMode', 'Show Multiple Editor Tabs in Zen Mode');
 
-		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.MULTIPLE, title, ZenShowMultipleEditorTabsAction.ID, precondition, localize2('showMultipleEditorTabsZenModeDescription', "Show Tab Bar in Zen Mode"));
+		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.MULTIPLE, title, ZenShowMultipleEditorTabsAction.ID, precondition, branding.isAnagu ? localize2('anagu.showMultipleEditorTabsZenModeDescription', "Mostra a barra de abas no Modo Zen") : localize2('showMultipleEditorTabsZenModeDescription', "Show Tab Bar in Zen Mode"));
 	}
 }
 
@@ -514,9 +515,9 @@ export class ShowSingleEditorTabAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_TABS_MODE}`, EditorTabsMode.SINGLE).negate(), InEditorZenModeContext.negate())!;
-		const title = localize2('showSingleEditorTab', 'Show Single Editor Tab');
+		const title = branding.isAnagu ? localize2('anagu.showSingleEditorTab', 'Mostrar Uma Aba do Editor') : localize2('showSingleEditorTab', 'Show Single Editor Tab');
 
-		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.SINGLE, title, ShowSingleEditorTabAction.ID, precondition, localize2('showSingleEditorTabDescription', "Show Tab Bar with one Tab"));
+		super(LayoutSettings.EDITOR_TABS_MODE, EditorTabsMode.SINGLE, title, ShowSingleEditorTabAction.ID, precondition, branding.isAnagu ? localize2('anagu.showSingleEditorTabDescription', "Mostra a barra com uma única aba") : localize2('showSingleEditorTabDescription', "Show Tab Bar with one Tab"));
 	}
 }
 
@@ -532,9 +533,9 @@ export class ZenShowSingleEditorTabAction extends AbstractSetShowTabsAction {
 
 	constructor() {
 		const precondition = ContextKeyExpr.and(ContextKeyExpr.equals(`config.${ZenModeSettings.SHOW_TABS}`, EditorTabsMode.SINGLE).negate(), InEditorZenModeContext)!;
-		const title = localize2('showSingleEditorTabZenMode', 'Show Single Editor Tab in Zen Mode');
+		const title = branding.isAnagu ? localize2('anagu.showSingleEditorTabZenMode', 'Mostrar Uma Aba no Modo Zen') : localize2('showSingleEditorTabZenMode', 'Show Single Editor Tab in Zen Mode');
 
-		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.SINGLE, title, ZenShowSingleEditorTabAction.ID, precondition, localize2('showSingleEditorTabZenModeDescription', "Show Tab Bar in Zen Mode with one Tab"));
+		super(ZenModeSettings.SHOW_TABS, EditorTabsMode.SINGLE, title, ZenShowSingleEditorTabAction.ID, precondition, branding.isAnagu ? localize2('anagu.showSingleEditorTabZenModeDescription', "Mostra uma única aba no Modo Zen") : localize2('showSingleEditorTabZenModeDescription', "Show Tab Bar in Zen Mode with one Tab"));
 	}
 }
 
@@ -542,7 +543,7 @@ export class ZenShowSingleEditorTabAction extends AbstractSetShowTabsAction {
 
 MenuRegistry.appendMenuItem(MenuId.MenubarAppearanceMenu, {
 	submenu: MenuId.EditorTabsBarShowTabsSubmenu,
-	title: localize('tabBar', "Tab Bar"),
+	title: branding.isAnagu ? localize('anagu.tabBar', "Barra de Abas") : localize('tabBar', "Tab Bar"),
 	group: '3_workbench_layout_move',
 	order: 10,
 	when: ContextKeyExpr.and(InEditorZenModeContext.negate(), IsSessionsWindowContext.negate())
@@ -557,10 +558,10 @@ export class EditorActionsTitleBarAction extends Action2 {
 	constructor() {
 		super({
 			id: EditorActionsTitleBarAction.ID,
-			title: localize2('moveEditorActionsToTitleBar', "Move Editor Actions to Title Bar"),
+			title: branding.isAnagu ? localize2('anagu.moveEditorActionsToTitleBar', "Mover Ações do Editor para a Barra de Título") : localize2('moveEditorActionsToTitleBar', "Move Editor Actions to Title Bar"),
 			category: Categories.View,
 			precondition: ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_ACTIONS_LOCATION}`, EditorActionsLocation.TITLEBAR).negate(), IsSessionsWindowContext.negate()),
-			metadata: { description: localize2('moveEditorActionsToTitleBarDescription', "Move Editor Actions from the tab bar to the title bar") },
+			metadata: { description: branding.isAnagu ? localize2('anagu.moveEditorActionsToTitleBarDescription', "Move as ações do editor da barra de abas para a barra de título") : localize2('moveEditorActionsToTitleBarDescription', "Move Editor Actions from the tab bar to the title bar") },
 			f1: true
 		});
 	}
@@ -581,14 +582,14 @@ export class EditorActionsDefaultAction extends Action2 {
 	constructor() {
 		super({
 			id: EditorActionsDefaultAction.ID,
-			title: localize2('moveEditorActionsToTabBar', "Move Editor Actions to Tab Bar"),
+			title: branding.isAnagu ? localize2('anagu.moveEditorActionsToTabBar', "Mover Ações do Editor para a Barra de Abas") : localize2('moveEditorActionsToTabBar', "Move Editor Actions to Tab Bar"),
 			category: Categories.View,
 			precondition: ContextKeyExpr.and(
 				ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_ACTIONS_LOCATION}`, EditorActionsLocation.DEFAULT).negate(),
 				ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_TABS_MODE}`, EditorTabsMode.NONE).negate(),
 				IsSessionsWindowContext.negate(),
 			),
-			metadata: { description: localize2('moveEditorActionsToTabBarDescription', "Move Editor Actions from the title bar to the tab bar") },
+			metadata: { description: branding.isAnagu ? localize2('anagu.moveEditorActionsToTabBarDescription', "Move as ações do editor da barra de título para a barra de abas") : localize2('moveEditorActionsToTabBarDescription', "Move Editor Actions from the title bar to the tab bar") },
 			f1: true
 		});
 	}
@@ -609,10 +610,10 @@ export class HideEditorActionsAction extends Action2 {
 	constructor() {
 		super({
 			id: HideEditorActionsAction.ID,
-			title: localize2('hideEditorActons', "Hide Editor Actions"),
+			title: branding.isAnagu ? localize2('anagu.hideEditorActions', "Ocultar Ações do Editor") : localize2('hideEditorActons', "Hide Editor Actions"),
 			category: Categories.View,
 			precondition: ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_ACTIONS_LOCATION}`, EditorActionsLocation.HIDDEN).negate(), IsSessionsWindowContext.negate()),
-			metadata: { description: localize2('hideEditorActonsDescription', "Hide Editor Actions in the tab and title bar") },
+			metadata: { description: branding.isAnagu ? localize2('anagu.hideEditorActionsDescription', "Oculta as ações do editor nas barras de abas e de título") : localize2('hideEditorActonsDescription', "Hide Editor Actions in the tab and title bar") },
 			f1: true
 		});
 	}
@@ -633,10 +634,10 @@ export class ShowEditorActionsAction extends Action2 {
 	constructor() {
 		super({
 			id: ShowEditorActionsAction.ID,
-			title: localize2('showEditorActons', "Show Editor Actions"),
+			title: branding.isAnagu ? localize2('anagu.showEditorActions', "Mostrar Ações do Editor") : localize2('showEditorActons', "Show Editor Actions"),
 			category: Categories.View,
 			precondition: ContextKeyExpr.and(ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_ACTIONS_LOCATION}`, EditorActionsLocation.HIDDEN), IsSessionsWindowContext.negate()),
-			metadata: { description: localize2('showEditorActonsDescription', "Make Editor Actions visible.") },
+			metadata: { description: branding.isAnagu ? localize2('anagu.showEditorActionsDescription', "Exibe as ações do editor.") : localize2('showEditorActonsDescription', "Make Editor Actions visible.") },
 			f1: true
 		});
 	}
@@ -652,7 +653,7 @@ registerAction2(ShowEditorActionsAction);
 
 MenuRegistry.appendMenuItem(MenuId.MenubarAppearanceMenu, {
 	submenu: MenuId.EditorActionsPositionSubmenu,
-	title: localize('editorActionsPosition', "Editor Actions Position"),
+	title: branding.isAnagu ? localize('anagu.editorActionsPosition', "Posição das Ações do Editor") : localize('editorActionsPosition', "Editor Actions Position"),
 	group: '3_workbench_layout_move',
 	order: 11,
 	when: IsSessionsWindowContext.negate()
@@ -667,7 +668,7 @@ export class ConfigureEditorTabsAction extends Action2 {
 	constructor() {
 		super({
 			id: ConfigureEditorTabsAction.ID,
-			title: localize2('configureTabs', "Configure Tabs"),
+			title: branding.isAnagu ? localize2('anagu.configureTabs', "Configurar Abas") : localize2('configureTabs', "Configure Tabs"),
 			category: Categories.View,
 		});
 	}
@@ -688,7 +689,7 @@ export class ConfigureEditorAction extends Action2 {
 	constructor() {
 		super({
 			id: ConfigureEditorAction.ID,
-			title: localize2('configureEditors', "Configure Editors"),
+			title: branding.isAnagu ? localize2('anagu.configureEditors', "Configurar Editores") : localize2('configureEditors', "Configure Editors"),
 			category: Categories.View,
 		});
 	}
@@ -707,10 +708,10 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.toggleSeparatePinnedEditorTabs',
-			title: localize2('toggleSeparatePinnedEditorTabs', "Separate Pinned Editor Tabs"),
+			title: branding.isAnagu ? localize2('anagu.separatePinnedTabs', "Separar Abas Fixadas") : localize2('toggleSeparatePinnedEditorTabs', "Separate Pinned Editor Tabs"),
 			category: Categories.View,
 			precondition: ContextKeyExpr.equals(`config.${LayoutSettings.EDITOR_TABS_MODE}`, EditorTabsMode.MULTIPLE),
-			metadata: { description: localize2('toggleSeparatePinnedEditorTabsDescription', "Toggle whether pinned editor tabs are shown on a separate row above unpinned tabs.") },
+			metadata: { description: branding.isAnagu ? localize2('anagu.separatePinnedTabsDescription', "Define se as abas fixadas serão exibidas em uma linha separada.") : localize2('toggleSeparatePinnedEditorTabsDescription', "Toggle whether pinned editor tabs are shown on a separate row above unpinned tabs.") },
 			f1: true
 		});
 	}
@@ -734,8 +735,8 @@ if (isWindows || isLinux || isWeb) {
 			super({
 				id: 'workbench.action.toggleMenuBar',
 				title: {
-					...localize2('toggleMenuBar', "Toggle Menu Bar"),
-					mnemonicTitle: localize({ key: 'miMenuBar', comment: ['&& denotes a mnemonic'] }, "Menu &&Bar"),
+					...branding.isAnagu ? localize2('anagu.toggleMenuBar', "Alternar Barra de Menus") : localize2('toggleMenuBar', "Toggle Menu Bar"),
+					mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miMenuBar', comment: ['&& denotes a mnemonic'] }, "Barra de &&Menus") : localize({ key: 'miMenuBar', comment: ['&& denotes a mnemonic'] }, "Menu &&Bar"),
 				},
 				category: Categories.View,
 				f1: true,
@@ -760,7 +761,7 @@ if (isWindows || isLinux || isWeb) {
 		MenuRegistry.appendMenuItem(menuId, {
 			command: {
 				id: 'workbench.action.toggleMenuBar',
-				title: localize('miMenuBarNoMnemonic', "Menu Bar"),
+				title: branding.isAnagu ? localize('anagu.menuBarNoMnemonic', "Barra de Menus") : localize('miMenuBarNoMnemonic', "Menu Bar"),
 				toggled: ContextKeyExpr.and(IsMacNativeContext.toNegated(), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'hidden'), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'toggle'), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'compact'))
 			},
 			when: ContextKeyExpr.and(IsAuxiliaryWindowFocusedContext.toNegated(), ContextKeyExpr.notEquals(TitleBarStyleContext.key, TitlebarStyle.NATIVE), IsMainWindowFullscreenContext.negate()),
@@ -777,7 +778,7 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.resetViewLocations',
-			title: localize2('resetViewLocations', "Reset View Locations"),
+			title: branding.isAnagu ? localize2('anagu.resetViewLocations', "Restaurar Posições das Visualizações") : localize2('resetViewLocations', "Reset View Locations"),
 			category: Categories.View,
 			f1: true
 		});
@@ -795,7 +796,7 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.moveView',
-			title: localize2('moveView', "Move View"),
+			title: branding.isAnagu ? localize2('anagu.moveView', "Mover Visualização") : localize2('moveView', "Move View"),
 			category: Categories.View,
 			f1: true
 		});
@@ -840,7 +841,7 @@ registerAction2(class extends Action2 {
 					if (!hasAddedView) {
 						results.push({
 							type: 'separator',
-							label: localize('sidebarContainer', "Side Bar / {0}", containerModel.title)
+							label: branding.isAnagu ? localize('anagu.sidebarContainer', "Barra Lateral / {0}", containerModel.title) : localize('sidebarContainer', "Side Bar / {0}", containerModel.title)
 						});
 						hasAddedView = true;
 					}
@@ -864,7 +865,7 @@ registerAction2(class extends Action2 {
 					if (!hasAddedView) {
 						results.push({
 							type: 'separator',
-							label: localize('panelContainer', "Panel / {0}", containerModel.title)
+							label: branding.isAnagu ? localize('anagu.panelContainer', "Painel / {0}", containerModel.title) : localize('panelContainer', "Panel / {0}", containerModel.title)
 						});
 						hasAddedView = true;
 					}
@@ -889,7 +890,7 @@ registerAction2(class extends Action2 {
 					if (!hasAddedView) {
 						results.push({
 							type: 'separator',
-							label: localize('secondarySideBarContainer', "Secondary Side Bar / {0}", containerModel.title)
+							label: branding.isAnagu ? localize('anagu.secondarySidebarContainer', "Barra Lateral Secundária / {0}", containerModel.title) : localize('secondarySideBarContainer', "Secondary Side Bar / {0}", containerModel.title)
 						});
 						hasAddedView = true;
 					}
@@ -908,7 +909,7 @@ registerAction2(class extends Action2 {
 	private async getView(quickInputService: IQuickInputService, viewDescriptorService: IViewDescriptorService, paneCompositePartService: IPaneCompositePartService, viewId?: string): Promise<string> {
 		const disposables = new DisposableStore();
 		const quickPick = disposables.add(quickInputService.createQuickPick({ useSeparators: true }));
-		quickPick.placeholder = localize('moveFocusedView.selectView', "Select a View to Move");
+		quickPick.placeholder = branding.isAnagu ? localize('anagu.selectViewToMove', "Selecione uma Visualização para Mover") : localize('moveFocusedView.selectView', "Select a View to Move");
 		quickPick.items = this.getViewItems(viewDescriptorService, paneCompositePartService);
 		quickPick.selectedItems = quickPick.items.filter(item => (item as IQuickPickItem).id === viewId) as IQuickPickItem[];
 
@@ -941,7 +942,7 @@ class MoveFocusedViewAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.moveFocusedView',
-			title: localize2('moveFocusedView', "Move Focused View"),
+			title: branding.isAnagu ? localize2('anagu.moveFocusedView', "Mover Visualização em Foco") : localize2('moveFocusedView', "Move Focused View"),
 			category: Categories.View,
 			precondition: FocusedViewContext.notEqualsTo(''),
 			f1: true
@@ -959,20 +960,20 @@ class MoveFocusedViewAction extends Action2 {
 		const focusedViewId = viewId || FocusedViewContext.getValue(contextKeyService);
 
 		if (focusedViewId === undefined || focusedViewId.trim() === '') {
-			dialogService.error(localize('moveFocusedView.error.noFocusedView', "There is no view currently focused."));
+			dialogService.error(branding.isAnagu ? localize('anagu.noFocusedView', "Nenhuma visualização está em foco.") : localize('moveFocusedView.error.noFocusedView', "There is no view currently focused."));
 			return;
 		}
 
 		const viewDescriptor = viewDescriptorService.getViewDescriptorById(focusedViewId);
 		if (!viewDescriptor?.canMoveView) {
-			dialogService.error(localize('moveFocusedView.error.nonMovableView', "The currently focused view is not movable."));
+			dialogService.error(branding.isAnagu ? localize('anagu.nonMovableView', "A visualização em foco não pode ser movida.") : localize('moveFocusedView.error.nonMovableView', "The currently focused view is not movable."));
 			return;
 		}
 
 		const disposables = new DisposableStore();
 		const quickPick = disposables.add(quickInputService.createQuickPick({ useSeparators: true }));
-		quickPick.placeholder = localize('moveFocusedView.selectDestination', "Select a Destination for the View");
-		quickPick.title = localize({ key: 'moveFocusedView.title', comment: ['{0} indicates the title of the view the user has selected to move.'] }, "View: Move {0}", viewDescriptor.name.value);
+		quickPick.placeholder = branding.isAnagu ? localize('anagu.selectViewDestination', "Selecione o Destino da Visualização") : localize('moveFocusedView.selectDestination', "Select a Destination for the View");
+		quickPick.title = branding.isAnagu ? localize({ key: 'anagu.moveFocusedViewTitle', comment: ['{0} indicates the title of the view the user has selected to move.'] }, "Visualização: Mover {0}", viewDescriptor.name.value) : localize({ key: 'moveFocusedView.title', comment: ['{0} indicates the title of the view the user has selected to move.'] }, "View: Move {0}", viewDescriptor.name.value);
 
 		const items: Array<IQuickPickItem | IQuickPickSeparator> = [];
 		const currentContainer = viewDescriptorService.getViewContainerByViewId(focusedViewId)!;
@@ -982,27 +983,27 @@ class MoveFocusedViewAction extends Action2 {
 		if (!(isViewSolo && currentLocation === ViewContainerLocation.Panel)) {
 			items.push({
 				id: '_.panel.newcontainer',
-				label: localize({ key: 'moveFocusedView.newContainerInPanel', comment: ['Creates a new top-level tab in the panel.'] }, "New Panel Entry"),
+				label: branding.isAnagu ? localize({ key: 'anagu.newPanelEntry', comment: ['Creates a new top-level tab in the panel.'] }, "Nova Entrada no Painel") : localize({ key: 'moveFocusedView.newContainerInPanel', comment: ['Creates a new top-level tab in the panel.'] }, "New Panel Entry"),
 			});
 		}
 
 		if (!(isViewSolo && currentLocation === ViewContainerLocation.Sidebar)) {
 			items.push({
 				id: '_.sidebar.newcontainer',
-				label: localize('moveFocusedView.newContainerInSidebar', "New Side Bar Entry")
+				label: branding.isAnagu ? localize('anagu.newSidebarEntry', "Nova Entrada na Barra Lateral") : localize('moveFocusedView.newContainerInSidebar', "New Side Bar Entry")
 			});
 		}
 
 		if (!(isViewSolo && currentLocation === ViewContainerLocation.AuxiliaryBar)) {
 			items.push({
 				id: '_.auxiliarybar.newcontainer',
-				label: localize('moveFocusedView.newContainerInSidePanel', "New Secondary Side Bar Entry")
+				label: branding.isAnagu ? localize('anagu.newSecondarySidebarEntry', "Nova Entrada na Barra Lateral Secundária") : localize('moveFocusedView.newContainerInSidePanel', "New Secondary Side Bar Entry")
 			});
 		}
 
 		items.push({
 			type: 'separator',
-			label: localize('sidebar', "Side Bar")
+			label: branding.isAnagu ? localize('anagu.sidebar', "Barra Lateral") : localize('sidebar', "Side Bar")
 		});
 
 		const pinnedViewlets = paneCompositePartService.getVisiblePaneCompositeIds(ViewContainerLocation.Sidebar);
@@ -1023,7 +1024,7 @@ class MoveFocusedViewAction extends Action2 {
 
 		items.push({
 			type: 'separator',
-			label: localize('panel', "Panel")
+			label: branding.isAnagu ? localize('anagu.panel', "Painel") : localize('panel', "Panel")
 		});
 
 		const pinnedPanels = paneCompositePartService.getPinnedPaneCompositeIds(ViewContainerLocation.Panel);
@@ -1044,7 +1045,7 @@ class MoveFocusedViewAction extends Action2 {
 
 		items.push({
 			type: 'separator',
-			label: localize('secondarySideBar', "Secondary Side Bar")
+			label: branding.isAnagu ? localize('anagu.secondarySidebar', "Barra Lateral Secundária") : localize('secondarySideBar', "Secondary Side Bar")
 		});
 
 		const pinnedAuxPanels = paneCompositePartService.getPinnedPaneCompositeIds(ViewContainerLocation.AuxiliaryBar);
@@ -1100,7 +1101,7 @@ registerAction2(class extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.resetFocusedViewLocation',
-			title: localize2('resetFocusedViewLocation', "Reset Focused View Location"),
+			title: branding.isAnagu ? localize2('anagu.resetFocusedViewLocation', "Restaurar Posição da Visualização em Foco") : localize2('resetFocusedViewLocation', "Reset Focused View Location"),
 			category: Categories.View,
 			f1: true,
 			precondition: FocusedViewContext.notEqualsTo('')
@@ -1121,7 +1122,7 @@ registerAction2(class extends Action2 {
 		}
 
 		if (!viewDescriptor) {
-			dialogService.error(localize('resetFocusedView.error.noFocusedView', "There is no view currently focused."));
+			dialogService.error(branding.isAnagu ? localize('anagu.resetNoFocusedView', "Nenhuma visualização está em foco.") : localize('resetFocusedView.error.noFocusedView', "There is no view currently focused."));
 			return;
 		}
 
@@ -1177,7 +1178,7 @@ class IncreaseViewSizeAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.increaseViewSize',
-			title: localize2('increaseViewSize', 'Increase Current View Size'),
+			title: branding.isAnagu ? localize2('anagu.increaseViewSize', 'Aumentar Tamanho da Visualização Atual') : localize2('increaseViewSize', 'Increase Current View Size'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1193,7 +1194,7 @@ class IncreaseViewWidthAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.increaseViewWidth',
-			title: localize2('increaseEditorWidth', 'Increase Editor Width'),
+			title: branding.isAnagu ? localize2('anagu.increaseEditorWidth', 'Aumentar Largura do Editor') : localize2('increaseEditorWidth', 'Increase Editor Width'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1209,7 +1210,7 @@ class IncreaseViewHeightAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.increaseViewHeight',
-			title: localize2('increaseEditorHeight', 'Increase Editor Height'),
+			title: branding.isAnagu ? localize2('anagu.increaseEditorHeight', 'Aumentar Altura do Editor') : localize2('increaseEditorHeight', 'Increase Editor Height'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1225,7 +1226,7 @@ class DecreaseViewSizeAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.decreaseViewSize',
-			title: localize2('decreaseViewSize', 'Decrease Current View Size'),
+			title: branding.isAnagu ? localize2('anagu.decreaseViewSize', 'Reduzir Tamanho da Visualização Atual') : localize2('decreaseViewSize', 'Decrease Current View Size'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1240,7 +1241,7 @@ class DecreaseViewWidthAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.decreaseViewWidth',
-			title: localize2('decreaseEditorWidth', 'Decrease Editor Width'),
+			title: branding.isAnagu ? localize2('anagu.decreaseEditorWidth', 'Reduzir Largura do Editor') : localize2('decreaseEditorWidth', 'Decrease Editor Width'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1256,7 +1257,7 @@ class DecreaseViewHeightAction extends BaseResizeViewAction {
 	constructor() {
 		super({
 			id: 'workbench.action.decreaseViewHeight',
-			title: localize2('decreaseEditorHeight', 'Decrease Editor Height'),
+			title: branding.isAnagu ? localize2('anagu.decreaseEditorHeight', 'Reduzir Altura do Editor') : localize2('decreaseEditorHeight', 'Decrease Editor Height'),
 			f1: true,
 			precondition: IsAuxiliaryWindowFocusedContext.toNegated()
 		});
@@ -1282,7 +1283,7 @@ registerAction2(class AlignQuickInputTopAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.alignQuickInputTop',
-			title: localize2('alignQuickInputTop', 'Align Quick Input Top'),
+			title: branding.isAnagu ? localize2('anagu.alignQuickInputTop', 'Alinhar Entrada Rápida ao Topo') : localize2('alignQuickInputTop', 'Align Quick Input Top'),
 			f1: false
 		});
 	}
@@ -1298,7 +1299,7 @@ registerAction2(class AlignQuickInputCenterAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.alignQuickInputCenter',
-			title: localize2('alignQuickInputCenter', 'Align Quick Input Center'),
+			title: branding.isAnagu ? localize2('anagu.alignQuickInputCenter', 'Centralizar Entrada Rápida') : localize2('alignQuickInputCenter', 'Align Quick Input Center'),
 			f1: false
 		});
 	}
@@ -1338,8 +1339,8 @@ const CreateToggleLayoutItem = (id: string, active: ContextKeyExpression, label:
 		visualIcon,
 		activeIcon: Codicon.eye,
 		inactiveIcon: Codicon.eyeClosed,
-		activeAriaLabel: localize('selectToHide', "Select to Hide"),
-		inactiveAriaLabel: localize('selectToShow', "Select to Show"),
+		activeAriaLabel: branding.isAnagu ? localize('anagu.selectToHide', "Selecionar para Ocultar") : localize('selectToHide', "Select to Hide"),
+		inactiveAriaLabel: branding.isAnagu ? localize('anagu.selectToShow', "Selecionar para Mostrar") : localize('selectToShow', "Select to Show"),
 		useButtons: true,
 	};
 };
@@ -1351,7 +1352,7 @@ const CreateOptionLayoutItem = (id: string, active: ContextKeyExpression, label:
 		label,
 		visualIcon,
 		activeIcon: Codicon.check,
-		activeAriaLabel: localize('active', "Active"),
+		activeAriaLabel: branding.isAnagu ? localize('anagu.active', "Ativo") : localize('active', "Active"),
 		useButtons: false
 	};
 };
@@ -1359,38 +1360,38 @@ const CreateOptionLayoutItem = (id: string, active: ContextKeyExpression, label:
 const MenuBarToggledContext = ContextKeyExpr.and(IsMacNativeContext.toNegated(), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'hidden'), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'toggle'), ContextKeyExpr.notEquals(`config.${MenuSettings.MenuBarVisibility}`, 'compact')) as ContextKeyExpression;
 const ToggleVisibilityActions: CustomizeLayoutItem[] = [];
 if (!isMacintosh || !isNative) {
-	ToggleVisibilityActions.push(CreateToggleLayoutItem('workbench.action.toggleMenuBar', MenuBarToggledContext, localize('menuBar', "Menu Bar"), menubarIcon));
+	ToggleVisibilityActions.push(CreateToggleLayoutItem('workbench.action.toggleMenuBar', MenuBarToggledContext, branding.isAnagu ? localize('anagu.menuBar', "Barra de Menus") : localize('menuBar', "Menu Bar"), menubarIcon));
 }
 
 ToggleVisibilityActions.push(...[
-	CreateToggleLayoutItem(ToggleActivityBarVisibilityActionId, ContextKeyExpr.notEquals('config.workbench.activityBar.location', 'hidden'), localize('activityBar', "Activity Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: activityBarLeftIcon, iconB: activityBarRightIcon }),
-	CreateToggleLayoutItem(ToggleSidebarVisibilityAction.ID, SideBarVisibleContext, localize('sideBar', "Primary Side Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: panelLeftIcon, iconB: panelRightIcon }),
-	CreateToggleLayoutItem(ToggleAuxiliaryBarAction.ID, AuxiliaryBarVisibleContext, localize('secondarySideBar', "Secondary Side Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: panelRightIcon, iconB: panelLeftIcon }),
-	CreateToggleLayoutItem(TogglePanelAction.ID, PanelVisibleContext, localize('panel', "Panel"), panelIcon),
-	CreateToggleLayoutItem(ToggleStatusbarVisibilityAction.ID, ContextKeyExpr.equals('config.workbench.statusBar.visible', true), localize('statusBar', "Status Bar"), statusBarIcon),
+	CreateToggleLayoutItem(ToggleActivityBarVisibilityActionId, ContextKeyExpr.notEquals('config.workbench.activityBar.location', 'hidden'), branding.isAnagu ? localize('anagu.activityBar', "Barra de Atividades") : localize('activityBar', "Activity Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: activityBarLeftIcon, iconB: activityBarRightIcon }),
+	CreateToggleLayoutItem(ToggleSidebarVisibilityAction.ID, SideBarVisibleContext, branding.isAnagu ? localize('anagu.sideBar', "Barra Lateral Principal") : localize('sideBar', "Primary Side Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: panelLeftIcon, iconB: panelRightIcon }),
+	CreateToggleLayoutItem(ToggleAuxiliaryBarAction.ID, AuxiliaryBarVisibleContext, branding.isAnagu ? localize('anagu.secondarySidebar', "Barra Lateral Secundária") : localize('secondarySideBar', "Secondary Side Bar"), { whenA: ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), iconA: panelRightIcon, iconB: panelLeftIcon }),
+	CreateToggleLayoutItem(TogglePanelAction.ID, PanelVisibleContext, branding.isAnagu ? localize('anagu.panel', "Painel") : localize('panel', "Panel"), panelIcon),
+	CreateToggleLayoutItem(ToggleStatusbarVisibilityAction.ID, ContextKeyExpr.equals('config.workbench.statusBar.visible', true), branding.isAnagu ? localize('anagu.statusBar', "Barra de Status") : localize('statusBar', "Status Bar"), statusBarIcon),
 ]);
 
 const MoveSideBarActions: CustomizeLayoutItem[] = [
-	CreateOptionLayoutItem(MoveSidebarLeftAction.ID, ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), localize('leftSideBar', "Left"), panelLeftIcon),
-	CreateOptionLayoutItem(MoveSidebarRightAction.ID, ContextKeyExpr.equals('config.workbench.sideBar.location', 'right'), localize('rightSideBar', "Right"), panelRightIcon),
+	CreateOptionLayoutItem(MoveSidebarLeftAction.ID, ContextKeyExpr.equals('config.workbench.sideBar.location', 'left'), branding.isAnagu ? localize('anagu.leftSideBar', "Esquerda") : localize('leftSideBar', "Left"), panelLeftIcon),
+	CreateOptionLayoutItem(MoveSidebarRightAction.ID, ContextKeyExpr.equals('config.workbench.sideBar.location', 'right'), branding.isAnagu ? localize('anagu.rightSideBar', "Direita") : localize('rightSideBar', "Right"), panelRightIcon),
 ];
 
 const AlignPanelActions: CustomizeLayoutItem[] = [
-	CreateOptionLayoutItem('workbench.action.alignPanelLeft', PanelAlignmentContext.isEqualTo('left'), localize('leftPanel', "Left"), panelAlignmentLeftIcon),
-	CreateOptionLayoutItem('workbench.action.alignPanelRight', PanelAlignmentContext.isEqualTo('right'), localize('rightPanel', "Right"), panelAlignmentRightIcon),
-	CreateOptionLayoutItem('workbench.action.alignPanelCenter', PanelAlignmentContext.isEqualTo('center'), localize('centerPanel', "Center"), panelAlignmentCenterIcon),
-	CreateOptionLayoutItem('workbench.action.alignPanelJustify', PanelAlignmentContext.isEqualTo('justify'), localize('justifyPanel', "Justify"), panelAlignmentJustifyIcon),
+	CreateOptionLayoutItem('workbench.action.alignPanelLeft', PanelAlignmentContext.isEqualTo('left'), branding.isAnagu ? localize('anagu.leftPanel', "Esquerda") : localize('leftPanel', "Left"), panelAlignmentLeftIcon),
+	CreateOptionLayoutItem('workbench.action.alignPanelRight', PanelAlignmentContext.isEqualTo('right'), branding.isAnagu ? localize('anagu.rightPanel', "Direita") : localize('rightPanel', "Right"), panelAlignmentRightIcon),
+	CreateOptionLayoutItem('workbench.action.alignPanelCenter', PanelAlignmentContext.isEqualTo('center'), branding.isAnagu ? localize('anagu.centerPanel', "Centro") : localize('centerPanel', "Center"), panelAlignmentCenterIcon),
+	CreateOptionLayoutItem('workbench.action.alignPanelJustify', PanelAlignmentContext.isEqualTo('justify'), branding.isAnagu ? localize('anagu.justifyPanel', "Justificar") : localize('justifyPanel', "Justify"), panelAlignmentJustifyIcon),
 ];
 
 const QuickInputActions: CustomizeLayoutItem[] = [
-	CreateOptionLayoutItem('workbench.action.alignQuickInputTop', QuickInputAlignmentContextKey.isEqualTo('top'), localize('top', "Top"), quickInputAlignmentTopIcon),
-	CreateOptionLayoutItem('workbench.action.alignQuickInputCenter', QuickInputAlignmentContextKey.isEqualTo('center'), localize('center', "Center"), quickInputAlignmentCenterIcon),
+	CreateOptionLayoutItem('workbench.action.alignQuickInputTop', QuickInputAlignmentContextKey.isEqualTo('top'), branding.isAnagu ? localize('anagu.top', "Topo") : localize('top', "Top"), quickInputAlignmentTopIcon),
+	CreateOptionLayoutItem('workbench.action.alignQuickInputCenter', QuickInputAlignmentContextKey.isEqualTo('center'), branding.isAnagu ? localize('anagu.center', "Centro") : localize('center', "Center"), quickInputAlignmentCenterIcon),
 ];
 
 const MiscLayoutOptions: CustomizeLayoutItem[] = [
-	CreateOptionLayoutItem('workbench.action.toggleFullScreen', IsMainWindowFullscreenContext, localize('fullscreen', "Full Screen"), fullscreenIcon),
-	CreateOptionLayoutItem('workbench.action.toggleZenMode', InEditorZenModeContext, localize('zenMode', "Zen Mode"), zenModeIcon),
-	CreateOptionLayoutItem('workbench.action.toggleCenteredLayout', IsMainEditorCenteredLayoutContext, localize('centeredLayout', "Centered Layout"), centerLayoutIcon),
+	CreateOptionLayoutItem('workbench.action.toggleFullScreen', IsMainWindowFullscreenContext, branding.isAnagu ? localize('anagu.fullscreen', "Tela Inteira") : localize('fullscreen', "Full Screen"), fullscreenIcon),
+	CreateOptionLayoutItem('workbench.action.toggleZenMode', InEditorZenModeContext, branding.isAnagu ? localize('anagu.zenMode', "Modo Zen") : localize('zenMode', "Zen Mode"), zenModeIcon),
+	CreateOptionLayoutItem('workbench.action.toggleCenteredLayout', IsMainEditorCenteredLayoutContext, branding.isAnagu ? localize('anagu.centeredLayout', "Layout Centralizado") : localize('centeredLayout', "Centered Layout"), centerLayoutIcon),
 ];
 
 const LayoutContextKeySet = new Set<string>();
@@ -1420,7 +1421,7 @@ registerAction2(class CustomizeLayoutAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.customizeLayout',
-			title: localize2('customizeLayout', "Customize Layout..."),
+			title: branding.isAnagu ? localize2('anagu.customizeLayout', "Personalizar Layout...") : localize2('customizeLayout', "Customize Layout..."),
 			f1: true,
 			icon: configureLayoutIcon,
 			menu: [
@@ -1489,27 +1490,27 @@ registerAction2(class CustomizeLayoutAction extends Action2 {
 		return [
 			{
 				type: 'separator',
-				label: localize('toggleVisibility', "Visibility")
+				label: branding.isAnagu ? localize('anagu.visibility', "Visibilidade") : localize('toggleVisibility', "Visibility")
 			},
 			...ToggleVisibilityActions.map(toQuickPickItem),
 			{
 				type: 'separator',
-				label: localize('sideBarPosition', "Primary Side Bar Position")
+				label: branding.isAnagu ? localize('anagu.sidebarPosition', "Posição da Barra Lateral Principal") : localize('sideBarPosition', "Primary Side Bar Position")
 			},
 			...MoveSideBarActions.map(toQuickPickItem),
 			{
 				type: 'separator',
-				label: localize('panelAlignment', "Panel Alignment")
+				label: branding.isAnagu ? localize('anagu.panelAlignment', "Alinhamento do Painel") : localize('panelAlignment', "Panel Alignment")
 			},
 			...AlignPanelActions.map(toQuickPickItem),
 			{
 				type: 'separator',
-				label: localize('quickOpen', "Quick Input Position")
+				label: branding.isAnagu ? localize('anagu.quickInputPosition', "Posição da Entrada Rápida") : localize('quickOpen', "Quick Input Position")
 			},
 			...QuickInputActions.map(toQuickPickItem),
 			{
 				type: 'separator',
-				label: localize('layoutModes', "Modes"),
+				label: branding.isAnagu ? localize('anagu.layoutModes', "Modos") : localize('layoutModes', "Modes"),
 			},
 			...MiscLayoutOptions.map(toQuickPickItem),
 		];
@@ -1535,18 +1536,18 @@ registerAction2(class CustomizeLayoutAction extends Action2 {
 		quickPick.items = this.getItems(contextKeyService, keybindingService);
 		quickPick.ignoreFocusOut = true;
 		quickPick.hideInput = true;
-		quickPick.title = localize('customizeLayoutQuickPickTitle', "Customize Layout");
+		quickPick.title = branding.isAnagu ? localize('anagu.customizeLayoutTitle', "Personalizar Layout") : localize('customizeLayoutQuickPickTitle', "Customize Layout");
 
 		const closeButton = {
 			alwaysVisible: true,
 			iconClass: ThemeIcon.asClassName(Codicon.close),
-			tooltip: localize('close', "Close")
+			tooltip: branding.isAnagu ? localize('anagu.close', "Fechar") : localize('close', "Close")
 		};
 
 		const resetButton = {
 			alwaysVisible: true,
 			iconClass: ThemeIcon.asClassName(Codicon.discard),
-			tooltip: localize('restore defaults', "Restore Defaults")
+			tooltip: branding.isAnagu ? localize('anagu.restoreDefaults', "Restaurar Padrões") : localize('restore defaults', "Restore Defaults")
 		};
 
 		quickPick.buttons = [

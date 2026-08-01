@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize2 } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { IEditorGroupsService, GroupDirection, GroupLocation, IFindGroupScope } from '../../services/editor/common/editorGroupsService.js';
 import { IWorkbenchLayoutService, Parts } from '../../services/layout/browser/layoutService.js';
 import { Action2, IAction2Options, registerAction2 } from '../../../platform/actions/common/actions.js';
@@ -195,7 +196,9 @@ registerAction2(class extends BaseNavigationAction {
 	constructor() {
 		super({
 			id: 'workbench.action.navigateLeft',
-			title: localize2('navigateLeft', 'Navigate to the View on the Left'),
+			title: branding.isAnagu
+				? localize2('anagu.navigateLeft', 'Navegar para a Visualização à Esquerda')
+				: localize2('navigateLeft', 'Navigate to the View on the Left'),
 			category: Categories.View,
 			f1: true
 		}, Direction.Left);
@@ -207,7 +210,9 @@ registerAction2(class extends BaseNavigationAction {
 	constructor() {
 		super({
 			id: 'workbench.action.navigateRight',
-			title: localize2('navigateRight', 'Navigate to the View on the Right'),
+			title: branding.isAnagu
+				? localize2('anagu.navigateRight', 'Navegar para a Visualização à Direita')
+				: localize2('navigateRight', 'Navigate to the View on the Right'),
 			category: Categories.View,
 			f1: true
 		}, Direction.Right);
@@ -219,7 +224,9 @@ registerAction2(class extends BaseNavigationAction {
 	constructor() {
 		super({
 			id: 'workbench.action.navigateUp',
-			title: localize2('navigateUp', 'Navigate to the View Above'),
+			title: branding.isAnagu
+				? localize2('anagu.navigateUp', 'Navegar para a Visualização Acima')
+				: localize2('navigateUp', 'Navigate to the View Above'),
 			category: Categories.View,
 			f1: true
 		}, Direction.Up);
@@ -231,7 +238,9 @@ registerAction2(class extends BaseNavigationAction {
 	constructor() {
 		super({
 			id: 'workbench.action.navigateDown',
-			title: localize2('navigateDown', 'Navigate to the View Below'),
+			title: branding.isAnagu
+				? localize2('anagu.navigateDown', 'Navegar para a Visualização Abaixo')
+				: localize2('navigateDown', 'Navigate to the View Below'),
 			category: Categories.View,
 			f1: true
 		}, Direction.Down);
@@ -324,7 +333,9 @@ registerAction2(class extends BaseFocusAction {
 	constructor() {
 		super({
 			id: 'workbench.action.focusNextPart',
-			title: localize2('focusNextPart', 'Focus Next Part'),
+			title: branding.isAnagu
+				? localize2('anagu.focusNextPart', 'Focar Próxima Área')
+				: localize2('focusNextPart', 'Focus Next Part'),
 			category: Categories.View,
 			f1: true,
 			keybinding: {
@@ -340,7 +351,9 @@ registerAction2(class extends BaseFocusAction {
 	constructor() {
 		super({
 			id: 'workbench.action.focusPreviousPart',
-			title: localize2('focusPreviousPart', 'Focus Previous Part'),
+			title: branding.isAnagu
+				? localize2('anagu.focusPreviousPart', 'Focar Área Anterior')
+				: localize2('focusPreviousPart', 'Focus Previous Part'),
 			category: Categories.View,
 			f1: true,
 			keybinding: {

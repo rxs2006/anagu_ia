@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize, localize2 } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { Action } from '../../../../base/common/actions.js';
 import { IEditorIdentifier, IEditorCommandsContext, CloseDirection, SaveReason, EditorsOrder, EditorInputCapabilities, GroupIdentifier, EditorResourceAccessor } from '../../../common/editor.js';
 import { EditorInput } from '../../../common/editor/editorInput.js';
@@ -83,7 +84,7 @@ export class SplitEditorAction extends AbstractSplitEditorAction {
 	constructor() {
 		super({
 			id: SplitEditorAction.ID,
-			title: localize2('splitEditor', 'Split Editor'),
+			title: branding.isAnagu ? localize2('anagu.splitEditor','Dividir Editor') : localize2('splitEditor','Split Editor'),
 			f1: true,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -99,7 +100,7 @@ export class SplitEditorOrthogonalAction extends AbstractSplitEditorAction {
 	constructor() {
 		super({
 			id: 'workbench.action.splitEditorOrthogonal',
-			title: localize2('splitEditorOrthogonal', 'Split Editor Orthogonal'),
+			title: branding.isAnagu ? localize2('anagu.splitEditorOrthogonal','Dividir Editor Ortogonalmente') : localize2('splitEditorOrthogonal','Split Editor Orthogonal'),
 			f1: true,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -224,7 +225,7 @@ export class JoinAllGroupsAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.joinAllGroups',
-			title: localize2('joinAllGroups', 'Join All Editor Groups'),
+			title: branding.isAnagu ? localize2('anagu.joinAll','Unir Todos os Grupos de Editores') : localize2('joinAllGroups','Join All Editor Groups'),
 			f1: true,
 			category: Categories.View
 		});
@@ -242,7 +243,7 @@ export class NavigateBetweenGroupsAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.navigateEditorGroups',
-			title: localize2('navigateEditorGroups', 'Navigate Between Editor Groups'),
+			title: branding.isAnagu ? localize2('anagu.navGroups','Navegar entre Grupos de Editores') : localize2('navigateEditorGroups','Navigate Between Editor Groups'),
 			f1: true,
 			category: Categories.View
 		});
@@ -261,7 +262,7 @@ export class FocusActiveGroupAction extends Action2 {
 	constructor() {
 		super({
 			id: 'workbench.action.focusActiveEditorGroup',
-			title: localize2('focusActiveEditorGroup', 'Focus Active Editor Group'),
+			title: branding.isAnagu ? localize2('anagu.focusActiveGroup','Focar Grupo de Editor Ativo') : localize2('focusActiveEditorGroup','Focus Active Editor Group'),
 			f1: true,
 			category: Categories.View
 		});
@@ -757,7 +758,7 @@ abstract class AbstractCloseAllAction extends Action2 {
 export class CloseAllEditorsAction extends AbstractCloseAllAction {
 
 	static readonly ID = 'workbench.action.closeAllEditors';
-	static readonly LABEL = localize2('closeAllEditors', 'Close All Editors');
+	static readonly LABEL = branding.isAnagu ? localize2('anagu.closeAllEditors','Fechar Todos os Editores') : localize2('closeAllEditors','Close All Editors');
 
 	constructor() {
 		super({
@@ -783,7 +784,7 @@ export class CloseAllEditorGroupsAction extends AbstractCloseAllAction {
 	constructor() {
 		super({
 			id: 'workbench.action.closeAllGroups',
-			title: localize2('closeAllGroups', 'Close All Editor Groups'),
+			title: branding.isAnagu ? localize2('anagu.closeAllGroups','Fechar Todos os Grupos de Editores') : localize2('closeAllGroups','Close All Editor Groups'),
 			f1: true,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -1652,7 +1653,7 @@ export class ReopenClosedEditorAction extends Action2 {
 	constructor() {
 		super({
 			id: ReopenClosedEditorAction.ID,
-			title: localize2('reopenClosedEditor', 'Reopen Closed Editor'),
+			title: branding.isAnagu ? localize2('anagu.reopenClosed','Reabrir Editor Fechado') : localize2('reopenClosedEditor','Reopen Closed Editor'),
 			f1: true,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,
@@ -1676,7 +1677,7 @@ export class ClearRecentFilesAction extends Action2 {
 	constructor() {
 		super({
 			id: ClearRecentFilesAction.ID,
-			title: localize2('clearRecentFiles', 'Clear Recently Opened...'),
+			title: branding.isAnagu ? localize2('anagu.clearRecent','Limpar Arquivos Recentes...') : localize2('clearRecentFiles','Clear Recently Opened...'),
 			f1: true,
 			category: Categories.File
 		});
@@ -1734,7 +1735,7 @@ export class ShowAllEditorsByAppearanceAction extends Action2 {
 	constructor() {
 		super({
 			id: ShowAllEditorsByAppearanceAction.ID,
-			title: localize2('showAllEditors', 'Show All Editors By Appearance'),
+			title: branding.isAnagu ? localize2('anagu.showAllEditors','Mostrar Todos os Editores') : localize2('showAllEditors','Show All Editors By Appearance'),
 			f1: true,
 			keybinding: {
 				weight: KeybindingWeight.WorkbenchContrib,

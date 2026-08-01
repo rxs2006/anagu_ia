@@ -12,6 +12,7 @@ import { URI, UriComponents } from '../../../../base/common/uri.js';
 import { Codicon } from '../../../../base/common/codicons.js';
 import { EditorContextKeys } from '../../../../editor/common/editorContextKeys.js';
 import { localize, localize2 } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { Categories } from '../../../../platform/action/common/actionCommonCategories.js';
 import { Action2, MenuId, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { CommandsRegistry, ICommandHandler, ICommandService } from '../../../../platform/commands/common/commands.js';
@@ -1122,7 +1123,7 @@ function registerSplitEditorInGroupCommands(): void {
 		constructor() {
 			super({
 				id: SPLIT_EDITOR_IN_GROUP,
-				title: localize2('splitEditorInGroup', 'Split Editor in Group'),
+				title: branding.isAnagu ? localize2('anagu.splitEditorInGroup','Dividir Editor no Grupo') : localize2('splitEditorInGroup','Split Editor in Group'),
 				category: Categories.View,
 				precondition: ActiveEditorCanSplitInGroupContext,
 				f1: true,
@@ -1175,7 +1176,7 @@ function registerSplitEditorInGroupCommands(): void {
 		constructor() {
 			super({
 				id: JOIN_EDITOR_IN_GROUP,
-				title: localize2('joinEditorInGroup', 'Join Editor in Group'),
+				title: branding.isAnagu ? localize2('anagu.joinEditorInGroup','Unir Editor no Grupo') : localize2('joinEditorInGroup','Join Editor in Group'),
 				category: Categories.View,
 				precondition: SideBySideEditorActiveContext,
 				f1: true,
@@ -1195,7 +1196,7 @@ function registerSplitEditorInGroupCommands(): void {
 		constructor() {
 			super({
 				id: TOGGLE_SPLIT_EDITOR_IN_GROUP,
-				title: localize2('toggleJoinEditorInGroup', 'Toggle Split Editor in Group'),
+				title: branding.isAnagu ? localize2('anagu.toggleSplitEditorInGroup','Alternar Divisão do Editor no Grupo') : localize2('toggleJoinEditorInGroup','Toggle Split Editor in Group'),
 				category: Categories.View,
 				precondition: ContextKeyExpr.or(ActiveEditorCanSplitInGroupContext, SideBySideEditorActiveContext),
 				f1: true
@@ -1221,7 +1222,7 @@ function registerSplitEditorInGroupCommands(): void {
 		constructor() {
 			super({
 				id: TOGGLE_SPLIT_EDITOR_IN_GROUP_LAYOUT,
-				title: localize2('toggleSplitEditorInGroupLayout', 'Toggle Layout of Split Editor in Group'),
+				title: branding.isAnagu ? localize2('anagu.toggleSplitEditorInGroupLayout','Alternar Layout do Editor Dividido') : localize2('toggleSplitEditorInGroupLayout','Toggle Layout of Split Editor in Group'),
 				category: Categories.View,
 				precondition: SideBySideEditorActiveContext,
 				f1: true
@@ -1249,7 +1250,7 @@ function registerFocusSideEditorsCommands(): void {
 		constructor() {
 			super({
 				id: FOCUS_FIRST_SIDE_EDITOR,
-				title: localize2('focusLeftSideEditor', 'Focus First Side in Active Editor'),
+				title: branding.isAnagu ? localize2('anagu.focusLeft','Focar Primeiro Painel do Editor') : localize2('focusLeftSideEditor','Focus First Side in Active Editor'),
 				category: Categories.View,
 				precondition: ContextKeyExpr.or(SideBySideEditorActiveContext, TextCompareEditorActiveContext),
 				f1: true
@@ -1272,7 +1273,7 @@ function registerFocusSideEditorsCommands(): void {
 		constructor() {
 			super({
 				id: FOCUS_SECOND_SIDE_EDITOR,
-				title: localize2('focusRightSideEditor', 'Focus Second Side in Active Editor'),
+				title: branding.isAnagu ? localize2('anagu.focusRight','Focar Segundo Painel do Editor') : localize2('focusRightSideEditor','Focus Second Side in Active Editor'),
 				category: Categories.View,
 				precondition: ContextKeyExpr.or(SideBySideEditorActiveContext, TextCompareEditorActiveContext),
 				f1: true
@@ -1295,7 +1296,7 @@ function registerFocusSideEditorsCommands(): void {
 		constructor() {
 			super({
 				id: FOCUS_OTHER_SIDE_EDITOR,
-				title: localize2('focusOtherSideEditor', 'Focus Other Side in Active Editor'),
+				title: branding.isAnagu ? localize2('anagu.focusOther','Alternar Foco entre Painéis') : localize2('focusOtherSideEditor','Focus Other Side in Active Editor'),
 				category: Categories.View,
 				precondition: ContextKeyExpr.or(SideBySideEditorActiveContext, TextCompareEditorActiveContext),
 				f1: true
@@ -1357,7 +1358,7 @@ function registerOtherEditorCommands(): void {
 		constructor() {
 			super({
 				id: TOGGLE_LOCK_GROUP_COMMAND_ID,
-				title: localize2('toggleEditorGroupLock', 'Toggle Editor Group Lock'),
+				title: branding.isAnagu ? localize2('anagu.toggleLock','Alternar Bloqueio do Grupo') : localize2('toggleEditorGroupLock','Toggle Editor Group Lock'),
 				category: Categories.View,
 				f1: true
 			});
@@ -1371,7 +1372,7 @@ function registerOtherEditorCommands(): void {
 		constructor() {
 			super({
 				id: LOCK_GROUP_COMMAND_ID,
-				title: localize2('lockEditorGroup', 'Lock Editor Group'),
+				title: branding.isAnagu ? localize2('anagu.lock','Bloquear Grupo do Editor') : localize2('lockEditorGroup','Lock Editor Group'),
 				category: Categories.View,
 				precondition: ActiveEditorGroupLockedContext.toNegated(),
 				f1: true
@@ -1386,7 +1387,7 @@ function registerOtherEditorCommands(): void {
 		constructor() {
 			super({
 				id: UNLOCK_GROUP_COMMAND_ID,
-				title: localize2('unlockEditorGroup', 'Unlock Editor Group'),
+				title: branding.isAnagu ? localize2('anagu.unlock','Desbloquear Grupo do Editor') : localize2('unlockEditorGroup','Unlock Editor Group'),
 				precondition: ActiveEditorGroupLockedContext,
 				category: Categories.View,
 				f1: true
