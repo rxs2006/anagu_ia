@@ -22,6 +22,7 @@ import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '../../../../pla
 import { ChatSessionArchiveActionWordingSettingId } from '../../../../platform/chat/common/sessionArchiveActions.js';
 import { registerEditorFeature } from '../../../../editor/common/editorFeatures.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { AccessibleViewRegistry } from '../../../../platform/accessibility/browser/accessibleViewRegistry.js';
 import { registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { CommandsRegistry } from '../../../../platform/commands/common/commands.js';
@@ -62,7 +63,7 @@ import { ChatTodoListService, IChatTodoListService } from '../common/tools/chatT
 import { ChatTransferService, IChatTransferService } from '../common/model/chatTransferService.js';
 import { IChatVariablesService } from '../common/attachments/chatVariables.js';
 import { ChatWidgetHistoryService, IChatWidgetHistoryService } from '../common/widget/chatWidgetHistoryService.js';
-import { BYOKUtilityModelDefault, ChatAIDisabledSettingId, ChatAgentLocation, ChatConfiguration, ChatDefaultPermissionLevel, ChatNotificationMode, ChatPermissionLevel } from '../common/constants.js';
+import { BYOKUtilityModelDefault, ChatAIDisabledSettingId, ChatAgentLocation, ChatConfiguration, ChatDefaultPermissionLevel, ChatModeKind, ChatNotificationMode, ChatPermissionLevel } from '../common/constants.js';
 import { ILanguageModelIgnoredFilesService, LanguageModelIgnoredFilesService } from '../common/ignoredFiles.js';
 import { ILanguageModelsService, LanguageModelsService } from '../common/languageModels.js';
 import { ILanguageModelStatsService, LanguageModelStatsService } from '../common/languageModelStats.js';
@@ -555,9 +556,9 @@ configurationRegistry.registerConfiguration({
 			type: 'string',
 			enum: [ChatPermissionLevel.Default, ChatPermissionLevel.AutoApprove, ChatPermissionLevel.Autopilot],
 			enumItemLabels: [
-				nls.localize('chat.permissions.default.default.label', "Default Approvals"),
-				nls.localize('chat.permissions.default.autoApprove.label', "Bypass Approvals"),
-				nls.localize('chat.permissions.default.autopilot.label', "Autopilot (Preview)"),
+				branding.isAnagu ? nls.localize('anagu.chat.permissions.default.default.label', "Aprovações padrão") : nls.localize('chat.permissions.default.default.label', "Default Approvals"),
+				branding.isAnagu ? nls.localize('anagu.chat.permissions.default.autoApprove.label', "Aprovar automaticamente") : nls.localize('chat.permissions.default.autoApprove.label', "Bypass Approvals"),
+				branding.isAnagu ? nls.localize('anagu.chat.permissions.default.autopilot.label', "Piloto automático") : nls.localize('chat.permissions.default.autopilot.label', "Autopilot (Preview)"),
 			],
 			enumDescriptions: [
 				nls.localize('chat.permissions.default.default.description', "Start new chat sessions with Default Approvals."),
@@ -1469,7 +1470,7 @@ configurationRegistry.registerConfiguration({
 		[ChatConfiguration.DefaultNewSessionMode]: {
 			type: 'string',
 			description: nls.localize('chat.newSession.defaultMode', "The default mode for new chat sessions. When empty, the chat view's default mode is used."),
-			default: '',
+			default: branding.isAnagu ? ChatModeKind.Agent : '',
 		},
 		[AgentHostAhpJsonlLoggingSettingId]: {
 			type: 'boolean',
@@ -2567,7 +2568,7 @@ class ChatAgentSettingContribution extends Disposable implements IWorkbenchContr
 					[ChatConfiguration.DefaultNewSessionMode]: {
 						type: 'string',
 						description: nls.localize('chat.newSession.defaultMode', "The default mode for new chat sessions. When empty, the chat view's default mode is used."),
-						default: typeof value === 'string' ? value : '',
+						default: branding.isAnagu ? ChatModeKind.Agent : typeof value === 'string' ? value : '',
 					}
 				}
 			};
@@ -2856,7 +2857,9 @@ registerWorkbenchContribution2(ChatQuotaNotificationContribution.ID, ChatQuotaNo
 registerWorkbenchContribution2(ChatPromoNotificationContribution.ID, ChatPromoNotificationContribution, WorkbenchPhase.AfterRestored);
 registerWorkbenchContribution2(HasByokModelsContribution.ID, HasByokModelsContribution, WorkbenchPhase.BlockRestore);
 registerWorkbenchContribution2(ChatTeardownContribution.ID, ChatTeardownContribution, WorkbenchPhase.AfterRestored);
-registerWorkbenchContribution2(ChatStatusBarEntry.ID, ChatStatusBarEntry, WorkbenchPhase.BlockRestore);
+if (!branding.isAnagu) {
+	registerWorkbenchContribution2(ChatStatusBarEntry.ID, ChatStatusBarEntry, WorkbenchPhase.BlockRestore);
+}
 registerWorkbenchContribution2(BuiltinToolsContribution.ID, BuiltinToolsContribution, WorkbenchPhase.Eventually);
 registerWorkbenchContribution2(ClientToolSetsContribution.ID, ClientToolSetsContribution, WorkbenchPhase.Eventually);
 registerWorkbenchContribution2(UsagesToolContribution.ID, UsagesToolContribution, WorkbenchPhase.BlockRestore);

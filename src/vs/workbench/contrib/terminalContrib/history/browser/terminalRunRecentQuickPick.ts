@@ -8,6 +8,7 @@ import { ITextModel } from '../../../../../editor/common/model.js';
 import { IModelService } from '../../../../../editor/common/services/model.js';
 import { ITextModelContentProvider, ITextModelService } from '../../../../../editor/common/services/resolverService.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IInstantiationService, ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
 import { IQuickInputButton, IQuickInputButtonWithToggle, IQuickInputService, IQuickPickItem, IQuickPickSeparator, QuickInputButtonLocation } from '../../../../../platform/quickinput/common/quickInput.js';
 import { ITerminalCommand, TerminalCapability } from '../../../../../platform/terminal/common/capabilities/capabilities.js';
@@ -58,12 +59,12 @@ export async function showRunRecentQuickPick(
 
 	const removeFromCommandHistoryButton: IQuickInputButton = {
 		iconClass: ThemeIcon.asClassName(commandHistoryRemoveIcon),
-		tooltip: localize('removeCommand', "Remove from Command History")
+		tooltip: branding.isAnagu ? localize('anagu.removeCommand','Remover do Histórico de Comandos') : localize('removeCommand', "Remove from Command History")
 	};
 
 	const commandOutputButton: IQuickInputButton = {
 		iconClass: ThemeIcon.asClassName(commandHistoryOutputIcon),
-		tooltip: localize('viewCommandOutput', "View Command Output"),
+		tooltip: branding.isAnagu ? localize('anagu.viewCommandOutput','Ver Saída do Comando') : localize('viewCommandOutput', "View Command Output"),
 		alwaysVisible: false
 	};
 
@@ -252,7 +253,7 @@ export async function showRunRecentQuickPick(
 	const disposables = new DisposableStore();
 	const fuzzySearchButton: IQuickInputButtonWithToggle = {
 		iconClass: ThemeIcon.asClassName(commandHistoryFuzzySearchIcon),
-		tooltip: localize('fuzzySearch', "Fuzzy search"),
+		tooltip: branding.isAnagu ? localize('anagu.fuzzySearch','Pesquisa Aproximada') : localize('fuzzySearch', "Fuzzy search"),
 		toggle: { checked: filterMode === 'fuzzy' },
 		location: QuickInputButtonLocation.Input
 	};

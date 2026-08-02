@@ -16,6 +16,7 @@ import { Disposable, DisposableStore } from '../../../../../base/common/lifecycl
 import { IObservable, ISettableObservable, observableValue } from '../../../../../base/common/observable.js';
 import { ThemeIcon } from '../../../../../base/common/themables.js';
 import { URI } from '../../../../../base/common/uri.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { ILogService } from '../../../../../platform/log/common/log.js';
@@ -147,6 +148,9 @@ export class ChatViewWelcomePart extends Disposable {
 		super();
 
 		this.element = dom.$('.chat-welcome-view');
+		if (branding.isAnagu) {
+			this.element.classList.add('anagu');
+		}
 
 		try {
 

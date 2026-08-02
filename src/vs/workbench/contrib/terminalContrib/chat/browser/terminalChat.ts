@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
 import { RawContextKey } from '../../../../../platform/contextkey/common/contextkey.js';
 
@@ -58,10 +59,10 @@ export const enum TerminalChatContextKeyStrings {
 export namespace TerminalChatContextKeys {
 
 	/** Whether the chat widget is focused */
-	export const focused = new RawContextKey<boolean>(TerminalChatContextKeyStrings.ChatFocus, false, localize('chatFocusedContextKey', "Whether the chat view is focused."));
+	export const focused = new RawContextKey<boolean>(TerminalChatContextKeyStrings.ChatFocus, false, branding.isAnagu ? localize('anagu.chatFocusedContextKey','Indica se o chat do terminal está em foco.') : localize('chatFocusedContextKey', "Whether the chat view is focused."));
 
 	/** Whether the chat widget is visible */
-	export const visible = new RawContextKey<boolean>(TerminalChatContextKeyStrings.ChatVisible, false, localize('chatVisibleContextKey', "Whether the chat view is visible."));
+	export const visible = new RawContextKey<boolean>(TerminalChatContextKeyStrings.ChatVisible, false, branding.isAnagu ? localize('anagu.chatVisibleContextKey','Indica se o chat do terminal está visível.') : localize('chatVisibleContextKey', "Whether the chat view is visible."));
 
 	/** Whether there is an active chat request */
 	export const requestActive = new RawContextKey<boolean>(TerminalChatContextKeyStrings.ChatActiveRequest, false, localize('chatRequestActiveContextKey', "Whether there is an active chat request."));

@@ -21,6 +21,7 @@ import { ICodeEditor } from '../../../../../editor/browser/editorBrowser.js';
 import { EditorAction2 } from '../../../../../editor/browser/editorExtensions.js';
 import { IRange } from '../../../../../editor/common/core/range.js';
 import { localize, localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { Action2, ICommandPaletteOptions, MenuId, MenuRegistry, registerAction2 } from '../../../../../platform/actions/common/actions.js';
 import { ICommandService } from '../../../../../platform/commands/common/commands.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
@@ -1323,7 +1324,9 @@ export function registerChatActions() {
 		constructor() {
 			super({
 				id: GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID,
-				title: localize2('generateInstructions', "Generate Agent Instructions"),
+				title: branding.isAnagu
+					? localize2('anagu.generateInstructions', "Configurar instruções do Agente Anagu")
+					: localize2('generateInstructions', "Generate Agent Instructions"),
 				category: CHAT_CATEGORY,
 				icon: Codicon.sparkle,
 				f1: true,

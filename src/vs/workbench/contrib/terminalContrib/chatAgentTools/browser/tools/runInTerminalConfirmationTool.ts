@@ -7,13 +7,14 @@ import { CancellationToken } from '../../../../../../base/common/cancellation.js
 import { Codicon } from '../../../../../../base/common/codicons.js';
 import { escapeMarkdownSyntaxTokens, MarkdownString } from '../../../../../../base/common/htmlContent.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { CountTokensCallback, IPreparedToolInvocation, IToolData, IToolInvocation, IToolInvocationPreparationContext, IToolResult, ToolDataSource, ToolInvocationPresentation, ToolProgress } from '../../../../chat/common/tools/languageModelToolsService.js';
 import { RunInTerminalTool } from './runInTerminalTool.js';
 import { TerminalToolId } from './toolIds.js';
 
 export const ConfirmTerminalCommandToolData: IToolData = {
 	id: TerminalToolId.ConfirmTerminalCommand,
-	displayName: localize('confirmTerminalCommandTool.displayName', 'Confirm Terminal Command'),
+	displayName: branding.isAnagu ? localize('anagu.confirmTerminalCommandTool.displayName', 'Confirmar Comando do Terminal') : localize('confirmTerminalCommandTool.displayName', 'Confirm Terminal Command'),
 	modelDescription: [
 		'This tool allows you to get explicit user confirmation for a terminal command without executing it.',
 		'',
@@ -31,7 +32,7 @@ export const ConfirmTerminalCommandToolData: IToolData = {
 		'',
 		'After confirmation, use a tool to actually execute the command.'
 	].join('\n'),
-	userDescription: localize('confirmTerminalCommandTool.userDescription', 'Tool for confirming terminal commands'),
+	userDescription: branding.isAnagu ? localize('anagu.confirmTerminalCommandTool.userDescription', 'Ferramenta para confirmar comandos do terminal') : localize('confirmTerminalCommandTool.userDescription', 'Tool for confirming terminal commands'),
 	source: ToolDataSource.Internal,
 	icon: Codicon.shield,
 	inputSchema: {
@@ -86,11 +87,11 @@ export class ConfirmTerminalCommandTool extends RunInTerminalTool {
 			// elevation of privilege the user must approve, even if the command would otherwise be auto-approved.
 			const params = context.parameters as { sandboxBypass?: boolean; sandboxBypassReason?: string };
 			if (params.sandboxBypass === true) {
-				const title = localize('confirmTerminalCommandTool.sandboxBypass.title', "Run in terminal outside the sandbox?");
+				const title = branding.isAnagu ? localize('anagu.confirmTerminalCommandTool.sandboxBypass.title', "Executar no terminal fora da sandbox?") : localize('confirmTerminalCommandTool.sandboxBypass.title', "Run in terminal outside the sandbox?");
 				const reason = typeof params.sandboxBypassReason === 'string' ? escapeMarkdownSyntaxTokens(params.sandboxBypassReason.trim()) : '';
 				const message = new MarkdownString(reason
-					? localize('confirmTerminalCommandTool.sandboxBypass.message.reason', "This command will run outside the sandbox.\n\nReason: {0}", reason)
-					: localize('confirmTerminalCommandTool.sandboxBypass.message', "This command will run outside the sandbox."));
+					? (branding.isAnagu ? localize('anagu.confirmTerminalCommandTool.sandboxBypass.message.reason', "Este comando será executado fora da sandbox.\n\nMotivo: {0}", reason) : localize('confirmTerminalCommandTool.sandboxBypass.message.reason', "This command will run outside the sandbox.\n\nReason: {0}", reason))
+					: (branding.isAnagu ? localize('anagu.confirmTerminalCommandTool.sandboxBypass.message', "Este comando será executado fora da sandbox.") : localize('confirmTerminalCommandTool.sandboxBypass.message', "This command will run outside the sandbox.")));
 				if (preparedInvocation.confirmationMessages) {
 					preparedInvocation.confirmationMessages.title = title;
 					preparedInvocation.confirmationMessages.message = message;

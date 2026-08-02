@@ -9,6 +9,7 @@ import { Codicon } from '../../../../../../base/common/codicons.js';
 import { appendEscapedMarkdownInlineCode, createCommandUri, isMarkdownString, MarkdownString } from '../../../../../../base/common/htmlContent.js';
 import { Disposable } from '../../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { CommandsRegistry } from '../../../../../../platform/commands/common/commands.js';
 import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
 import { hasKey } from '../../../../../../base/common/types.js';
@@ -26,7 +27,7 @@ import { TerminalToolId } from './toolIds.js';
 export const SendToTerminalToolData: IToolData = {
 	id: TerminalToolId.SendToTerminal,
 	toolReferenceName: 'sendToTerminal',
-	displayName: localize('sendToTerminalTool.displayName', 'Send to Terminal'),
+	displayName: branding.isAnagu ? localize('anagu.sendToTerminalTool.displayName', 'Enviar ao Terminal') : localize('sendToTerminalTool.displayName', 'Send to Terminal'),
 	modelDescription: `Send input text to an active terminal execution (identified by the \`id\` returned from ${TerminalToolId.RunInTerminal}). The 'command' field may be empty or whitespace to press Enter (useful for interactive prompts). By default, returns the last 20 lines of terminal output captured shortly after sending. Set 'waitForOutput' to true for interactive programs (games, REPLs, etc.) to wait until the terminal becomes idle before returning output — this gives you the program's response to your input.`,
 	icon: Codicon.terminal,
 	source: ToolDataSource.Internal,
@@ -116,17 +117,17 @@ export class SendToTerminalTool extends Disposable implements IToolImpl {
 		const questionText = this._getQuestionContextForTerminal(context.chatSessionResource, args);
 
 		if (isEmptyInput) {
-			invocationMessage.appendMarkdown(localize('send.progressive.enter', "Pressing `Enter` in terminal"));
-			pastTenseMessage.appendMarkdown(localize('send.past.enter', "Pressed `Enter` in terminal"));
+			invocationMessage.appendMarkdown(branding.isAnagu ? localize('anagu.send.progressive.enter', 'Pressionando `Enter` no terminal') : localize('send.progressive.enter', "Pressing `Enter` in terminal"));
+			pastTenseMessage.appendMarkdown(branding.isAnagu ? localize('anagu.send.past.enter', '`Enter` pressionado no terminal') : localize('send.past.enter', "Pressed `Enter` in terminal"));
 		} else {
 			const displayCommand = buildCommandDisplayText(args.command);
 			const safeInlineCode = appendEscapedMarkdownInlineCode(displayCommand);
-			invocationMessage.appendMarkdown(localize('send.progressive', "Sending {0} to terminal", safeInlineCode));
-			pastTenseMessage.appendMarkdown(localize('send.past', "Sent {0} to terminal", safeInlineCode));
+			invocationMessage.appendMarkdown(branding.isAnagu ? localize('anagu.send.progressive', "Enviando {0} ao terminal", safeInlineCode) : localize('send.progressive', "Sending {0} to terminal", safeInlineCode));
+			pastTenseMessage.appendMarkdown(branding.isAnagu ? localize('anagu.send.past', "{0} enviado ao terminal", safeInlineCode) : localize('send.past', "Sent {0} to terminal", safeInlineCode));
 		}
 
 		if (questionText) {
-			const replyPrefix = ` (${localize('send.replyingTo', "replying to: ")}`;
+			const replyPrefix = ` (${branding.isAnagu ? localize('anagu.send.replyingTo', "respondendo a: ") : localize('send.replyingTo', "replying to: ")}`;
 			invocationMessage.appendMarkdown(replyPrefix);
 			invocationMessage.appendText(questionText);
 			invocationMessage.appendMarkdown(')');
@@ -140,11 +141,11 @@ export class SendToTerminalTool extends Disposable implements IToolImpl {
 		const confirmationMessage = new MarkdownString('', { isTrusted: { enabledCommands: [FocusTerminalByIdCommandId] } });
 		const safeTerminalLabel = appendEscapedMarkdownInlineCode(terminalLabel);
 		const baseMessage = isEmptyInput
-			? localize('send.confirm.message.enter', "Press `Enter` in terminal {0}", safeTerminalLabel)
-			: localize('send.confirm.message', "Run {0} in terminal {1}", appendEscapedMarkdownInlineCode(buildCommandDisplayText(args.command)), safeTerminalLabel);
+			? (branding.isAnagu ? localize('anagu.send.confirm.message.enter', "Pressionar `Enter` no terminal {0}", safeTerminalLabel) : localize('send.confirm.message.enter', "Press `Enter` in terminal {0}", safeTerminalLabel))
+			: (branding.isAnagu ? localize('anagu.send.confirm.message', "Executar {0} no terminal {1}", appendEscapedMarkdownInlineCode(buildCommandDisplayText(args.command)), safeTerminalLabel) : localize('send.confirm.message', "Run {0} in terminal {1}", appendEscapedMarkdownInlineCode(buildCommandDisplayText(args.command)), safeTerminalLabel));
 		if (instanceId !== undefined) {
 			const focusUri = createCommandUri(FocusTerminalByIdCommandId, instanceId);
-			confirmationMessage.appendMarkdown(`${baseMessage} — [${localize('focusTerminal', "Focus Terminal")}](${focusUri})`);
+			confirmationMessage.appendMarkdown(`${baseMessage} — [${branding.isAnagu ? localize('anagu.focusTerminal', "Focar no Terminal") : localize('focusTerminal', "Focus Terminal")}](${focusUri})`);
 		} else {
 			confirmationMessage.appendMarkdown(baseMessage);
 		}
@@ -165,7 +166,7 @@ export class SendToTerminalTool extends Disposable implements IToolImpl {
 		const isAnsweringQuestion = questionText !== undefined;
 		const shouldShowConfirmation = (!isSessionAutoApproved && !isAnsweringQuestion) || context.forceConfirmationReason !== undefined;
 		const confirmationMessages = shouldShowConfirmation ? {
-			title: localize('send.confirm.title', "Send to Terminal"),
+			title: branding.isAnagu ? localize('anagu.send.confirm.title', "Enviar ao Terminal") : localize('send.confirm.title', "Send to Terminal"),
 			message: confirmationMessage,
 			allowAutoConfirm: undefined,
 		} : undefined;

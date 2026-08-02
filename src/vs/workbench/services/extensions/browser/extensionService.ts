@@ -42,6 +42,7 @@ import { IRemoteExplorerService } from '../../remote/common/remoteExplorerServic
 import { IUserDataInitializationService } from '../../userData/browser/userDataInit.js';
 import { IUserDataProfileService } from '../../userDataProfile/common/userDataProfile.js';
 import { AsyncIterableEmitter, AsyncIterableProducer } from '../../../../base/common/async.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 export class ExtensionService extends AbstractExtensionService implements IExtensionService {
 
@@ -137,7 +138,10 @@ export class ExtensionService extends AbstractExtensionService implements IExten
 				} catch (error) {
 					this._logService.error(error);
 				}
-				return dedupExtensions(system, user, [], development, this._logService);
+				const extensions = dedupExtensions(system, user, [], development, this._logService);
+				return branding.isAnagu
+					? extensions.filter(extension => !['github.copilot', 'github.copilot-chat'].includes(extension.identifier.value.toLocaleLowerCase()))
+					: extensions;
 			})();
 		}
 		return this._scanWebExtensionsPromise;

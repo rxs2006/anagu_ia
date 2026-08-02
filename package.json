@@ -24,7 +24,7 @@
     "preinstall": "node build/npm/preinstall.ts",
     "postinstall": "node build/npm/postinstall.ts",
     "compile": "npm-run-all2 -lp compile-client compile-copilot",
-    "compile-client": "npm run gulp compile",
+    "compile-client": "npm run gulp compile compile-extension:anagu-agent",
     "compile-copilot": "npm --prefix extensions/copilot run compile",
     "build-fast": "npm-run-all2 -lp transpile-client build-fast-extensions compile-copilot",
     "build-fast-extensions": "npm run gulp copy-codicons compile-extensions compile-extension-media",

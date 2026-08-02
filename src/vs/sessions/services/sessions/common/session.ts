@@ -10,6 +10,7 @@ import { isEqual } from '../../../../base/common/resources.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { URI } from '../../../../base/common/uri.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IChatSessionFileChange, IChatSessionFileChange2, isIChatSessionFileChange2 } from '../../../../workbench/contrib/chat/common/chatSessionsService.js';
 
 export interface ISessionType {
@@ -682,7 +683,9 @@ export interface ISessionCapabilities {
  * `ISessionWorkspaceBrowseAction`; the picker discovers tabs from the union
  * of contributed values.
  */
-export const SESSION_WORKSPACE_GROUP_LOCAL = localize('sessionWorkspaceGroup.local', "Local");
+export const SESSION_WORKSPACE_GROUP_LOCAL = branding.isAnagu
+	? localize('anagu.sessionWorkspaceGroup.local', "Neste computador")
+	: localize('sessionWorkspaceGroup.local', "Local");
 export const SESSION_WORKSPACE_GROUP_REMOTE = localize('sessionWorkspaceGroup.remote', "Remote");
 
 /**
@@ -692,8 +695,8 @@ export const SESSION_WORKSPACE_GROUP_REMOTE = localize('sessionWorkspaceGroup.re
  */
 export function getUntitledSessionTitle(isQuickChat: boolean): string {
 	return isQuickChat
-		? localize('agentSessions.newChat', "New Chat")
-		: localize('agentSessions.newSession', "New Session");
+		? (branding.isAnagu ? localize('anagu.agentSessions.newChat', "Novo chat") : localize('agentSessions.newChat', "New Chat"))
+		: (branding.isAnagu ? localize('anagu.agentSessions.newSession', "Nova sessão") : localize('agentSessions.newSession', "New Session"));
 }
 
 export interface ISessionWorkspaceBrowseAction {

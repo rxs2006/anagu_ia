@@ -8,6 +8,7 @@ import { Codicon } from '../../../../../../base/common/codicons.js';
 import { StringSHA1 } from '../../../../../../base/common/hash.js';
 import { Disposable } from '../../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../../platform/configuration/common/configuration.js';
 import { ToolDataSource, type CountTokensCallback, type IPreparedToolInvocation, type IToolData, type IToolImpl, type IToolInvocation, type IToolInvocationPreparationContext, type IToolResult, type ToolProgress } from '../../../../chat/common/tools/languageModelToolsService.js';
 import { ITerminalService } from '../../../../terminal/browser/terminal.js';
@@ -19,7 +20,7 @@ export const GetTerminalOutputToolData: IToolData = {
 	id: TerminalToolId.GetTerminalOutput,
 	toolReferenceName: 'getTerminalOutput',
 	legacyToolReferenceFullNames: ['runCommands/getTerminalOutput'],
-	displayName: localize('getTerminalOutputTool.displayName', 'Get Terminal Output'),
+	displayName: branding.isAnagu ? localize('anagu.getTerminalOutputTool.displayName', 'Obter Saída do Terminal') : localize('getTerminalOutputTool.displayName', 'Get Terminal Output'),
 	modelDescription: `Get output from a terminal execution that was moved to background (identified by the \`id\` returned from ${TerminalToolId.RunInTerminal}). Use this ONLY when the ${TerminalToolId.RunInTerminal} result explicitly says the command was moved to background, timed out, or needs input. Do NOT call this after a sync command that completed normally — sync commands return full output inline. If a background command has not yet completed, you will be automatically notified when it finishes — do NOT poll; end your turn and wait.`,
 	icon: Codicon.terminal,
 	source: ToolDataSource.Internal,
@@ -63,8 +64,8 @@ export class GetTerminalOutputTool extends Disposable implements IToolImpl {
 
 	async prepareToolInvocation(context: IToolInvocationPreparationContext, token: CancellationToken): Promise<IPreparedToolInvocation | undefined> {
 		return {
-			invocationMessage: localize('getTerminalOutput.progressive', "Checking terminal output"),
-			pastTenseMessage: localize('getTerminalOutput.past', "Checked terminal output"),
+			invocationMessage: branding.isAnagu ? localize('anagu.getTerminalOutput.progressive', 'Verificando saída do terminal') : localize('getTerminalOutput.progressive', "Checking terminal output"),
+			pastTenseMessage: branding.isAnagu ? localize('anagu.getTerminalOutput.past', 'Saída do terminal verificada') : localize('getTerminalOutput.past', "Checked terminal output"),
 		};
 	}
 

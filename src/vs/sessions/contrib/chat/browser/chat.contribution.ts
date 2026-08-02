@@ -6,6 +6,7 @@
 import { KeyCode, KeyMod } from '../../../../base/common/keyCodes.js';
 import { ServicesAccessor } from '../../../../editor/browser/editorExtensions.js';
 import { localize, localize2 } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { Action2, registerAction2 } from '../../../../platform/actions/common/actions.js';
 import { ContextKeyExpr } from '../../../../platform/contextkey/common/contextkey.js';
 import { ConfigurationScope, Extensions as ConfigurationExtensions, IConfigurationRegistry } from '../../../../platform/configuration/common/configurationRegistry.js';
@@ -52,7 +53,9 @@ class NewChatInSessionsWindowAction extends Action2 {
 	constructor() {
 		super({
 			id: NEW_SESSION_ACTION_ID,
-			title: localize2('sessions.newSession.label', "New Session"),
+			title: branding.isAnagu
+				? localize2('anagu.sessions.newSession.label', "Nova sessão")
+				: localize2('sessions.newSession.label', "New Session"),
 			category: CHAT_CATEGORY,
 			f1: true,
 			keybinding: {

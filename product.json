@@ -2,6 +2,8 @@
 	"nameShort": "Anagu IA",
 	"nameLong": "Anagu IA",
 	"applicationName": "anagu-ia",
+	"defaultLocale": "pt-br",
+	"defaultLanguagePack": "ms-ceintl.vscode-language-pack-pt-br",
 	"dataFolderName": ".anagu-ia",
 	"sharedDataFolderName": ".anagu-ia-shared",
 	"win32MutexName": "vscodeoss",
@@ -37,6 +39,23 @@
 	"agentsTelemetryAppName": "agents",
 	"webviewContentExternalBaseUrlTemplate": "https://{{uuid}}.vscode-cdn.net/insider/ef65ac1ba57f57f2a3961bfe94aa20481caca4c6/out/vs/workbench/contrib/webview/browser/pre/",
 	"builtInExtensions": [
+		{
+			"name": "ms-ceintl.vscode-language-pack-pt-br",
+			"version": "1.131.2026072717",
+			"sha256": "0ca418617a88dab73bcc2aca00eb157fe6de836bd6ac354abc804ecb88e5c11c",
+			"repo": "https://github.com/microsoft/vscode-loc",
+			"marketplaceServiceUrl": "https://marketplace.visualstudio.com/_apis/public/gallery",
+			"metadata": {
+				"id": "3fd25437-acd9-42d7-ab19-581a69ce2dd9",
+				"publisherId": {
+					"publisherId": "0b0882c3-aee3-4d7c-b5f9-872f9be0a115",
+					"publisherName": "MS-CEINTL",
+					"displayName": "Microsoft",
+					"flags": "verified"
+				},
+				"publisherDisplayName": "Microsoft"
+			}
+		},
 		{
 			"name": "ms-vscode.js-debug-companion",
 			"version": "1.1.3",
@@ -87,77 +106,57 @@
 		}
 	],
 	"defaultChatAgent": {
-		"extensionId": "GitHub.copilot",
-		"chatExtensionId": "GitHub.copilot-chat",
-		"chatExtensionOutputId": "GitHub.copilot-chat.GitHub Copilot Chat.log",
-		"chatExtensionOutputExtensionStateCommand": "github.copilot.debug.extensionState",
-		"documentationUrl": "https://aka.ms/github-copilot-overview",
-		"termsStatementUrl": "https://aka.ms/github-copilot-terms-statement",
-		"privacyStatementUrl": "https://aka.ms/github-copilot-privacy-statement",
-		"skusDocumentationUrl": "https://aka.ms/github-copilot-plans",
-		"optimizeUsageDocumentationUrl": "https://aka.ms/token-usage-tips",
-		"publicCodeMatchesUrl": "https://aka.ms/github-copilot-match-public-code",
-		"managePlanUrl": "https://aka.ms/github-copilot-manage-plan",
-		"upgradePlanUrl": "https://aka.ms/github-copilot-upgrade-plan",
-		"signUpUrl": "https://aka.ms/github-sign-up",
+		"extensionId": "Anagu.anagu-agent",
+		"chatExtensionId": "Anagu.anagu-agent",
+		"chatExtensionOutputId": "Anagu.anagu-agent.Engine Anagu",
+		"chatExtensionOutputExtensionStateCommand": "anagu.engine.testConnection",
+		"documentationUrl": "",
+		"termsStatementUrl": "",
+		"privacyStatementUrl": "",
+		"skusDocumentationUrl": "",
+		"optimizeUsageDocumentationUrl": "",
+		"publicCodeMatchesUrl": "",
+		"managePlanUrl": "",
+		"upgradePlanUrl": "",
+		"signUpUrl": "",
 		"provider": {
 			"default": {
-				"id": "github",
-				"name": "GitHub"
+				"id": "anagu-local",
+				"name": "Agente Anagu Local"
 			},
 			"enterprise": {
-				"id": "github-enterprise",
-				"name": "GHE"
+				"id": "anagu-remote",
+				"name": "Agente Anagu VPS"
 			},
 			"google": {
-				"id": "google",
-				"name": "Google"
+				"id": "",
+				"name": ""
 			},
 			"apple": {
-				"id": "apple",
-				"name": "Apple"
+				"id": "",
+				"name": ""
 			}
 		},
-		"providerExtensionId": "vscode.github-authentication",
-		"providerUriSetting": "github-enterprise.uri",
-		"providerScopes": [
-			[
-				"read:user",
-				"user:email",
-				"repo",
-				"workflow"
-			],
-			[
-				"user:email"
-			],
-			[
-				"read:user"
-			]
-		],
-		"entitlementUrl": "https://api.github.com/copilot_internal/user",
-		"entitlementSignupLimitedUrl": "https://api.github.com/copilot_internal/subscribe_limited_user",
-		"chatQuotaExceededContext": "github.copilot.chat.quotaExceeded",
-		"completionsQuotaExceededContext": "github.copilot.completions.quotaExceeded",
-		"walkthroughCommand": "github.copilot.open.walkthrough",
-		"completionsMenuCommand": "github.copilot.toggleStatusMenu",
-		"chatRefreshTokenCommand": "github.copilot.refreshToken",
-		"generateCommitMessageCommand": "github.copilot.git.generateCommitMessage",
-		"resolveMergeConflictsCommand": "github.copilot.git.resolveMergeConflicts",
-		"completionsAdvancedSetting": "github.copilot.advanced",
-		"completionsEnablementSetting": "github.copilot.enable",
-		"nextEditSuggestionsSetting": "github.copilot.nextEditSuggestions.enabled",
-		"tokenEntitlementUrl": "https://api.github.com/copilot_internal/v2/token",
-		"mcpRegistryDataUrl": "https://api.github.com/copilot/mcp_registry",
-		"managedSettingsUrl": "https://api.github.com/copilot_internal/managed_settings"
+		"providerExtensionId": "Anagu.anagu-agent",
+		"providerUriSetting": "anagu.engine.remoteEndpoint",
+		"providerScopes": [],
+		"entitlementUrl": "",
+		"entitlementSignupLimitedUrl": "",
+		"chatQuotaExceededContext": "anagu.chat.quotaExceeded",
+		"completionsQuotaExceededContext": "anagu.completions.quotaExceeded",
+		"walkthroughCommand": "workbench.action.anagu.openWelcome",
+		"completionsMenuCommand": "",
+		"chatRefreshTokenCommand": "anagu.engine.testConnection",
+		"generateCommitMessageCommand": "",
+		"resolveMergeConflictsCommand": "",
+		"completionsAdvancedSetting": "anagu.engine",
+		"completionsEnablementSetting": "anagu.completions.enabled",
+		"nextEditSuggestionsSetting": "anagu.completions.enabled",
+		"tokenEntitlementUrl": "",
+		"mcpRegistryDataUrl": "",
+		"managedSettingsUrl": ""
 	},
-	"trustedExtensionAuthAccess": {
-		"github": [
-			"GitHub.copilot-chat"
-		],
-		"github-enterprise": [
-			"GitHub.copilot-chat"
-		]
-	},
+	"trustedExtensionAuthAccess": {},
 	"onboardingKeymaps": [
 		{
 			"id": "vscode",
@@ -233,9 +232,7 @@
 			"type": "light"
 		}
 	],
-	"builtInExtensionsEnabledWithAutoUpdates": [
-		"GitHub.copilot-chat"
-	],
+	"builtInExtensionsEnabledWithAutoUpdates": [],
 	"sessionsWindowAllowedExtensions": [],
 	"voiceWsUrl": "wss://falcon-caas.mai.microsoft.com/voice-code/api/v1/realtime/voice"
 }

@@ -5,6 +5,7 @@
 
 import './media/stickyScroll.css';
 import { localize, localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { ContextKeyExpr } from '../../../../../platform/contextkey/common/contextkey.js';
@@ -27,11 +28,11 @@ const enum TerminalStickyScrollCommandId {
 
 registerTerminalAction({
 	id: TerminalStickyScrollCommandId.ToggleStickyScroll,
-	title: localize2('workbench.action.terminal.toggleStickyScroll', 'Toggle Sticky Scroll'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.toggleStickyScroll','Alternar Rolagem Fixa') : localize2('workbench.action.terminal.toggleStickyScroll', 'Toggle Sticky Scroll'),
 	toggled: {
 		condition: ContextKeyExpr.equals(`config.${TerminalStickyScrollSettingId.Enabled}`, true),
-		title: localize('stickyScroll', "Sticky Scroll"),
-		mnemonicTitle: localize({ key: 'miStickyScroll', comment: ['&& denotes a mnemonic'] }, "&&Sticky Scroll"),
+		title: branding.isAnagu ? localize('anagu.stickyScroll','Rolagem Fixa') : localize('stickyScroll', "Sticky Scroll"),
+		mnemonicTitle: branding.isAnagu ? localize({ key: 'anagu.miStickyScroll', comment: ['&& indica um mnemônico'] }, '&&Rolagem Fixa') : localize({ key: 'miStickyScroll', comment: ['&& denotes a mnemonic'] }, '&&Sticky Scroll'),
 	},
 	run: (c, accessor) => {
 		const configurationService = accessor.get(IConfigurationService);

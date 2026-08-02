@@ -278,7 +278,7 @@ async function doSetupNLS(): Promise<INLSConfiguration | undefined> {
 	}
 
 	if (
-		process.env['VSCODE_DEV'] ||	// no NLS support in dev mode
+		(process.env['VSCODE_DEV'] && nlsConfig?.resolvedLanguage === 'en') ||
 		!messagesFile					// no NLS messages file
 	) {
 		return undefined;

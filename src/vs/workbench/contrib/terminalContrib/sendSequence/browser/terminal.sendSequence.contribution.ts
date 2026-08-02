@@ -8,6 +8,7 @@ import { Schemas } from '../../../../../base/common/network.js';
 import { isIOS, isMacintosh, isWindows } from '../../../../../base/common/platform.js';
 import { isObject, isString } from '../../../../../base/common/types.js';
 import { localize, localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '../../../../../platform/accessibility/common/accessibility.js';
 import { IClipboardService } from '../../../../../platform/clipboard/common/clipboardService.js';
 import { ICommandService } from '../../../../../platform/commands/common/commands.js';
@@ -50,8 +51,8 @@ export const terminalSendSequenceCommand = async (accessor: ServicesAccessor, ar
 		if (!text) {
 			text = await quickInputService.input({
 				value: '',
-				placeHolder: 'Enter sequence to send (supports \\n, \\r, \\xAB)',
-				prompt: localize('workbench.action.terminal.sendSequence.prompt', "Enter sequence to send to the terminal"),
+				placeHolder: branding.isAnagu ? 'Informe a sequência (suporta \\n, \\r, \\xAB)' : 'Enter sequence to send (supports \\n, \\r, \\xAB)',
+				prompt: branding.isAnagu ? localize('anagu.workbench.action.terminal.sendSequence.prompt','Informe a sequência a ser enviada ao terminal') : localize('workbench.action.terminal.sendSequence.prompt', "Enter sequence to send to the terminal"),
 			});
 			if (!text) {
 				return;
@@ -80,7 +81,7 @@ export const terminalSendSequenceCommand = async (accessor: ServicesAccessor, ar
 	}
 };
 
-const sendSequenceString = localize2('sendSequence', "Send Sequence");
+const sendSequenceString = branding.isAnagu ? localize2('anagu.sendSequence','Enviar Sequência') : localize2('sendSequence', "Send Sequence");
 registerTerminalAction({
 	id: TerminalSendSequenceCommandId.SendSequence,
 	title: sendSequenceString,
@@ -94,7 +95,7 @@ registerTerminalAction({
 				required: ['text'],
 				properties: {
 					text: {
-						description: localize('sendSequence.text.desc', "The sequence of text to send to the terminal"),
+						description: branding.isAnagu ? localize('anagu.sendSequence.text.desc', "Sequência de texto a ser enviada ao terminal") : localize('sendSequence.text.desc', "The sequence of text to send to the terminal"),
 						type: 'string'
 					}
 				},

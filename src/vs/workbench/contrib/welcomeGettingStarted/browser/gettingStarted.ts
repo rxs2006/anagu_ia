@@ -935,7 +935,9 @@ export class GettingStartedPage extends EditorPane {
 		}));
 
 		const header = $('.header', {},
-			$('h1.product-name.caption', {}, this.productService.nameLong),
+			$('h1.product-name.caption', {}, branding.isAnagu
+				? localize('anagu.welcome.title', branding.welcome.title)
+				: this.productService.nameLong),
 			$('p.subtitle.description', {}, branding.isAnagu
 				? localize(
 					{ key: 'anagu.welcome.subtitle', comment: ['Subtítulo exibido na tela inicial do Anagu IA.'] },

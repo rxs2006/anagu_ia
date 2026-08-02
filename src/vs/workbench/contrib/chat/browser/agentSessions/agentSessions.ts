@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { Codicon } from '../../../../../base/common/codicons.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { ThemeIcon } from '../../../../../base/common/themables.js';
@@ -59,7 +60,9 @@ export function getAgentSessionProvider(sessionResource: URI | string): AgentSes
 export function getAgentSessionProviderName(provider: AgentSessionTarget): string {
 	switch (provider) {
 		case AgentSessionProviders.Local:
-			return localize('chat.session.providerLabel.local', "Local");
+			return branding.isAnagu
+				? localize('anagu.chat.session.providerLabel.local', "Agente Anagu")
+				: localize('chat.session.providerLabel.local', "Local");
 		case AgentSessionProviders.Background:
 			return localize('chat.session.providerLabel.background', "Copilot CLI");
 		case AgentSessionProviders.Cloud:

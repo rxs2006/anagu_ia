@@ -12,6 +12,7 @@ import { IObservable } from '../../../../../../base/common/observable.js';
 import { isWindows } from '../../../../../../base/common/platform.js';
 import { ThemeIcon } from '../../../../../../base/common/themables.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { IActionWidgetService } from '../../../../../../platform/actionWidget/browser/actionWidget.js';
 import { IActionWidgetDropdownAction, IActionWidgetDropdownActionProvider } from '../../../../../../platform/actionWidget/browser/actionWidgetDropdown.js';
 import { IContextKeyService } from '../../../../../../platform/contextkey/common/contextkey.js';
@@ -94,42 +95,42 @@ function getPermissionLevelMeta(level: ChatPermissionLevel): IPermissionLevelMet
 		case ChatPermissionLevel.Assisted:
 			return {
 				id: 'chat.permissions.assisted',
-				label: localize('permissions.assisted', "Assisted permissions"),
-				shortLabel: localize('permissions.assisted.label', "Assisted permissions"),
-				detail: localize('permissions.assisted.subtext', "Evaluates risk before running tools"),
+				label: branding.isAnagu ? localize('anagu.permissions.assisted', "Aprovações assistidas") : localize('permissions.assisted', "Assisted permissions"),
+				shortLabel: branding.isAnagu ? localize('anagu.permissions.assisted.label', "Aprovações assistidas") : localize('permissions.assisted.label', "Assisted permissions"),
+				detail: branding.isAnagu ? localize('anagu.permissions.assisted.subtext', "Avalia o risco antes de executar ferramentas") : localize('permissions.assisted.subtext', "Evaluates risk before running tools"),
 				icon: ThemeIcon.fromId(Codicon.sparkle.id),
-				description: localize('permissions.assisted.description', "An LLM judge evaluates each tool call. Tools it doesn't approve require your approval."),
+				description: branding.isAnagu ? localize('anagu.permissions.assisted.description', "O Agente Anagu avalia cada ferramenta e solicita sua aprovação quando necessário.") : localize('permissions.assisted.description', "An LLM judge evaluates each tool call. Tools it doesn't approve require your approval."),
 				elevated: true,
 			};
 		case ChatPermissionLevel.AutoApprove:
 			return {
 				id: 'chat.permissions.autoApprove',
-				label: localize('permissions.autoApprove', "Allow all"),
-				shortLabel: localize('permissions.autoApprove.label', "Allow all"),
-				detail: localize('permissions.autoApprove.subtext', "Runs tool calls without asking"),
+				label: branding.isAnagu ? localize('anagu.permissions.autoApprove', "Executar sem perguntar") : localize('permissions.autoApprove', "Allow all"),
+				shortLabel: branding.isAnagu ? localize('anagu.permissions.autoApprove.label', "Execução automática") : localize('permissions.autoApprove.label', "Allow all"),
+				detail: branding.isAnagu ? localize('anagu.permissions.autoApprove.subtext', "Executa ferramentas sem solicitar confirmação") : localize('permissions.autoApprove.subtext', "Runs tool calls without asking"),
 				icon: ThemeIcon.fromId(Codicon.warning.id),
-				description: localize('permissions.autoApprove.description', "Auto-approve all tool calls and retry on errors"),
+				description: branding.isAnagu ? localize('anagu.permissions.autoApprove.description', "Autoriza ferramentas automaticamente e permite novas tentativas em caso de erro.") : localize('permissions.autoApprove.description', "Auto-approve all tool calls and retry on errors"),
 				elevated: true,
 			};
 		case ChatPermissionLevel.Autopilot:
 			return {
 				id: 'chat.permissions.autopilot',
-				label: localize('permissions.autopilot', "Autopilot (Preview)"),
-				shortLabel: localize('permissions.autopilot.label', "Autopilot (Preview)"),
-				detail: localize('permissions.autopilot.subtext', "Autonomously iterates from start to finish"),
+				label: branding.isAnagu ? localize('anagu.permissions.autopilot', "Piloto automático") : localize('permissions.autopilot', "Autopilot (Preview)"),
+				shortLabel: branding.isAnagu ? localize('anagu.permissions.autopilot.label', "Piloto automático") : localize('permissions.autopilot.label', "Autopilot (Preview)"),
+				detail: branding.isAnagu ? localize('anagu.permissions.autopilot.subtext', "Trabalha de forma autônoma até concluir a tarefa") : localize('permissions.autopilot.subtext', "Autonomously iterates from start to finish"),
 				icon: ThemeIcon.fromId(Codicon.rocket.id),
-				description: localize('permissions.autopilot.description', "Auto-approve all tool calls and continue until the task is done. Autopilot may increase costs."),
+				description: branding.isAnagu ? localize('anagu.permissions.autopilot.description', "Autoriza ferramentas e permite que o Agente Anagu continue até concluir a tarefa.") : localize('permissions.autopilot.description', "Auto-approve all tool calls and continue until the task is done. Autopilot may increase costs."),
 				elevated: true,
 			};
 		case ChatPermissionLevel.Default:
 		default:
 			return {
 				id: 'chat.permissions.default',
-				label: localize('permissions.default', "Default approvals"),
-				shortLabel: localize('permissions.default.label', "Default approvals"),
-				detail: localize('permissions.default.subtext', "Asks when approval settings don't apply"),
+				label: branding.isAnagu ? localize('anagu.permissions.default', "Revisar antes de executar") : localize('permissions.default', "Default approvals"),
+				shortLabel: branding.isAnagu ? localize('anagu.permissions.default.label', "Revisar ações") : localize('permissions.default.label', "Default approvals"),
+				detail: branding.isAnagu ? localize('anagu.permissions.default.subtext', "Solicita confirmação para ações que exigem aprovação") : localize('permissions.default.subtext', "Asks when approval settings don't apply"),
 				icon: ThemeIcon.fromId(Codicon.shield.id),
-				description: localize('permissions.default.description', "Use configured approval settings"),
+				description: branding.isAnagu ? localize('anagu.permissions.default.description', "Usa as regras de aprovação configuradas para o Agente Anagu.") : localize('permissions.default.description', "Use configured approval settings"),
 				elevated: false,
 			};
 	}
@@ -321,7 +322,9 @@ export class PermissionPickerActionItem extends ChatInputPickerActionViewItem {
 			label = meta.shortLabel;
 			tooltip = this.delegate.getPermissionLevelHover?.(level, meta) ?? meta.description;
 			if (level === ChatPermissionLevel.Default && this.isSandboxToggleAvailable() && this.isSandboxingEnabled()) {
-				label = localize('permissions.defaultSandboxed.label', "Default approvals (sandboxed)");
+				label = branding.isAnagu
+					? localize('anagu.permissions.defaultSandboxed.label', "Revisar ações (ambiente isolado)")
+					: localize('permissions.defaultSandboxed.label', "Default approvals (sandboxed)");
 			}
 		}
 
@@ -335,8 +338,8 @@ export class PermissionPickerActionItem extends ChatInputPickerActionViewItem {
 
 		this._currentTooltip = tooltip;
 		element.setAttribute('aria-label', !ext && this.delegate.getPermissionLevelHover
-			? localize('permissions.ariaLabelWithDescription', "Permission picker, {0}, {1}", label, tooltip)
-			: localize('permissions.ariaLabel', "Permission picker, {0}", label));
+			? (branding.isAnagu ? localize('anagu.permissions.ariaLabelWithDescription', "Seletor de permissões, {0}, {1}", label, tooltip) : localize('permissions.ariaLabelWithDescription', "Permission picker, {0}, {1}", label, tooltip))
+			: (branding.isAnagu ? localize('anagu.permissions.ariaLabel', "Seletor de permissões, {0}", label) : localize('permissions.ariaLabel', "Permission picker, {0}", label)));
 		// `renderLabel` can run against a fresh element on subsequent
 		// `render()` calls (e.g. when the item moves into/out of overflow).
 		// Re-wire the hover on the new element and dispose the previous

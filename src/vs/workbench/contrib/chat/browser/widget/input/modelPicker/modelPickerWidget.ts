@@ -19,6 +19,7 @@ import { disposableTimeout } from '../../../../../../../base/common/async.js';
 import { autorun, IObservable } from '../../../../../../../base/common/observable.js';
 import { URI } from '../../../../../../../base/common/uri.js';
 import { localize } from '../../../../../../../nls.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { IActionListHeaderLink } from '../../../../../../../platform/actionWidget/browser/actionList.js';
 import { IActionWidgetService } from '../../../../../../../platform/actionWidget/browser/actionWidget.js';
 import { IActionWidgetDropdownAction } from '../../../../../../../platform/actionWidget/browser/actionWidgetDropdown.js';
@@ -599,7 +600,9 @@ export class ModelPickerWidget extends Disposable {
 		// "Activating..." is transient while models load after a Trust grant; "No models available"
 		// is the genuinely empty state (e.g. an agent-host session with no Auto fallback).
 		const modelLabel = unavailable
-			? localize('chat.modelPicker.modelsLabel', "Models")
+			? (branding.isAnagu
+				? localize('anagu.chat.modelPicker.modelsLabel', "Modelos")
+				: localize('chat.modelPicker.modelsLabel', "Models"))
 			: activating
 				? localize('chat.modelPicker.activating', "Activating...")
 				: genericNoModels
@@ -620,10 +623,16 @@ export class ModelPickerWidget extends Disposable {
 		// Aria — name the control "Models" to match the visible label; the comma
 		// separates the control name from its current value / state.
 		const ariaLabel = restrictedMode
-			? localize('chat.modelPicker.ariaLabelRestricted', "Models, unavailable while in Restricted mode")
+			? (branding.isAnagu
+				? localize('anagu.chat.modelPicker.ariaLabelRestricted', "Modelos indisponíveis no modo restrito")
+				: localize('chat.modelPicker.ariaLabelRestricted', "Models, unavailable while in Restricted mode"))
 			: setupRequired
-				? localize('chat.modelPicker.ariaLabelSetupRequired', "Models, sign in to use Copilot")
-				: localize('chat.modelPicker.ariaLabel', "Models, {0}", modelLabel);
+				? (branding.isAnagu
+					? localize('anagu.chat.modelPicker.ariaLabelSetupRequired', "Modelos, configure a Engine Anagu para continuar")
+					: localize('chat.modelPicker.ariaLabelSetupRequired', "Models, sign in to use Copilot"))
+				: (branding.isAnagu
+					? localize('anagu.chat.modelPicker.ariaLabel', "Modelos, {0}", modelLabel)
+					: localize('chat.modelPicker.ariaLabel', "Models, {0}", modelLabel));
 		this._domNode.ariaLabel = ariaLabel;
 		this._nameButton.ariaLabel = ariaLabel;
 	}

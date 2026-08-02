@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize, localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { Codicon } from '../../../../../base/common/codicons.js';
 import { ICommandService } from '../../../../../platform/commands/common/commands.js';
 import { ContextKeyExpr, IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
@@ -18,12 +19,12 @@ import { TerminalCommandId } from '../../../terminal/common/terminal.js';
 import { TerminalContextKeys } from '../../../terminal/common/terminalContextKey.js';
 import { TerminalVoiceSession } from './terminalVoice.js';
 
-const VOICE_CATEGORY = localize2('voiceCategory', "Voice");
+const VOICE_CATEGORY = branding.isAnagu ? localize2('anagu.voiceCategory','Voz') : localize2('voiceCategory', 'Voice');
 
 export function registerTerminalVoiceActions() {
 	registerActiveInstanceAction({
 		id: TerminalCommandId.StartVoice,
-		title: localize2('workbench.action.terminal.startDictation', "Start Dictation in Terminal"),
+		title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.startDictation','Iniciar Ditado no Terminal') : localize2('workbench.action.terminal.startDictation', 'Start Dictation in Terminal'),
 		category: VOICE_CATEGORY,
 		precondition: ContextKeyExpr.and(
 			// Keep the toggle available for terminal dictation, but not unrelated speech-to-text sessions.
@@ -59,15 +60,15 @@ export function registerTerminalVoiceActions() {
 			let message: string;
 			let primaryButton: string;
 			if (extensionIsDisabled) {
-				message = localize('terminal.voice.enableSpeechExtension', "Would you like to enable the speech extension?");
-				primaryButton = localize('enableExtension', "Enable Extension");
+				message = branding.isAnagu ? localize('anagu.terminal.voice.enableSpeechExtension','Deseja habilitar a extensão de fala?') : localize('terminal.voice.enableSpeechExtension', "Would you like to enable the speech extension?");
+				primaryButton = branding.isAnagu ? localize('anagu.enableExtension','Habilitar Extensão') : localize('enableExtension', "Enable Extension");
 				run = () => workbenchExtensionEnablementService.setEnablement([extension], EnablementState.EnabledWorkspace);
 			} else {
-				message = localize('terminal.voice.installSpeechExtension', "Would you like to install 'VS Code Speech' extension from 'Microsoft'?");
+				message = branding.isAnagu ? localize('anagu.terminal.voice.installSpeechExtension','Deseja instalar a extensão "VS Code Speech" da Microsoft?') : localize('terminal.voice.installSpeechExtension', "Would you like to install 'VS Code Speech' extension from 'Microsoft'?");
 				run = () => commandService.executeCommand('workbench.extensions.installExtension', 'ms-vscode.vscode-speech');
-				primaryButton = localize('installExtension', "Install Extension");
+				primaryButton = branding.isAnagu ? localize('anagu.installExtension','Instalar Extensão') : localize('installExtension', "Install Extension");
 			}
-			const detail = localize('terminal.voice.detail', "Microphone support requires this extension.");
+			const detail = branding.isAnagu ? localize('anagu.terminal.voice.detail','O suporte ao microfone requer esta extensão.') : localize('terminal.voice.detail', "Microphone support requires this extension.");
 			const confirmed = await dialogService.confirm({ message, primaryButton, type: 'info', detail });
 			if (confirmed.confirmed) {
 				await run();
@@ -77,7 +78,7 @@ export function registerTerminalVoiceActions() {
 
 	registerActiveInstanceAction({
 		id: TerminalCommandId.StopVoice,
-		title: localize2('workbench.action.terminal.stopDictation', "Stop Dictation in Terminal"),
+		title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.stopDictation','Parar Ditado no Terminal') : localize2('workbench.action.terminal.stopDictation', 'Stop Dictation in Terminal'),
 		category: VOICE_CATEGORY,
 		precondition: TerminalContextKeys.terminalDictationInProgress,
 		f1: true,

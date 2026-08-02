@@ -7,6 +7,7 @@ import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 import { addDisposableListener } from '../../../../../base/browser/dom.js';
 import { combinedDisposable, Disposable, MutableDisposable, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { TerminalCapability } from '../../../../../platform/terminal/common/capabilities/capabilities.js';
 import { listInactiveSelectionBackground } from '../../../../../platform/theme/common/colorRegistry.js';
@@ -96,6 +97,6 @@ export const TERMINAL_COMMAND_GUIDE_COLOR = registerColor('terminalCommandGuide.
 	light: transparent(listInactiveSelectionBackground, 1),
 	hcDark: PANEL_BORDER,
 	hcLight: PANEL_BORDER
-}, localize('terminalCommandGuide.foreground', 'The foreground color of the terminal command guide that appears to the left of a command and its output on hover.'));
+}, branding.isAnagu ? localize('anagu.terminalCommandGuide.foreground','Cor de primeiro plano do guia de comandos do terminal exibido à esquerda do comando e de sua saída ao passar o mouse.') : localize('terminalCommandGuide.foreground', 'The foreground color of the terminal command guide that appears to the left of a command and its output on hover.'));
 
 // #endregion

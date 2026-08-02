@@ -19,6 +19,7 @@ import { IConfigurationRegistry, Extensions as ConfigurationExtensions } from '.
 import { localize } from '../../../../../nls.js';
 import { LocalAgentHostSessionsProvider } from './localAgentHostSessionsProvider.js';
 import './codexCustomizationSettings.contribution.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
 	id: 'sessions',
@@ -54,6 +55,9 @@ class LocalAgentHostContribution extends Disposable implements IWorkbenchContrib
 		@IAgentHostSessionWorkingDirectoryResolver workingDirectoryResolver: IAgentHostSessionWorkingDirectoryResolver,
 	) {
 		super();
+		if (branding.isAnagu) {
+			return;
+		}
 
 		const initialize = () => {
 			const provider = this._register(instantiationService.createInstance(LocalAgentHostSessionsProvider));
@@ -92,6 +96,8 @@ class LocalAgentHostContribution extends Disposable implements IWorkbenchContrib
 	}
 }
 
-registerWorkbenchContribution2(AgentHostContribution.ID, AgentHostContribution, WorkbenchPhase.AfterRestored);
-registerWorkbenchContribution2(AgentHostTerminalContribution.ID, AgentHostTerminalContribution, WorkbenchPhase.AfterRestored);
+if (!branding.isAnagu) {
+	registerWorkbenchContribution2(AgentHostContribution.ID, AgentHostContribution, WorkbenchPhase.AfterRestored);
+	registerWorkbenchContribution2(AgentHostTerminalContribution.ID, AgentHostTerminalContribution, WorkbenchPhase.AfterRestored);
+}
 registerWorkbenchContribution2(LocalAgentHostContribution.ID, LocalAgentHostContribution, WorkbenchPhase.AfterRestored);

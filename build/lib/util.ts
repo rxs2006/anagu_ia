@@ -187,13 +187,16 @@ export function cleanNodeModules(rulePath: string): NodeJS.ReadWriteStream {
 	return es.duplex(input, output);
 }
 
-type FileSourceMap = VinylFile & { sourceMap: sm.RawSourceMap };
+type FileSourceMap = VinylFile & { sourceMap?: sm.RawSourceMap };
 
-export function loadSourcemaps(): NodeJS.ReadWriteStream {
+export function loadSourcemaps(options?: { force?: boolean }): NodeJS.ReadWriteStream {
 	const input = es.through();
 
 	const output = input
 		.pipe(es.map<FileSourceMap, FileSourceMap | undefined>((f, cb): FileSourceMap | undefined => {
+			if (options?.force) {
+				delete f.sourceMap;
+			}
 			if (f.sourceMap) {
 				cb(undefined, f);
 				return;
@@ -205,7 +208,7 @@ export function loadSourcemaps(): NodeJS.ReadWriteStream {
 			}
 
 			const contents = (f.contents as Buffer).toString('utf8');
-			const reg = /\/\/# sourceMappingURL=(.*)$/g;
+			const reg = /\/\/# sourceMappingURL=([^\r\n]+)/g;
 			let lastMatch: RegExpExecArray | null = null;
 			let match: RegExpExecArray | null = null;
 
@@ -226,7 +229,17 @@ export function loadSourcemaps(): NodeJS.ReadWriteStream {
 				return;
 			}
 
-			f.contents = Buffer.from(contents.replace(/\/\/# sourceMappingURL=(.*)$/g, ''), 'utf8');
+			f.contents = Buffer.from(contents.replace(/\/\/# sourceMappingURL=([^\r\n]+)/g, ''), 'utf8');
+			const inlineSourceMap = /^data:application\/json(?:;charset=[^;,]+)?;base64,(.*)$/.exec(lastMatch[1]);
+			if (inlineSourceMap) {
+				try {
+					f.sourceMap = JSON.parse(Buffer.from(inlineSourceMap[1], 'base64').toString('utf8'));
+					cb(undefined, f);
+				} catch (error) {
+					cb(error as Error);
+				}
+				return;
+			}
 
 			fs.readFile(path.join(path.dirname(f.path), lastMatch[1]), 'utf8', (err, contents) => {
 				if (err) { return cb(err); }

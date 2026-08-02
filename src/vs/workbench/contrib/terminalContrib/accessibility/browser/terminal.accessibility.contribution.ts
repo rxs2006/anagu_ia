@@ -11,6 +11,7 @@ import { Disposable, DisposableStore, MutableDisposable } from '../../../../../b
 import { isWindows } from '../../../../../base/common/platform.js';
 import { Position } from '../../../../../editor/common/core/position.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { AccessibleViewProviderId, IAccessibleViewService, NavigationType } from '../../../../../platform/accessibility/browser/accessibleView.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '../../../../../platform/accessibility/common/accessibility.js';
 import { AccessibilitySignal, IAccessibilitySignalService } from '../../../../../platform/accessibilitySignal/browser/accessibilitySignalService.js';
@@ -272,7 +273,7 @@ class FocusAccessibleBufferAction extends Action2 {
 	constructor() {
 		super({
 			id: TerminalAccessibilityCommandId.FocusAccessibleBuffer,
-			title: localize2('workbench.action.terminal.focusAccessibleBuffer', "Focus Accessible Terminal View"),
+			title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.focusAccessibleBuffer','Exibir Terminal Acessível') : localize2('workbench.action.terminal.focusAccessibleBuffer', "Focus Accessible Terminal View"),
 			precondition: ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated),
 			keybinding: [
 				{
@@ -341,7 +342,7 @@ registerTerminalAction({
 
 registerTerminalAction({
 	id: TerminalAccessibilityCommandId.ScrollToBottomAccessibleView,
-	title: localize2('workbench.action.terminal.scrollToBottomAccessibleView', 'Scroll to Accessible View Bottom'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.scrollToBottomAccessibleView','Ir para o Final da Visualização Acessível') : localize2('workbench.action.terminal.scrollToBottomAccessibleView', 'Scroll to Accessible View Bottom'),
 	precondition: ContextKeyExpr.and(ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated), ContextKeyExpr.and(accessibleViewIsShown, ContextKeyExpr.equals(accessibleViewCurrentProviderId.key, AccessibleViewProviderId.Terminal))),
 	keybinding: {
 		primary: KeyMod.CtrlCmd | KeyCode.End,

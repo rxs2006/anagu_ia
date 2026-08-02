@@ -18,6 +18,7 @@ import { autorun, IObservable, IReader, observableFromEvent, observableValue } f
 import { isEqual } from '../../../../../../base/common/resources.js';
 import { ScrollbarVisibility } from '../../../../../../base/common/scrollable.js';
 import { URI } from '../../../../../../base/common/uri.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../../nls.js';
 import { MenuWorkbenchToolBar } from '../../../../../../platform/actions/browser/toolbar.js';
 import { MenuId } from '../../../../../../platform/actions/common/actions.js';
@@ -1018,6 +1019,8 @@ export class ChatViewPane extends ViewPane implements IViewWelcomeDelegate {
 				enableWorkingSet: 'explicit',
 				supportsChangingModes: true,
 				dndContainer: parent,
+				inputEditorMinLines: branding.isAnagu ? 1 : undefined,
+				inputEditorMaxLines: branding.isAnagu ? 1 : undefined,
 			},
 			{
 				listForeground: SIDE_BAR_FOREGROUND,

@@ -5,6 +5,7 @@
 
 import type { IStringDictionary } from '../../../../../base/common/collections.js';
 import type { IJSONSchema } from '../../../../../base/common/jsonSchema.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../nls.js';
 import { type IConfigurationPropertySchema } from '../../../../../platform/configuration/common/configurationRegistry.js';
 import { AgentSandboxEnabledValue, AgentSandboxSettingId } from '../../../../../platform/sandbox/common/settings.js';
@@ -63,10 +64,10 @@ const autoApproveBoolean: IJSONSchema = {
 		false,
 	],
 	enumDescriptions: [
-		localize('autoApprove.true', "Automatically approve the pattern."),
-		localize('autoApprove.false', "Require explicit approval for the pattern."),
+		branding.isAnagu ? localize('anagu.autoApprove.true', "Aprovar o padrão automaticamente.") : localize('autoApprove.true', "Automatically approve the pattern."),
+		branding.isAnagu ? localize('anagu.autoApprove.false', "Exigir aprovação explícita para o padrão.") : localize('autoApprove.false', "Require explicit approval for the pattern."),
 	],
-	description: localize('autoApprove.key', "The start of a command to match against. A regular expression can be provided by wrapping the string in `/` characters."),
+	description: branding.isAnagu ? localize('anagu.autoApprove.key', "O início de um comando para correspondência. Uma expressão regular pode ser fornecida envolvendo a cadeia de caracteres com `/`.") : localize('autoApprove.key', "The start of a command to match against. A regular expression can be provided by wrapping the string in `/` characters."),
 };
 
 const terminalChatAgentProfileSchema: IJSONSchema = {
@@ -74,7 +75,7 @@ const terminalChatAgentProfileSchema: IJSONSchema = {
 	required: ['path'],
 	properties: {
 		path: {
-			description: localize('terminalChatAgentProfile.path', "A path to a shell executable."),
+			description: branding.isAnagu ? localize('anagu.terminalChatAgentProfile.path', "Um caminho para um executável de shell.") : localize('terminalChatAgentProfile.path', "A path to a shell executable."),
 			type: 'string',
 		},
 		...terminalProfileBaseProperties,
@@ -83,7 +84,7 @@ const terminalChatAgentProfileSchema: IJSONSchema = {
 
 export const terminalChatAgentToolsConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	[TerminalChatAgentToolsSettingId.EnableAutoApprove]: {
-		description: localize('autoApproveMode.description', "Controls whether to allow auto approval in the run in terminal tool."),
+		description: branding.isAnagu ? localize('anagu.autoApproveMode.description', "Controla se a aprovação automática é permitida na ferramenta de execução no terminal.") : localize('autoApproveMode.description', "Controls whether to allow auto approval in the run in terminal tool."),
 		type: 'boolean',
 		default: true,
 		policy: {
@@ -93,7 +94,7 @@ export const terminalChatAgentToolsConfiguration: IStringDictionary<IConfigurati
 			localization: {
 				description: {
 					key: 'autoApproveMode.description',
-					value: localize('autoApproveMode.description', "Controls whether to allow auto approval in the run in terminal tool."),
+					value: branding.isAnagu ? localize('anagu.autoApproveMode.description', "Controla se a aprovação automática é permitida na ferramenta de execução no terminal.") : localize('autoApproveMode.description', "Controls whether to allow auto approval in the run in terminal tool."),
 				}
 			}
 		},
@@ -101,24 +102,24 @@ export const terminalChatAgentToolsConfiguration: IStringDictionary<IConfigurati
 	},
 	[TerminalChatAgentToolsSettingId.AutoApprove]: {
 		markdownDescription: [
-			localize('autoApprove.description.intro', "A list of commands or regular expressions that control whether the run in terminal tool commands require explicit approval. These will be matched against the start of a command. A regular expression can be provided by wrapping the string in {0} characters followed by optional flags such as {1} for case-insensitivity.", '`/`', '`i`'),
-			localize('autoApprove.description.values', "Set to {0} to automatically approve commands, {1} to always require explicit approval or {2} to unset the value.", '`true`', '`false`', '`null`'),
-			localize('autoApprove.description.subCommands', "Note that these commands and regular expressions are evaluated for every _sub-command_ within the full _command line_, so {0} for example will need both {1} and {2} to match a {3} entry and must not match a {4} entry in order to auto approve. Inline commands such as {5} (process substitution) should also be detected.", '`foo && bar`', '`foo`', '`bar`', '`true`', '`false`', '`<(foo)`'),
-			localize('autoApprove.description.commandLine', "An object can be used to match against the full command line instead of matching sub-commands and inline commands, for example {0}. In order to be auto approved _both_ the sub-command and command line must not be explicitly denied, then _either_ all sub-commands or command line needs to be approved.", '`{ approve: false, matchCommandLine: true }`'),
-			localize('autoApprove.defaults', "Note that there's a default set of rules to allow and also deny commands. Consider setting {0} to {1} to ignore all default rules to ensure there are no conflicts with your own rules. Do this at your own risk, the default denial rules are designed to protect you against running dangerous commands.", `\`#${TerminalChatAgentToolsSettingId.IgnoreDefaultAutoApproveRules}#\``, '`true`'),
+			branding.isAnagu ? localize('anagu.autoApprove.description.intro', "Uma lista de comandos ou expressões regulares que controla se os comandos da ferramenta de execução no terminal exigem aprovação explícita. A correspondência será feita com o início do comando. Uma expressão regular pode ser fornecida envolvendo a cadeia de caracteres com {0}, seguida por sinalizadores opcionais como {1} para ignorar diferenças entre maiúsculas e minúsculas.", '`/`', '`i`') : localize('autoApprove.description.intro', "A list of commands or regular expressions that control whether the run in terminal tool commands require explicit approval. These will be matched against the start of a command. A regular expression can be provided by wrapping the string in {0} characters followed by optional flags such as {1} for case-insensitivity.", '`/`', '`i`'),
+			branding.isAnagu ? localize('anagu.autoApprove.description.values', "Defina como {0} para aprovar comandos automaticamente, {1} para sempre exigir aprovação explícita ou {2} para remover o valor.", '`true`', '`false`', '`null`') : localize('autoApprove.description.values', "Set to {0} to automatically approve commands, {1} to always require explicit approval or {2} to unset the value.", '`true`', '`false`', '`null`'),
+			branding.isAnagu ? localize('anagu.autoApprove.description.subCommands', "Observe que esses comandos e expressões regulares são avaliados para cada _subcomando_ da _linha de comando_ completa. Portanto, {0}, por exemplo, precisará que {1} e {2} correspondam a uma entrada {3} e não correspondam a uma entrada {4} para que seja aprovado automaticamente. Comandos embutidos como {5} (substituição de processo) também devem ser detectados.", '`foo && bar`', '`foo`', '`bar`', '`true`', '`false`', '`<(foo)`') : localize('autoApprove.description.subCommands', "Note that these commands and regular expressions are evaluated for every _sub-command_ within the full _command line_, so {0} for example will need both {1} and {2} to match a {3} entry and must not match a {4} entry in order to auto approve. Inline commands such as {5} (process substitution) should also be detected.", '`foo && bar`', '`foo`', '`bar`', '`true`', '`false`', '`<(foo)`'),
+			branding.isAnagu ? localize('anagu.autoApprove.description.commandLine', "Um objeto pode ser usado para corresponder à linha de comando completa em vez de corresponder a subcomandos e comandos embutidos, por exemplo, {0}. Para ser aprovado automaticamente, _tanto_ o subcomando quanto a linha de comando não podem ser negados explicitamente; depois, _todos_ os subcomandos ou a linha de comando precisam ser aprovados.", '`{ approve: false, matchCommandLine: true }`') : localize('autoApprove.description.commandLine', "An object can be used to match against the full command line instead of matching sub-commands and inline commands, for example {0}. In order to be auto approved _both_ the sub-command and command line must not be explicitly denied, then _either_ all sub-commands or command line needs to be approved.", '`{ approve: false, matchCommandLine: true }`'),
+			branding.isAnagu ? localize('anagu.autoApprove.defaults', "Há um conjunto padrão de regras para permitir e também negar comandos. Considere definir {0} como {1} para ignorar todas as regras padrão e garantir que não haja conflitos com suas próprias regras. Faça isso por sua conta e risco; as regras padrão de negação foram criadas para proteger você contra a execução de comandos perigosos.", `\`#${TerminalChatAgentToolsSettingId.IgnoreDefaultAutoApproveRules}#\``, '`true`') : localize('autoApprove.defaults', "Note that there's a default set of rules to allow and also deny commands. Consider setting {0} to {1} to ignore all default rules to ensure there are no conflicts with your own rules. Do this at your own risk, the default denial rules are designed to protect you against running dangerous commands.", `\`#${TerminalChatAgentToolsSettingId.IgnoreDefaultAutoApproveRules}#\``, '`true`'),
 			[
-				localize('autoApprove.description.examples.title', 'Examples:'),
-				`|${localize('autoApprove.description.examples.value', "Value")}|${localize('autoApprove.description.examples.description', "Description")}|`,
+				branding.isAnagu ? localize('anagu.autoApprove.description.examples.title', 'Exemplos:') : localize('autoApprove.description.examples.title', 'Examples:'),
+				`|${branding.isAnagu ? localize('anagu.autoApprove.description.examples.value', "Valor") : localize('autoApprove.description.examples.value', "Value")}|${branding.isAnagu ? localize('anagu.autoApprove.description.examples.description', "Descrição") : localize('autoApprove.description.examples.description', "Description")}|`,
 				'|---|---|',
-				'| `\"mkdir\": true` | ' + localize('autoApprove.description.examples.mkdir', "Allow all commands starting with {0}", '`mkdir`'),
-				'| `\"npm run build\": true` | ' + localize('autoApprove.description.examples.npmRunBuild', "Allow all commands starting with {0}", '`npm run build`'),
-				'| `\"bin/test.sh\": true` | ' + localize('autoApprove.description.examples.binTest', "Allow all commands that match the path {0} ({1}, {2}, etc.)", '`bin/test.sh`', '`bin\\test.sh`', '`./bin/test.sh`'),
-				'| `\"/^git (status\\|show\\\\b.*)$/\": true` | ' + localize('autoApprove.description.examples.regexGit', "Allow {0} and all commands starting with {1}", '`git status`', '`git show`'),
-				'| `\"/^Get-ChildItem\\\\b/i\": true` | ' + localize('autoApprove.description.examples.regexCase', "will allow {0} commands regardless of casing", '`Get-ChildItem`'),
-				'| `\"/.*/\": true` | ' + localize('autoApprove.description.examples.regexAll', "Allow all commands (denied commands still require approval)"),
-				'| `\"rm\": false` | ' + localize('autoApprove.description.examples.rm', "Require explicit approval for all commands starting with {0}", '`rm`'),
-				'| `\"/\\\\.ps1/i\": { approve: false, matchCommandLine: true }` | ' + localize('autoApprove.description.examples.ps1', "Require explicit approval for any _command line_ that contains {0} regardless of casing", '`".ps1"`'),
-				'| `\"rm\": null` | ' + localize('autoApprove.description.examples.rmUnset', "Unset the default {0} value for {1}", '`false`', '`rm`'),
+				'| `\"mkdir\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.mkdir', "Permitir todos os comandos que começam com {0}", '`mkdir`') : localize('autoApprove.description.examples.mkdir', "Allow all commands starting with {0}", '`mkdir`')),
+				'| `\"npm run build\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.npmRunBuild', "Permitir todos os comandos que começam com {0}", '`npm run build`') : localize('autoApprove.description.examples.npmRunBuild', "Allow all commands starting with {0}", '`npm run build`')),
+				'| `\"bin/test.sh\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.binTest', "Permitir todos os comandos que correspondem ao caminho {0} ({1}, {2} etc.)", '`bin/test.sh`', '`bin\\test.sh`', '`./bin/test.sh`') : localize('autoApprove.description.examples.binTest', "Allow all commands that match the path {0} ({1}, {2}, etc.)", '`bin/test.sh`', '`bin\\test.sh`', '`./bin/test.sh`')),
+				'| `\"/^git (status\\|show\\\\b.*)$/\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.regexGit', "Permitir {0} e todos os comandos que começam com {1}", '`git status`', '`git show`') : localize('autoApprove.description.examples.regexGit', "Allow {0} and all commands starting with {1}", '`git status`', '`git show`')),
+				'| `\"/^Get-ChildItem\\\\b/i\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.regexCase', "permitir comandos {0} independentemente de maiúsculas e minúsculas", '`Get-ChildItem`') : localize('autoApprove.description.examples.regexCase', "will allow {0} commands regardless of casing", '`Get-ChildItem`')),
+				'| `\"/.*/\": true` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.regexAll', "Permitir todos os comandos (comandos negados ainda exigem aprovação)") : localize('autoApprove.description.examples.regexAll', "Allow all commands (denied commands still require approval)")),
+				'| `\"rm\": false` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.rm', "Exigir aprovação explícita para todos os comandos que começam com {0}", '`rm`') : localize('autoApprove.description.examples.rm', "Require explicit approval for all commands starting with {0}", '`rm`')),
+				'| `\"/\\\\.ps1/i\": { approve: false, matchCommandLine: true }` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.ps1', "Exigir aprovação explícita para qualquer _linha de comando_ que contenha {0}, independentemente de maiúsculas e minúsculas", '`".ps1"`') : localize('autoApprove.description.examples.ps1', "Require explicit approval for any _command line_ that contains {0} regardless of casing", '`".ps1"`')),
+				'| `\"rm\": null` | ' + (branding.isAnagu ? localize('anagu.autoApprove.description.examples.rmUnset', "Remover o valor padrão {0} de {1}", '`false`', '`rm`') : localize('autoApprove.description.examples.rmUnset', "Unset the default {0} value for {1}", '`false`', '`rm`')),
 			].join('\n'),
 		].join('\n\n'),
 		type: 'object',
@@ -136,17 +137,17 @@ export const terminalChatAgentToolsConfiguration: IStringDictionary<IConfigurati
 								false,
 							],
 							enumDescriptions: [
-								localize('autoApprove.matchCommandLine.true', "Match against the full command line, eg. `foo && bar`."),
-								localize('autoApprove.matchCommandLine.false', "Match against sub-commands and inline commands, eg. `foo && bar` will need both `foo` and `bar` to match."),
+								branding.isAnagu ? localize('anagu.autoApprove.matchCommandLine.true', "Corresponder à linha de comando completa, por exemplo, `foo && bar`.") : localize('autoApprove.matchCommandLine.true', "Match against the full command line, eg. `foo && bar`."),
+								branding.isAnagu ? localize('anagu.autoApprove.matchCommandLine.false', "Corresponder a subcomandos e comandos embutidos; por exemplo, `foo && bar` precisará que `foo` e `bar` correspondam.") : localize('autoApprove.matchCommandLine.false', "Match against sub-commands and inline commands, eg. `foo && bar` will need both `foo` and `bar` to match."),
 							],
-							description: localize('autoApprove.matchCommandLine', "Whether to match against the full command line, as opposed to splitting by sub-commands and inline commands."),
+							description: branding.isAnagu ? localize('anagu.autoApprove.matchCommandLine', "Define se a correspondência será feita com a linha de comando completa em vez de dividi-la em subcomandos e comandos embutidos.") : localize('autoApprove.matchCommandLine', "Whether to match against the full command line, as opposed to splitting by sub-commands and inline commands."),
 						}
 					},
 					required: ['approve']
 				},
 				{
 					type: 'null',
-					description: localize('autoApprove.null', "Ignore the pattern, this is useful for unsetting the same pattern set at a higher scope."),
+					description: branding.isAnagu ? localize('anagu.autoApprove.null', "Ignorar o padrão. Isso é útil para remover o mesmo padrão definido em um escopo superior.") : localize('autoApprove.null', "Ignore the pattern, this is useful for unsetting the same pattern set at a higher scope."),
 				},
 			]
 		},

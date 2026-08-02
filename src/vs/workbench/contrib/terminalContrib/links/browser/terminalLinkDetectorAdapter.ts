@@ -6,6 +6,7 @@
 import { Emitter } from '../../../../../base/common/event.js';
 import { Disposable, DisposableStore } from '../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { ITerminalLinkDetector, ITerminalSimpleLink, TerminalBuiltinLinkType, TerminalLinkType } from './links.js';
 import { TerminalLink } from './terminalLink.js';
@@ -129,13 +130,13 @@ export class TerminalLinkDetectorAdapter extends Disposable implements ILinkProv
 
 	private _getLabel(type: TerminalLinkType): string {
 		switch (type) {
-			case TerminalBuiltinLinkType.Search: return localize('searchWorkspace', 'Search workspace');
-			case TerminalBuiltinLinkType.LocalFile: return localize('openFile', 'Open file in editor');
+			case TerminalBuiltinLinkType.Search: return branding.isAnagu ? localize('anagu.searchWorkspace','Pesquisar no workspace') : localize('searchWorkspace', 'Search workspace');
+			case TerminalBuiltinLinkType.LocalFile: return branding.isAnagu ? localize('anagu.openFile','Abrir arquivo no editor') : localize('openFile', 'Open file in editor');
 			case TerminalBuiltinLinkType.LocalFolderInWorkspace: return localize('focusFolder', 'Focus folder in explorer');
 			case TerminalBuiltinLinkType.LocalFolderOutsideWorkspace: return localize('openFolder', 'Open folder in new window');
 			case TerminalBuiltinLinkType.Url:
 			default:
-				return localize('followLink', 'Follow link');
+				return branding.isAnagu ? localize('anagu.followLink','Abrir link') : localize('followLink', 'Follow link');
 		}
 	}
 }

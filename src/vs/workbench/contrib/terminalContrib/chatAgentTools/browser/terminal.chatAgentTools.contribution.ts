@@ -5,6 +5,7 @@
 
 import { Codicon } from '../../../../../base/common/codicons.js';
 import { Disposable, DisposableStore, MutableDisposable } from '../../../../../base/common/lifecycle.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../nls.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
 import { ConfigurationTarget, IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
@@ -195,7 +196,7 @@ registerWorkbenchContribution2(AgentHostSandboxForwarder.ID, AgentHostSandboxFor
 
 registerActiveInstanceAction({
 	id: TerminalChatAgentToolsCommandId.ChatAddTerminalSelection,
-	title: localize('addTerminalSelection', 'Add Terminal Selection to Chat'),
+	title: branding.isAnagu ? localize('anagu.addTerminalSelection', 'Adicionar Seleção do Terminal ao Chat') : localize('addTerminalSelection', 'Add Terminal Selection to Chat'),
 	precondition: ContextKeyExpr.and(ChatContextKeys.enabled, sharedWhenClause.terminalAvailable),
 	menu: [
 		{
@@ -221,8 +222,8 @@ registerActiveInstanceAction({
 		chatView.attachmentModel.addContext({
 			id: `terminal-selection-${Date.now()}`,
 			kind: 'generic' as const,
-			name: localize('terminalSelection', 'Terminal Selection'),
-			fullName: localize('terminalSelection', 'Terminal Selection'),
+			name: branding.isAnagu ? localize('anagu.terminalSelection', 'Seleção do Terminal') : localize('terminalSelection', 'Terminal Selection'),
+			fullName: branding.isAnagu ? localize('anagu.terminalSelection', 'Seleção do Terminal') : localize('terminalSelection', 'Terminal Selection'),
 			value: selection,
 			icon: Codicon.terminal
 		});

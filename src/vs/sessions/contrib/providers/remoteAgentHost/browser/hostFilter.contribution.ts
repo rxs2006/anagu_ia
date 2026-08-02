@@ -13,6 +13,7 @@ import { IsWebContext } from '../../../../../platform/contextkey/common/contextk
 import { ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
 import { IsAuxiliaryWindowContext } from '../../../../../workbench/common/contextkeys.js';
 import { IWorkbenchContribution, registerWorkbenchContribution2, WorkbenchPhase } from '../../../../../workbench/common/contributions.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IsNewChatSessionContext, IsPhoneLayoutContext } from '../../../../common/contextkeys.js';
 import { Menus } from '../../../../browser/menus.js';
 import { IAgentHostFilterService } from '../../../../services/agentHostFilter/common/agentHostFilter.js';
@@ -122,8 +123,10 @@ class AgentHostFilterContribution extends Disposable implements IWorkbenchContri
 	}
 }
 
-registerWorkbenchContribution2(
-	AgentHostFilterContribution.ID,
-	AgentHostFilterContribution,
-	WorkbenchPhase.AfterRestored,
-);
+if (!branding.isAnagu) {
+	registerWorkbenchContribution2(
+		AgentHostFilterContribution.ID,
+		AgentHostFilterContribution,
+		WorkbenchPhase.AfterRestored,
+	);
+}

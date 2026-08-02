@@ -15,6 +15,7 @@ import { IWorkspaceEditingService } from '../../../../workbench/services/workspa
 import { Disposable } from '../../../../base/common/lifecycle.js';
 
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 export class SessionsWorkspaceContextService extends Disposable implements IWorkspaceContextService, IWorkspaceEditingService {
 
@@ -38,7 +39,9 @@ export class SessionsWorkspaceContextService extends Disposable implements IWork
 		private readonly uriIdentityService: IUriIdentityService,
 	) {
 		super();
-		this.workspace = new Workspace(workspaceIdentifier.id, [], false, workspaceIdentifier.configPath, uri => uriIdentityService.extUri.ignorePathCasing(uri), localize('agentsWindow', "Agents Window"));
+		this.workspace = new Workspace(workspaceIdentifier.id, [], false, workspaceIdentifier.configPath, uri => uriIdentityService.extUri.ignorePathCasing(uri), branding.isAnagu
+			? localize('anagu.agentsWindow', "Agentes Anagu")
+			: localize('agentsWindow', "Agents Window"));
 	}
 
 	getCompleteWorkspace(): Promise<IWorkspace> {

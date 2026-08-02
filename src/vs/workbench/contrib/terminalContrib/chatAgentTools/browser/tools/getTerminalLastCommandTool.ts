@@ -7,6 +7,7 @@ import type { CancellationToken } from '../../../../../../base/common/cancellati
 import { Codicon } from '../../../../../../base/common/codicons.js';
 import { Disposable } from '../../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { TerminalCapability } from '../../../../../../platform/terminal/common/capabilities/capabilities.js';
 import { ToolDataSource, type IPreparedToolInvocation, type IToolData, type IToolImpl, type IToolInvocation, type IToolInvocationPreparationContext, type IToolResult, type CountTokensCallback, type ToolProgress } from '../../../../chat/common/tools/languageModelToolsService.js';
 import { ITerminalService } from '../../../../terminal/browser/terminal.js';
@@ -16,7 +17,7 @@ export const GetTerminalLastCommandToolData: IToolData = {
 	id: TerminalToolId.TerminalLastCommand,
 	toolReferenceName: 'terminalLastCommand',
 	legacyToolReferenceFullNames: ['runCommands/terminalLastCommand'],
-	displayName: localize('terminalLastCommandTool.displayName', 'Get Terminal Last Command'),
+	displayName: branding.isAnagu ? localize('anagu.terminalLastCommandTool.displayName', 'Obter Último Comando do Terminal') : localize('terminalLastCommandTool.displayName', 'Get Terminal Last Command'),
 	modelDescription: 'Get the last command run in the active terminal.',
 	source: ToolDataSource.Internal,
 	icon: Codicon.terminal,
@@ -32,8 +33,8 @@ export class GetTerminalLastCommandTool extends Disposable implements IToolImpl 
 
 	async prepareToolInvocation(context: IToolInvocationPreparationContext, token: CancellationToken): Promise<IPreparedToolInvocation | undefined> {
 		return {
-			invocationMessage: localize('getTerminalLastCommand.progressive', "Getting last terminal command"),
-			pastTenseMessage: localize('getTerminalLastCommand.past', "Got last terminal command"),
+			invocationMessage: branding.isAnagu ? localize('anagu.getTerminalLastCommand.progressive', 'Obtendo último comando do terminal') : localize('getTerminalLastCommand.progressive', "Getting last terminal command"),
+			pastTenseMessage: branding.isAnagu ? localize('anagu.getTerminalLastCommand.past', 'Último comando do terminal obtido') : localize('getTerminalLastCommand.past', "Got last terminal command"),
 		};
 	}
 

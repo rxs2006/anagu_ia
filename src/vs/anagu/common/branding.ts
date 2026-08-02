@@ -15,7 +15,7 @@ isAnagu: product.applicationName === 'anagu-ia',
 
 product: {
 name: 'Anagu IA',
-developmentName: 'Anagu IA Dev',
+developmentName: 'Anagu IA',
 applicationName: product.applicationName,
 tagline: 'Desenvolvimento inteligente',
 language: 'pt-BR'

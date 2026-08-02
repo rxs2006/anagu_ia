@@ -5,6 +5,7 @@
 
 import { timeout } from '../../../../../../../base/common/async.js';
 import { CancellationToken } from '../../../../../../../base/common/cancellation.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../../../nls.js';
 import { ITelemetryService } from '../../../../../../../platform/telemetry/common/telemetry.js';
 import { CountTokensCallback, IPreparedToolInvocation, IToolData, IToolImpl, IToolInvocation, IToolInvocationPreparationContext, IToolResult, ToolDataSource, ToolProgress } from '../../../../../chat/common/tools/languageModelToolsService.js';
@@ -73,16 +74,16 @@ export class CreateAndRunTaskTool implements IToolImpl {
 		}, null, '\t');
 		if (!exists) {
 			await this._fileService.createFile(tasksJsonUri, VSBuffer.fromString(tasksJsonContent), { overwrite: true });
-			_progress.report({ message: 'Created tasks.json file' });
+			_progress.report({ message: branding.isAnagu ? localize('anagu.copilotChat.createdTasksFile', 'Arquivo tasks.json criado') : 'Created tasks.json file' });
 		} else {
 			// add to the existing tasks.json file
 			const content = await this._fileService.readFile(tasksJsonUri);
 			const tasksJson = JSON.parse(content.value.toString());
 			tasksJson.tasks.push(newTask);
 			await this._fileService.writeFile(tasksJsonUri, VSBuffer.fromString(JSON.stringify(tasksJson, null, '\t')));
-			_progress.report({ message: 'Updated tasks.json file' });
+			_progress.report({ message: branding.isAnagu ? localize('anagu.copilotChat.updatedTasksFile', 'Arquivo tasks.json atualizado') : 'Updated tasks.json file' });
 		}
-		_progress.report({ message: new MarkdownString(localize('copilotChat.fetchingTask', 'Resolving the task')) });
+		_progress.report({ message: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.fetchingTask', 'Resolvendo a tarefa') : localize('copilotChat.fetchingTask', 'Resolving the task')) });
 
 		let task: Task | undefined;
 		const start = Date.now();
@@ -94,7 +95,7 @@ export class CreateAndRunTaskTool implements IToolImpl {
 			await timeout(100);
 		}
 		if (!task) {
-			return { content: [{ kind: 'text', value: `Task not found: ${args.task.label}` }], toolResultMessage: new MarkdownString(localize('copilotChat.taskNotFound', 'Task not found: `{0}`', args.task.label)) };
+			return { content: [{ kind: 'text', value: `Task not found: ${args.task.label}` }], toolResultMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.taskNotFound', 'Tarefa não encontrada: `{0}`', args.task.label) : localize('copilotChat.taskNotFound', 'Task not found: `{0}`', args.task.label)) };
 		}
 
 		const preRunMarkersStore = new DisposableStore();
@@ -111,14 +112,14 @@ export class CreateAndRunTaskTool implements IToolImpl {
 				}
 			}
 
-			_progress.report({ message: new MarkdownString(localize('copilotChat.runningTask', 'Running task `{0}`', args.task.label)) });
+			_progress.report({ message: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.runningTask', 'Executando a tarefa `{0}`', args.task.label) : localize('copilotChat.runningTask', 'Running task `{0}`', args.task.label)) });
 			const raceResult = await Promise.race([this._tasksService.run(task, undefined, TaskRunSource.ChatAgent), timeout(3000)]);
 			result = raceResult && typeof raceResult === 'object' ? raceResult as ITaskSummary : undefined;
 
 			const resources = this._tasksService.getTerminalsForTasks(dependencyTasks ?? task);
 			const terminals = resources?.map(resource => this._terminalService.instances.find(t => t.resource.path === resource?.path && t.resource.scheme === resource.scheme)).filter(Boolean) as ITerminalInstance[];
 			if (!terminals || terminals.length === 0) {
-				return { content: [{ kind: 'text', value: `Task started but no terminal was found for: ${args.task.label}` }], toolResultMessage: new MarkdownString(localize('copilotChat.noTerminal', 'Task started but no terminal was found for: `{0}`', args.task.label)) };
+				return { content: [{ kind: 'text', value: `Task started but no terminal was found for: ${args.task.label}` }], toolResultMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.noTerminal', 'A tarefa foi iniciada, mas nenhum terminal foi encontrado para: `{0}`', args.task.label) : localize('copilotChat.noTerminal', 'Task started but no terminal was found for: `{0}`', args.task.label)) };
 			}
 			const store = new DisposableStore();
 			try {
@@ -178,8 +179,8 @@ export class CreateAndRunTaskTool implements IToolImpl {
 		const allTasks = await this._tasksService.tasks();
 		if (allTasks?.find(t => t._label === task.label)) {
 			return {
-				invocationMessage: new MarkdownString(localize('taskExists', 'Task \`{0}\` already exists.', task.label)),
-				pastTenseMessage: new MarkdownString(localize('taskExistsPast', 'Task \`{0}\` already exists.', task.label)),
+				invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.taskExists', 'A tarefa \`{0}\` já existe.', task.label) : localize('taskExists', 'Task \`{0}\` already exists.', task.label)),
+				pastTenseMessage: new MarkdownString(branding.isAnagu ? localize('anagu.taskExistsPast', 'A tarefa \`{0}\` já existia.', task.label) : localize('taskExistsPast', 'Task \`{0}\` already exists.', task.label)),
 				confirmationMessages: undefined
 			};
 		}
@@ -187,25 +188,33 @@ export class CreateAndRunTaskTool implements IToolImpl {
 		const activeTasks = await this._tasksService.getActiveTasks();
 		if (activeTasks.find(t => t._label === task.label)) {
 			return {
-				invocationMessage: new MarkdownString(localize('alreadyRunning', 'Task \`{0}\` is already running.', task.label)),
-				pastTenseMessage: new MarkdownString(localize('alreadyRunning', 'Task \`{0}\` is already running.', task.label)),
+				invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.alreadyRunning', 'A tarefa \`{0}\` já está em execução.', task.label) : localize('alreadyRunning', 'Task \`{0}\` is already running.', task.label)),
+				pastTenseMessage: new MarkdownString(branding.isAnagu ? localize('anagu.alreadyRunning', 'A tarefa \`{0}\` já está em execução.', task.label) : localize('alreadyRunning', 'Task \`{0}\` is already running.', task.label)),
 				confirmationMessages: undefined
 			};
 		}
 
 		return {
-			invocationMessage: new MarkdownString(localize('createdTask', 'Created task \`{0}\`', task.label)),
-			pastTenseMessage: new MarkdownString(localize('createdTaskPast', 'Created task \`{0}\`', task.label)),
+			invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.createdTask', 'Criando a tarefa \`{0}\`', task.label) : localize('createdTask', 'Created task \`{0}\`', task.label)),
+			pastTenseMessage: new MarkdownString(branding.isAnagu ? localize('anagu.createdTaskPast', 'Tarefa \`{0}\` criada', task.label) : localize('createdTaskPast', 'Created task \`{0}\`', task.label)),
 			confirmationMessages: {
-				title: localize('allowTaskCreationExecution', 'Allow task creation and execution?'),
+				title: branding.isAnagu ? localize('anagu.allowTaskCreationExecution', 'Permitir a criação e a execução da tarefa?') : localize('allowTaskCreationExecution', 'Allow task creation and execution?'),
 				message: new MarkdownString(
-					localize(
-						'createTask',
-						'A task \`{0}\` with command \`{1}\`{2} will be created.',
-						task.label,
-						task.command,
-						task.args?.length ? ` and args \`${task.args.join(' ')}\`` : ''
-					)
+					branding.isAnagu
+						? localize(
+							'anagu.createTask',
+							'A tarefa \`{0}\` será criada com o comando \`{1}\`{2}.',
+							task.label,
+							task.command,
+							task.args?.length ? ` e os argumentos \`${task.args.join(' ')}\`` : ''
+						)
+						: localize(
+							'createTask',
+							'A task \`{0}\` with command \`{1}\`{2} will be created.',
+							task.label,
+							task.command,
+							task.args?.length ? ` and args \`${task.args.join(' ')}\`` : ''
+						)
 				)
 			}
 		};
@@ -216,9 +225,9 @@ export const CreateAndRunTaskToolData: IToolData = {
 	id: TerminalToolId.CreateAndRunTask,
 	toolReferenceName: 'createAndRunTask',
 	legacyToolReferenceFullNames: ['runTasks/createAndRunTask'],
-	displayName: localize('createAndRunTask.displayName', 'Create and run Task'),
+	displayName: branding.isAnagu ? localize('anagu.createAndRunTask.displayName', 'Criar e Executar Tarefa') : localize('createAndRunTask.displayName', 'Create and run Task'),
 	modelDescription: 'Creates and runs a build, run, or custom task for the workspace by generating or adding to a tasks.json file based on the project structure (such as package.json or README.md). If the user asks to build, run, launch and they have no tasks.json file, use this tool. If they ask to create or add a task, use this tool.',
-	userDescription: localize('createAndRunTask.userDescription', "Create and run a task in the workspace"),
+	userDescription: branding.isAnagu ? localize('anagu.createAndRunTask.userDescription', "Criar e executar uma tarefa no espaço de trabalho") : localize('createAndRunTask.userDescription', "Create and run a task in the workspace"),
 	source: ToolDataSource.Internal,
 	inputSchema: {
 		'type': 'object',

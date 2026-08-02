@@ -180,6 +180,30 @@ div.chat-welcome-view {
 	}
 }
 
+div.chat-welcome-view.anagu {
+	flex-direction: row;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: 4px 8px;
+	padding: 4px 12px;
+
+	& > .chat-welcome-view-icon,
+	& > .chat-welcome-view-disclaimer {
+		display: none;
+	}
+
+	& > .chat-welcome-view-title {
+		margin-top: 0;
+		padding: 0;
+	}
+
+	& > .chat-welcome-view-message {
+		max-width: none;
+		margin: 0;
+		padding: 0;
+	}
+}
+
 /* Suggested prompts section - positioned at bottom of welcome container */
 .chat-welcome-view-suggested-prompts {
 	position: absolute;

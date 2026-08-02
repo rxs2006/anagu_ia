@@ -15,7 +15,7 @@ import { product } from './bootstrap-meta.js';
 import { parse } from './vs/base/common/jsonc.js';
 import { getUserDataPath } from './vs/platform/environment/node/userDataPath.js';
 import * as perf from './vs/base/common/performance.js';
-import { resolveNLSConfiguration } from './vs/base/node/nls.js';
+import { type IDefaultNLSLanguagePack, resolveNLSConfiguration } from './vs/base/node/nls.js';
 import { getUNCHost, addUNCHostToAllowlist } from './vs/base/node/unc.js';
 import { INLSConfiguration } from './vs/nls.js';
 import { NativeParsedArgs } from './vs/platform/environment/common/argv.js';
@@ -134,7 +134,8 @@ if (userLocale) {
 		osLocale,
 		commit: product.commit,
 		userDataPath,
-		nlsMetadataPath: import.meta.dirname
+		nlsMetadataPath: import.meta.dirname,
+		defaultLanguagePack: resolveDefaultLanguagePack(userLocale)
 	});
 }
 
@@ -716,8 +717,37 @@ async function resolveNlsConfiguration(): Promise<INLSConfiguration> {
 		osLocale,
 		commit: product.commit,
 		userDataPath,
-		nlsMetadataPath: import.meta.dirname
+		nlsMetadataPath: import.meta.dirname,
+		defaultLanguagePack: resolveDefaultLanguagePack(userLocale)
 	});
+}
+
+function resolveDefaultLanguagePack(userLocale: string): IDefaultNLSLanguagePack | undefined {
+	const defaultLocale = product.defaultLocale?.toLowerCase();
+	const extensionId = product.defaultLanguagePack?.toLowerCase();
+	if (!defaultLocale || userLocale !== defaultLocale || !extensionId) {
+		return undefined;
+	}
+
+	const extension = product.builtInExtensions?.find(candidate => candidate.name.toLowerCase() === extensionId);
+	if (!extension) {
+		return undefined;
+	}
+
+	const extensionPath = [
+		path.join(import.meta.dirname, '..', 'extensions', extension.name),
+		path.join(import.meta.dirname, '..', '.build', 'builtInExtensions', extension.name),
+	].find(candidate => fs.existsSync(path.join(candidate, 'package.json')));
+	if (!extensionPath) {
+		return undefined;
+	}
+
+	return {
+		language: defaultLocale,
+		extensionId,
+		extensionVersion: extension.version,
+		extensionPath
+	};
 }
 
 /**
@@ -732,7 +762,7 @@ function getUserDefinedLocale(argvConfig: IArgvConfig): string | undefined {
 		return locale.toLowerCase(); // a directly provided --locale always wins
 	}
 
-	return typeof argvConfig?.locale === 'string' ? argvConfig.locale.toLowerCase() : undefined;
+	return typeof argvConfig?.locale === 'string' ? argvConfig.locale.toLowerCase() : product.defaultLocale?.toLowerCase();
 }
 
 //#endregion

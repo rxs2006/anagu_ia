@@ -14,6 +14,7 @@ import { Disposable, MutableDisposable, combinedDisposable, toDisposable } from 
 import { removeAnsiEscapeCodes } from '../../../../../base/common/strings.js';
 import './media/stickyScroll.css';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IMenu, IMenuService, MenuId } from '../../../../../platform/actions/common/actions.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
@@ -396,19 +397,19 @@ export class TerminalStickyScrollOverlay extends Disposable {
 		this._register(toDisposable(() => this._element?.remove()));
 
 		// Fill tooltip
-		let hoverTitle = localize('stickyScrollHoverTitle', 'Navigate to Command');
+		let hoverTitle = branding.isAnagu ? localize('anagu.stickyScrollHoverTitle','Navegar até o Comando') : localize('stickyScrollHoverTitle', 'Navigate to Command');
 		const scrollToPreviousCommandKeybinding = this._keybindingService.lookupKeybinding(TerminalCommandId.ScrollToPreviousCommand);
 		if (scrollToPreviousCommandKeybinding) {
 			const label = scrollToPreviousCommandKeybinding.getLabel();
 			if (label) {
-				hoverTitle += '\n' + localize('labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToPreviousCommand.value, label);
+				hoverTitle += '\n' + branding.isAnagu ? localize('anagu.labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToPreviousCommand.value, label) : localize('labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToPreviousCommand.value, label);
 			}
 		}
 		const scrollToNextCommandKeybinding = this._keybindingService.lookupKeybinding(TerminalCommandId.ScrollToNextCommand);
 		if (scrollToNextCommandKeybinding) {
 			const label = scrollToNextCommandKeybinding.getLabel();
 			if (label) {
-				hoverTitle += '\n' + localize('labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToNextCommand.value, label);
+				hoverTitle += '\n' + branding.isAnagu ? localize('anagu.labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToNextCommand.value, label) : localize('labelWithKeybinding', "{0} ({1})", terminalStrings.scrollToNextCommand.value, label);
 			}
 		}
 		hoverOverlay.title = hoverTitle;

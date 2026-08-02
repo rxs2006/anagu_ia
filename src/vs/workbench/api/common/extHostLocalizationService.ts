@@ -6,6 +6,7 @@
 import { LANGUAGE_DEFAULT } from '../../../base/common/platform.js';
 import { format2 } from '../../../base/common/strings.js';
 import { URI } from '../../../base/common/uri.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { IExtensionDescription } from '../../../platform/extensions/common/extensions.js';
 import { createDecorator } from '../../../platform/instantiation/common/instantiation.js';
 import { ILogService } from '../../../platform/log/common/log.js';
@@ -58,6 +59,10 @@ export class ExtHostLocalizationService implements ExtHostLocalizationShape {
 	}
 
 	async initializeLocalizedMessages(extension: IExtensionDescription): Promise<void> {
+		if (branding.isAnagu && extension.identifier.value.toLowerCase() === 'anagu.anagu-agent') {
+			return;
+		}
+
 		if (this.isDefaultLanguage
 			|| (!extension.l10n && !extension.isBuiltin)
 		) {

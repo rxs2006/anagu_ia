@@ -4,6 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IQuickPickSeparator } from '../../../../../platform/quickinput/common/quickInput.js';
 import { IPickerQuickAccessItem, PickerQuickAccessProvider, TriggerAction } from '../../../../../platform/quickinput/browser/pickerQuickAccess.js';
 import { matchesFuzzyIconAware, parseLabelWithIcons } from '../../../../../base/common/iconLabels.js';
@@ -69,13 +70,13 @@ export class TerminalQuickAccessProvider extends PickerQuickAccessProvider<IPick
 			terminalPicks.push({ type: 'separator' });
 		}
 
-		const createTerminalLabel = localize("workbench.action.terminal.newplus", "Create New Terminal");
+		const createTerminalLabel = branding.isAnagu ? localize("anagu.workbench.action.terminal.newplus","Criar Novo Terminal") : localize("workbench.action.terminal.newplus", "Create New Terminal");
 		terminalPicks.push({
 			label: `$(plus) ${createTerminalLabel}`,
 			ariaLabel: createTerminalLabel,
 			accept: () => this._commandService.executeCommand(TerminalCommandId.New)
 		});
-		const createWithProfileLabel = localize("workbench.action.terminal.newWithProfilePlus", "Create New Terminal With Profile...");
+		const createWithProfileLabel = branding.isAnagu ? localize("anagu.workbench.action.terminal.newWithProfilePlus","Criar Novo Terminal com Perfil...") : localize("workbench.action.terminal.newWithProfilePlus", "Create New Terminal With Profile...");
 		terminalPicks.push({
 			label: `$(plus) ${createWithProfileLabel}`,
 			ariaLabel: createWithProfileLabel,
@@ -110,7 +111,7 @@ export class TerminalQuickAccessProvider extends PickerQuickAccessProvider<IPick
 				buttons: [
 					{
 						iconClass: ThemeIcon.asClassName(renameTerminalIcon),
-						tooltip: localize('renameTerminal', "Rename Terminal")
+						tooltip: branding.isAnagu ? localize("anagu.renameTerminal","Renomear Terminal") : localize('renameTerminal', "Rename Terminal")
 					},
 					{
 						iconClass: ThemeIcon.asClassName(killTerminalIcon),

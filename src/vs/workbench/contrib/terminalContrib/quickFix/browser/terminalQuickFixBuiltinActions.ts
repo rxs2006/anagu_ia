@@ -5,6 +5,7 @@
 
 import { URI } from '../../../../../base/common/uri.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { ITerminalQuickFixInternalOptions, ITerminalCommandMatchResult, ITerminalQuickFixTerminalCommandAction, TerminalQuickFixActionInternal, TerminalQuickFixType } from './quickFix.js';
 
 export const GitCommandLineRegex = /git/;
@@ -129,7 +130,7 @@ export function freePort(runCallback: (port: string, commandLine: string) => Pro
 			if (!port) {
 				return;
 			}
-			const label = localize("terminal.freePort", "Free port {0}", port);
+			const label = branding.isAnagu ? localize("anagu.terminal.freePort","Liberar porta {0}", port) : localize("terminal.freePort", "Free port {0}", port);
 			return {
 				type: TerminalQuickFixType.Port,
 				class: undefined,
@@ -242,7 +243,7 @@ export function gitCreatePr(): ITerminalQuickFixInternalOptions {
 			if (!link) {
 				return;
 			}
-			const label = localize("terminal.createPR", "Create PR {0}", link);
+			const label = branding.isAnagu ? localize("anagu.terminal.createPR","Criar PR {0}", link) : localize("terminal.createPR", "Create PR {0}", link);
 			return {
 				id: 'Git Create Pr',
 				label,

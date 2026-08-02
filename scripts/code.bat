@@ -19,6 +19,9 @@ set NAMESHORT=%NAMESHORT: "=%
 set NAMESHORT=%NAMESHORT:"=%.exe
 set CODE=".build\electron\%NAMESHORT%"
 
+set "ANAGU_AGENT_EXTENSION="
+if /I "%NAMESHORT%"=="Anagu IA.exe" set ANAGU_AGENT_EXTENSION="--extensionDevelopmentPath=%CD%\extensions\anagu-agent"
+
 :: Manage built-in extensions
 if "%~1"=="--builtin" goto builtin
 
@@ -37,7 +40,7 @@ for %%A in (%*) do (
 )
 
 :: Launch Code
-%CODE% . %DISABLE_TEST_EXTENSION% %*
+%CODE% . %DISABLE_TEST_EXTENSION% %ANAGU_AGENT_EXTENSION% %*
 goto end
 
 :builtin

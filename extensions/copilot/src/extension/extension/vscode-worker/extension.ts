@@ -3,7 +3,7 @@
  *  Licensed under the MIT License. See License.txt in the project root for license information.
  *--------------------------------------------------------------------------------------------*/
 
-import { ExtensionContext } from 'vscode';
+import { env, ExtensionContext } from 'vscode';
 import { baseActivate } from '../vscode/extension';
 import { vscodeWebContributions } from './contributions';
 import { registerServices } from './services';
@@ -17,6 +17,9 @@ import { registerServices } from './services';
 // ###############################################################################################
 
 export function activate(context: ExtensionContext, forceActivation?: boolean) {
+	if (env.appName.toLocaleLowerCase().includes('anagu')) {
+		return;
+	}
 	return baseActivate({
 		context,
 		registerServices,

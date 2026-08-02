@@ -10,6 +10,7 @@ import { constObservable, IObservable, ISettableObservable, observableValue, tra
 import { isUriComponents, URI } from '../../../../base/common/uri.js';
 import { IOffsetRange } from '../../../../editor/common/core/ranges/offsetRange.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../platform/configuration/common/configuration.js';
 import { IContextKey, IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
 import { ExtensionIdentifier } from '../../../../platform/extensions/common/extensions.js';
@@ -708,9 +709,15 @@ export class BuiltinChatMode implements IChatMode {
 }
 
 export namespace ChatMode {
-	export const Ask = new BuiltinChatMode(ChatModeKind.Ask, 'Ask', localize('chatDescription', "Explore and understand your code"), Codicon.question);
-	export const Edit = new BuiltinChatMode(ChatModeKind.Edit, 'Edit', localize('editsDescription', "Edit or refactor selected code"), Codicon.edit);
-	export const Agent = new BuiltinChatMode(ChatModeKind.Agent, 'Agent', localize('agentDescription', "Describe what to build"), Codicon.agent);
+	export const Ask = new BuiltinChatMode(ChatModeKind.Ask, branding.isAnagu ? 'Perguntar' : 'Ask', branding.isAnagu
+		? localize('anagu.chatDescription', "Explore e entenda seu código")
+		: localize('chatDescription', "Explore and understand your code"), Codicon.question);
+	export const Edit = new BuiltinChatMode(ChatModeKind.Edit, branding.isAnagu ? 'Editar' : 'Edit', branding.isAnagu
+		? localize('anagu.editsDescription', "Edite ou refatore o código selecionado")
+		: localize('editsDescription', "Edit or refactor selected code"), Codicon.edit);
+	export const Agent = new BuiltinChatMode(ChatModeKind.Agent, branding.isAnagu ? 'Agente Anagu' : 'Agent', branding.isAnagu
+		? localize('anagu.agentDescription', "Descreva o que deseja criar ou ajustar")
+		: localize('agentDescription', "Describe what to build"), Codicon.agent);
 }
 
 export function isBuiltinChatMode(mode: IChatMode): boolean {

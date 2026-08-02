@@ -37,28 +37,49 @@ export interface IResolveNLSConfigurationContext {
 	 * Locale as defined by the OS (e.g. `app.getPreferredSystemLanguages()`).
 	 */
 	readonly osLocale: string;
+
+	/**
+	 * Optional built-in language pack used when the requested language is not
+	 * registered in the user data directory yet, such as on first launch.
+	 */
+	readonly defaultLanguagePack?: IDefaultNLSLanguagePack;
 }
 
-export async function resolveNLSConfiguration({ userLocale, osLocale, userDataPath, commit, nlsMetadataPath }: IResolveNLSConfigurationContext): Promise<INLSConfiguration> {
+export interface IDefaultNLSLanguagePack {
+	readonly language: string;
+	readonly extensionId: string;
+	readonly extensionVersion: string;
+	readonly extensionPath: string;
+}
+
+export async function resolveNLSConfiguration({ userLocale, osLocale, userDataPath, commit, nlsMetadataPath, defaultLanguagePack }: IResolveNLSConfigurationContext): Promise<INLSConfiguration> {
 	mark('code/willGenerateNls');
+	const isDevelopmentWithDefaultLanguagePack = Boolean(process.env['VSCODE_DEV'] && defaultLanguagePack);
 
 	if (
-		process.env['VSCODE_DEV'] ||
+		(process.env['VSCODE_DEV'] && !isDevelopmentWithDefaultLanguagePack) ||
 		userLocale === 'pseudo' ||
 		userLocale.startsWith('en') ||
-		!commit ||
+		(!commit && !isDevelopmentWithDefaultLanguagePack) ||
 		!userDataPath
 	) {
 		return defaultNLSConfiguration(userLocale, osLocale, nlsMetadataPath);
 	}
 
 	try {
-		const languagePacks = await getLanguagePackConfigurations(userDataPath);
+		let languagePacks = await getLanguagePackConfigurations(userDataPath);
+		let resolvedLanguage = languagePacks ? resolveLanguagePackLanguage(languagePacks, userLocale) : undefined;
+		if (!resolvedLanguage && defaultLanguagePack) {
+			const builtInLanguagePacks = await getBuiltInLanguagePackConfigurations(defaultLanguagePack);
+			if (builtInLanguagePacks) {
+				languagePacks = { ...languagePacks, ...builtInLanguagePacks };
+				resolvedLanguage = resolveLanguagePackLanguage(languagePacks, userLocale);
+			}
+		}
 		if (!languagePacks) {
 			return defaultNLSConfiguration(userLocale, osLocale, nlsMetadataPath);
 		}
 
-		const resolvedLanguage = resolveLanguagePackLanguage(languagePacks, userLocale);
 		if (!resolvedLanguage) {
 			return defaultNLSConfiguration(userLocale, osLocale, nlsMetadataPath);
 		}
@@ -77,7 +98,7 @@ export async function resolveNLSConfiguration({ userLocale, osLocale, userDataPa
 
 		const languagePackId = `${languagePack.hash}.${resolvedLanguage}`;
 		const globalLanguagePackCachePath = join(userDataPath, 'clp', languagePackId);
-		const commitLanguagePackCachePath = join(globalLanguagePackCachePath, commit);
+		const commitLanguagePackCachePath = join(globalLanguagePackCachePath, commit ?? 'dev');
 		const languagePackMessagesFile = join(commitLanguagePackCachePath, 'nls.messages.json');
 		const translationsConfigFile = join(globalLanguagePackCachePath, 'tcf.json');
 		const languagePackCorruptMarkerFile = join(globalLanguagePackCachePath, 'corrupted.info');
@@ -108,7 +129,7 @@ export async function resolveNLSConfiguration({ userLocale, osLocale, userDataPa
 			_corruptedFile: languagePackCorruptMarkerFile
 		};
 
-		if (await Promises.exists(languagePackMessagesFile)) {
+		if (!isDevelopmentWithDefaultLanguagePack && await Promises.exists(languagePackMessagesFile)) {
 			touch(commitLanguagePackCachePath).catch(() => { }); // We don't wait for this. No big harm if we can't touch
 			mark('code/didGenerateNls');
 			return result;
@@ -158,6 +179,53 @@ export async function resolveNLSConfiguration({ userLocale, osLocale, userDataPa
 	}
 
 	return defaultNLSConfiguration(userLocale, osLocale, nlsMetadataPath);
+}
+
+interface IBuiltInLanguagePackManifest {
+	readonly contributes?: {
+		readonly localizations?: readonly {
+			readonly languageId?: string;
+			readonly localizedLanguageName?: string;
+			readonly translations?: readonly {
+				readonly id?: string;
+				readonly path?: string;
+			}[];
+		}[];
+	};
+}
+
+async function getBuiltInLanguagePackConfigurations(defaultLanguagePack: IDefaultNLSLanguagePack): Promise<ILanguagePacks | undefined> {
+	try {
+		const manifest = JSON.parse(await promises.readFile(join(defaultLanguagePack.extensionPath, 'package.json'), 'utf-8')) as IBuiltInLanguagePackManifest;
+		const localization = manifest.contributes?.localizations?.find(candidate => candidate.languageId?.toLowerCase() === defaultLanguagePack.language.toLowerCase());
+		if (!localization?.translations) {
+			return undefined;
+		}
+
+		const translations: Record<string, string> = {};
+		for (const translation of localization.translations) {
+			if (translation.id && translation.path) {
+				translations[translation.id] = join(defaultLanguagePack.extensionPath, translation.path);
+			}
+		}
+		if (!translations['vscode'] || !(await Promises.exists(translations['vscode']))) {
+			return undefined;
+		}
+
+		return {
+			[defaultLanguagePack.language]: {
+				hash: `${defaultLanguagePack.extensionId}.${defaultLanguagePack.extensionVersion}`,
+				label: localization.localizedLanguageName,
+				extensions: [{
+					extensionIdentifier: { id: defaultLanguagePack.extensionId },
+					version: defaultLanguagePack.extensionVersion
+				}],
+				translations
+			}
+		};
+	} catch {
+		return undefined;
+	}
 }
 
 /**

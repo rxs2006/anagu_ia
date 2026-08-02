@@ -12,6 +12,7 @@ import { autorun, IReader } from '../../../../base/common/observable.js';
 import { Emitter, Event } from '../../../../base/common/event.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { localize, localize2 } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { Action2, MenuRegistry, MenuId, registerAction2, MenuItemAction } from '../../../../platform/actions/common/actions.js';
 import { IActionViewItemService } from '../../../../platform/actions/browser/actionViewItemService.js';
 import { ContextKeyExpr, IContextKey, IContextKeyService } from '../../../../platform/contextkey/common/contextkey.js';
@@ -94,7 +95,7 @@ registerAction2(class ShowSessionsPickerAction extends Action2 {
 
 		// New session item
 		items.push({
-			label: `$(add) ${localize('newSession', "New Session")}`,
+			label: `$(add) ${branding.isAnagu ? localize('anagu.newSession', "Nova sessão") : localize('newSession', "New Session")}`,
 			session: undefined,
 		});
 
@@ -1052,7 +1053,7 @@ class NewSessionActionViewItem extends CompactButtonActionViewItem {
 	}
 
 	protected override get label(): string {
-		return localize('newCompact', "New");
+		return branding.isAnagu ? localize('anagu.newCompact', "Nova") : localize('newCompact', "New");
 	}
 
 	protected override get onboardingTargetId(): string {
@@ -1061,14 +1062,14 @@ class NewSessionActionViewItem extends CompactButtonActionViewItem {
 
 	protected override getHoverContent(keybindingLabel: string | undefined): string {
 		return keybindingLabel
-			? localize('newSessionButtonTitle', "New Session ({0})", keybindingLabel)
-			: localize('newSessionButtonTitleWithoutKeybinding', "New Session");
+			? (branding.isAnagu ? localize('anagu.newSessionButtonTitle', "Nova sessão ({0})", keybindingLabel) : localize('newSessionButtonTitle', "New Session ({0})", keybindingLabel))
+			: (branding.isAnagu ? localize('anagu.newSessionButtonTitleWithoutKeybinding', "Nova sessão") : localize('newSessionButtonTitleWithoutKeybinding', "New Session"));
 	}
 
 	protected override getAriaLabel(keybindingAriaLabel: string | undefined): string {
 		return keybindingAriaLabel
-			? localize('newSessionButtonAriaLabel', "New Session ({0})", keybindingAriaLabel)
-			: localize('newSessionButtonAriaLabelWithoutKeybinding', "New Session");
+			? (branding.isAnagu ? localize('anagu.newSessionButtonAriaLabel', "Nova sessão ({0})", keybindingAriaLabel) : localize('newSessionButtonAriaLabel', "New Session ({0})", keybindingAriaLabel))
+			: (branding.isAnagu ? localize('anagu.newSessionButtonAriaLabelWithoutKeybinding', "Nova sessão") : localize('newSessionButtonAriaLabelWithoutKeybinding', "New Session"));
 	}
 
 	protected override onRun(): void {

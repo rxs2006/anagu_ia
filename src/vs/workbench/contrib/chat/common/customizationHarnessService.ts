@@ -10,6 +10,7 @@ import { Emitter, Event } from '../../../../base/common/event.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { URI } from '../../../../base/common/uri.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { createDecorator } from '../../../../platform/instantiation/common/instantiation.js';
 import { AICustomizationManagementSection, AICustomizationSource, BUILTIN_STORAGE } from './aiCustomizationWorkspaceService.js';
 import { PromptsType } from './promptSyntax/promptTypes.js';
@@ -396,7 +397,9 @@ const EMPTY_DESCRIPTOR: IHarnessDescriptor = {
 export function createVSCodeHarnessDescriptor(): IHarnessDescriptor {
 	return {
 		id: SessionType.Local,
-		label: localize('harness.local', "Local"),
+		label: branding.isAnagu
+			? localize('anagu.harness.local', "Agente Anagu")
+			: localize('harness.local', "Local"),
 		icon: ThemeIcon.fromId(Codicon.vm.id),
 		supportsTroubleshoot: true,
 		hiddenSections: [AICustomizationManagementSection.Tools],

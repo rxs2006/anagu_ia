@@ -31,6 +31,7 @@ import { GOLDEN_LINE_HEIGHT_RATIO } from '../../../../../editor/common/config/fo
 import { TerminalCompletionModel } from './terminalCompletionModel.js';
 import { TerminalCompletionItem, TerminalCompletionItemKind, type ITerminalCompletion } from './terminalCompletionItem.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { TerminalSuggestTelemetry } from './terminalSuggestTelemetry.js';
 import { terminalSymbolAliasIcon, terminalSymbolArgumentIcon, terminalSymbolEnumMember, terminalSymbolFileIcon, terminalSymbolFlagIcon, terminalSymbolInlineSuggestionIcon, terminalSymbolMethodIcon, terminalSymbolOptionIcon, terminalSymbolFolderIcon, terminalSymbolSymbolicLinkFileIcon, terminalSymbolSymbolicLinkFolderIcon, terminalSymbolCommitIcon, terminalSymbolBranchIcon, terminalSymbolTagIcon, terminalSymbolStashIcon, terminalSymbolRemoteIcon, terminalSymbolPullRequestIcon, terminalSymbolPullRequestDoneIcon, terminalSymbolSymbolTextIcon } from './terminalSymbolIcons.js';
 import { TerminalSuggestShownTracker } from './terminalSuggestShownTracker.js';
@@ -131,8 +132,8 @@ export class SuggestAddon extends Disposable implements ITerminalAddon, ISuggest
 	]);
 
 	private _kindToKindLabelMap = new Map<number, string>([
-		[TerminalCompletionItemKind.File, localize('file', 'File')],
-		[TerminalCompletionItemKind.Folder, localize('folder', 'Folder')],
+		[TerminalCompletionItemKind.File, branding.isAnagu ? localize('anagu.file','Arquivo') : localize('file', 'File')],
+		[TerminalCompletionItemKind.Folder, branding.isAnagu ? localize('anagu.folder','Pasta') : localize('folder', 'Folder')],
 		[TerminalCompletionItemKind.SymbolicLinkFile, localize('symbolicLinkFile', 'Symbolic Link File')],
 		[TerminalCompletionItemKind.SymbolicLinkFolder, localize('symbolicLinkFolder', 'Symbolic Link Folder')],
 		[TerminalCompletionItemKind.Method, localize('method', 'Method')],

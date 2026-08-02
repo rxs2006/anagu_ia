@@ -15,6 +15,7 @@ import { registerTerminalContribution, type IDetachedCompatibleTerminalContribut
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { registerTerminalAction } from '../../../terminal/browser/terminalActions.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { isNumber } from '../../../../../base/common/types.js';
 import { defaultTerminalFontSize } from '../../../terminal/common/terminalConfiguration.js';
 import { TerminalZoomCommandId, TerminalZoomSettingId } from '../common/terminal.zoom.js';
@@ -128,7 +129,7 @@ registerTerminalContribution(TerminalMouseWheelZoomContribution.ID, TerminalMous
 
 registerTerminalAction({
 	id: TerminalZoomCommandId.FontZoomIn,
-	title: localize2('fontZoomIn', 'Increase Font Size'),
+	title: branding.isAnagu ? localize2('anagu.fontZoomIn','Aumentar Tamanho da Fonte') : localize2('fontZoomIn', 'Increase Font Size'),
 	run: async (c, accessor) => {
 		const configurationService = accessor.get(IConfigurationService);
 		const value = configurationService.getValue(TerminalSettingId.FontSize);
@@ -141,7 +142,7 @@ registerTerminalAction({
 
 registerTerminalAction({
 	id: TerminalZoomCommandId.FontZoomOut,
-	title: localize2('fontZoomOut', 'Decrease Font Size'),
+	title: branding.isAnagu ? localize2('anagu.fontZoomOut','Diminuir Tamanho da Fonte') : localize2('fontZoomOut', 'Decrease Font Size'),
 	run: async (c, accessor) => {
 		const configurationService = accessor.get(IConfigurationService);
 		const value = configurationService.getValue(TerminalSettingId.FontSize);
@@ -154,7 +155,7 @@ registerTerminalAction({
 
 registerTerminalAction({
 	id: TerminalZoomCommandId.FontZoomReset,
-	title: localize2('fontZoomReset', 'Reset Font Size'),
+	title: branding.isAnagu ? localize2('anagu.fontZoomReset','Restaurar Tamanho da Fonte') : localize2('fontZoomReset', 'Reset Font Size'),
 	run: async (c, accessor) => {
 		const configurationService = accessor.get(IConfigurationService);
 		await configurationService.updateValue(TerminalSettingId.FontSize, defaultTerminalFontSize);

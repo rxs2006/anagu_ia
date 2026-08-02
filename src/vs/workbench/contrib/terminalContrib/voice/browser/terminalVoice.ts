@@ -10,6 +10,7 @@ import { Disposable, DisposableStore, toDisposable } from '../../../../../base/c
 import { ThemeIcon } from '../../../../../base/common/themables.js';
 import { isNumber } from '../../../../../base/common/types.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IContextKey, IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
@@ -340,7 +341,7 @@ export class TerminalVoiceSession extends Disposable {
 
 	private _sendText(): void {
 		this._terminalService.activeInstance?.sendText(this._input, false);
-		alert(localize('terminalVoiceTextInserted', '{0} inserted', this._input));
+		alert(branding.isAnagu ? localize('anagu.terminalVoiceTextInserted','{0} inserido', this._input) : localize('terminalVoiceTextInserted', '{0} inserted', this._input));
 	}
 
 	private _updateInput(e: ISpeechToTextEvent): void {
@@ -405,8 +406,8 @@ export class TerminalVoiceSession extends Disposable {
 		}));
 		const keybindingLabel = this._keybindingService.lookupKeybinding(TerminalCommandId.StopVoice)?.getLabel();
 		const title = keybindingLabel
-			? localize('terminalVoice.stopDictationHover', "Stop Dictation ({0})", keybindingLabel)
-			: localize('terminalVoice.stopDictationHoverNoKeybinding', "Stop Dictation");
+			? branding.isAnagu ? localize('anagu.terminalVoice.stopDictationHover', "Parar Ditado ({0})", keybindingLabel) : localize('terminalVoice.stopDictationHover', "Stop Dictation ({0})", keybindingLabel)
+			: branding.isAnagu ? localize('anagu.terminalVoice.stopDictationHoverNoKeybinding', "Parar Ditado") : localize('terminalVoice.stopDictationHoverNoKeybinding', "Stop Dictation");
 		this._decorationDisposables.add(this._hoverService.setupManagedHover(getDefaultHoverDelegate('mouse'), element, title));
 	}
 

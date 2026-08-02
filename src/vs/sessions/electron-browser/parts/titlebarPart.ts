@@ -26,6 +26,7 @@ import { CodeWindow, mainWindow } from '../../../base/browser/window.js';
 import { TitlebarPart, TitleService } from '../../browser/parts/titlebarPart.js';
 import { isMacintosh, isWindows } from '../../../base/common/platform.js';
 import { localize } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 
 export class NativeTitlebarPart extends TitlebarPart {
 
@@ -61,7 +62,9 @@ export class NativeTitlebarPart extends TitlebarPart {
 		// matches the BrowserWindow's initial title.
 		// See: https://github.com/microsoft/vscode/issues/191288
 		const window = getWindow(this.element);
-		const agentsTitle = localize('agentsWindowTitle', "Agents");
+		const agentsTitle = branding.isAnagu
+			? localize('anagu.agentsWindowTitle', "Agentes Anagu")
+			: localize('agentsWindowTitle', "Agents");
 		if (isMacintosh) {
 			const initialTitle = this.productService.nameLong;
 			if (!window.document.title || window.document.title === initialTitle) {

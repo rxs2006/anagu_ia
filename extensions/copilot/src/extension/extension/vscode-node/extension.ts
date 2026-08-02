@@ -6,7 +6,7 @@
 // Must be the first import to ensure it evaluates before other imports.
 import './disableProcessReport';
 
-import { ExtensionContext } from 'vscode';
+import { env, ExtensionContext } from 'vscode';
 import { resolve } from '../../../util/vs/base/common/path';
 import { baseActivate } from '../vscode/extension';
 import { vscodeNodeContributions } from './contributions';
@@ -36,6 +36,9 @@ function configureDevPackages() {
 //#endregion
 
 export function activate(context: ExtensionContext, forceActivation?: boolean) {
+	if (env.appName.toLocaleLowerCase().includes('anagu')) {
+		return;
+	}
 	return baseActivate({
 		context,
 		registerServices,

@@ -34,6 +34,7 @@ import { Dialog, DialogContentsAlignment } from '../../base/browser/ui/dialog/di
 import { createWorkbenchDialogOptions } from '../../workbench/browser/parts/dialogs/dialog.js';
 import { MarkdownString } from '../../base/common/htmlContent.js';
 import { localize } from '../../nls.js';
+import { branding } from '../../anagu/common/branding.js';
 
 const AIDisabledConfig = 'chat.disableAIFeatures';
 
@@ -97,6 +98,13 @@ class SessionsSetUpWidget extends Disposable {
 	}
 
 	private _start(): void {
+		if (branding.isAnagu) {
+			this.storageService.store(WELCOME_COMPLETE_KEY, true, StorageScope.APPLICATION, StorageTarget.MACHINE);
+			this.serviceMarkDone();
+			this.onCompleted();
+			return;
+		}
+
 		if (!this.productService.defaultChatAgent?.chatExtensionId) {
 			this.onCompleted();
 			return;

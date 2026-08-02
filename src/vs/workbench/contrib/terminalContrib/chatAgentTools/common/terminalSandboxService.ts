@@ -13,6 +13,7 @@ import { dirname } from '../../../../../base/common/path.js';
 import { OperatingSystem, OS } from '../../../../../base/common/platform.js';
 import { arch } from '../../../../../base/common/process.js';
 import { URI } from '../../../../../base/common/uri.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../nls.js';
 import { IConfigurationChangeEvent, IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IEnvironmentService } from '../../../../../platform/environment/common/environment.js';
@@ -105,7 +106,7 @@ export class TerminalSandboxService extends Disposable implements ITerminalSandb
 			}
 			e.join(this._engine.cleanupTempDir(), {
 				id: 'join.deleteFilesInSandboxTempDir',
-				label: localize('deleteFilesInSandboxTempDir', "Delete Files in Sandbox Temp Dir"),
+				label: branding.isAnagu ? localize('anagu.deleteFilesInSandboxTempDir', "Excluir Arquivos do Diretório Temporário da Sandbox") : localize('deleteFilesInSandboxTempDir', "Delete Files in Sandbox Temp Dir"),
 				order: WillShutdownJoinerOrder.Default
 			});
 		}));
@@ -388,13 +389,18 @@ export class TerminalSandboxService extends Disposable implements ITerminalSandb
 		}
 
 		const part = new ChatElicitationRequestPart(
-			localize('runInTerminal.missingDeps.passwordPromptTitle', "The terminal is awaiting input."),
-			new MarkdownString(localize(
-				'runInTerminal.missingDeps.passwordPromptMessage',
-				"Applying sandbox prerequisites may prompt for your sudo password. Select Focus Terminal to type it in the terminal."
-			)),
+			branding.isAnagu ? localize('anagu.runInTerminal.missingDeps.passwordPromptTitle', "O terminal está aguardando uma entrada.") : localize('runInTerminal.missingDeps.passwordPromptTitle', "The terminal is awaiting input."),
+			new MarkdownString(branding.isAnagu
+				? localize(
+					'anagu.runInTerminal.missingDeps.passwordPromptMessage',
+					"A aplicação dos pré-requisitos da sandbox pode solicitar sua senha do sudo. Selecione Focar no Terminal para digitá-la no terminal."
+				)
+				: localize(
+					'runInTerminal.missingDeps.passwordPromptMessage',
+					"Applying sandbox prerequisites may prompt for your sudo password. Select Focus Terminal to type it in the terminal."
+				)),
 			'',
-			localize('runInTerminal.missingDeps.focusTerminal', 'Focus Terminal'),
+			branding.isAnagu ? localize('anagu.runInTerminal.missingDeps.focusTerminal', 'Focar no Terminal') : localize('runInTerminal.missingDeps.focusTerminal', 'Focus Terminal'),
 			undefined,
 			async () => {
 				await promptContext.focusTerminal();

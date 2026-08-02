@@ -32,6 +32,7 @@ import { ICodeEditorService } from '../../../../../editor/browser/services/codeE
 import { OffsetRange } from '../../../../../editor/common/core/ranges/offsetRange.js';
 import { Range } from '../../../../../editor/common/core/range.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IAccessibilityService } from '../../../../../platform/accessibility/common/accessibility.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
@@ -245,7 +246,9 @@ const supportsAllAttachments: Required<Omit<IChatAgentAttachmentCapabilities, 't
 	supportsCheckpoints: true,
 };
 
-const DISCLAIMER = localize('chatDisclaimer', "AI responses may be inaccurate");
+const DISCLAIMER = branding.isAnagu
+	? localize('anagu.chatDisclaimer', "Revise as alterações sugeridas pelo Agente Anagu antes de aplicá-las.")
+	: localize('chatDisclaimer', "AI responses may be inaccurate");
 
 export class ChatWidget extends Disposable implements IChatWidget {
 
@@ -1316,11 +1319,17 @@ export class ChatWidget extends Disposable implements IChatWidget {
 			return new MarkdownString('');
 		} else if (this._instructionFilesExist === false) {
 			// Show generate instructions message if no files exist
-			return new MarkdownString(localize(
-				'chatWidget.instructions',
-				"[Generate Agent Instructions]({0}) to onboard AI onto your codebase.",
-				`command:${GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID}`
-			), { isTrusted: { enabledCommands: [GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID] } });
+			return new MarkdownString(branding.isAnagu
+				? localize(
+					'anagu.chatWidget.instructions',
+					"[Configurar instruções do Agente Anagu]({0}) para adaptar a IA a este projeto.",
+					`command:${GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID}`
+				)
+				: localize(
+					'chatWidget.instructions',
+					"[Generate Agent Instructions]({0}) to onboard AI onto your codebase.",
+					`command:${GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID}`
+				), { isTrusted: { enabledCommands: [GENERATE_AGENT_INSTRUCTIONS_COMMAND_ID] } });
 		}
 
 		// While checking, don't show the generate instructions message
@@ -1369,11 +1378,17 @@ export class ChatWidget extends Disposable implements IChatWidget {
 
 		let title: string;
 		if (this.input.currentModeKind === ChatModeKind.Ask) {
-			title = localize('chatDescription', "Ask about your code");
+			title = branding.isAnagu
+				? localize('anagu.chatDescription', "Converse sobre seu código")
+				: localize('chatDescription', "Ask about your code");
 		} else if (this.input.currentModeKind === ChatModeKind.Edit) {
-			title = localize('editsTitle', "Edit in context");
+			title = branding.isAnagu
+				? localize('anagu.editsTitle', "Edite com o contexto do projeto")
+				: localize('editsTitle', "Edit in context");
 		} else {
-			title = localize('agentTitle', "Build with Agent");
+			title = branding.isAnagu
+				? localize('anagu.agentTitle', "Desenvolva com o Agente Anagu")
+				: localize('agentTitle', "Build with Agent");
 		}
 
 		return {
@@ -2083,6 +2098,7 @@ export class ChatWidget extends Disposable implements IChatWidget {
 			supportsChangingModes: this.viewOptions.supportsChangingModes,
 			dndContainer: this.viewOptions.dndContainer,
 			inputEditorMinLines: this.viewOptions.inputEditorMinLines,
+			inputEditorMaxLines: this.viewOptions.inputEditorMaxLines,
 			widgetViewKindTag: this.getWidgetViewKindTag(),
 			defaultMode: this.viewOptions.defaultMode,
 			sessionTypePickerDelegate: this.viewOptions.sessionTypePickerDelegate,

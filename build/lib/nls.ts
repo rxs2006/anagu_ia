@@ -10,25 +10,49 @@ import File from 'vinyl';
 import sm from 'source-map';
 import path from 'path';
 import { sort } from './gulp/facade.ts';
-import { type ISpan, analyzeLocalizeCalls, TextModel, parseLocalizeKeyOrValue } from './nls-analysis.ts';
+import { type ISpan, analyzeGeneratedLocalizeCalls, analyzeLocalizeCalls, TextModel, parseLocalizeKeyOrValue } from './nls-analysis.ts';
 
 type FileWithSourcemap = File & { sourceMap: sm.RawSourceMap };
 
 /**
  * Returns a stream containing the patched JavaScript and source maps.
  */
-export function nls(options: { preserveEnglish: boolean }): NodeJS.ReadWriteStream {
+interface INlsOptions {
+	readonly allowEmptySourcemap?: boolean;
+	readonly analyzeGeneratedJavaScript?: boolean;
+	readonly preserveEnglish: boolean;
+}
+
+export function nls(options: INlsOptions): NodeJS.ReadWriteStream {
 	let base: string;
 	const input = eventStream.through();
 	const output = input
 		.pipe(sort()) // IMPORTANT: to ensure stable NLS metadata generation, we must sort the files because NLS messages are globally extracted and indexed across all files
 		.pipe(eventStream.through(function (f: FileWithSourcemap) {
+			if (options.analyzeGeneratedJavaScript && !f.contents?.toString().includes('/nls.js')) {
+				this.emit('data', f);
+				return;
+			}
 			if (!f.sourceMap) {
 				return this.emit('error', new Error(`File ${f.relative} does not have sourcemaps.`));
+			}
+			if (options.analyzeGeneratedJavaScript) {
+				if (options.allowEmptySourcemap && f.sourceMap.sources.length === 0) {
+					this.emit('data', f);
+					return;
+				}
+
+				base = f.base;
+				this.emit('data', _nls.patchFile(f, f.contents!.toString(), options));
+				return;
 			}
 
 			let source = f.sourceMap.sources[0];
 			if (!source) {
+				if (options.allowEmptySourcemap) {
+					this.emit('data', f);
+					return;
+				}
 				return this.emit('error', new Error(`File ${f.relative} does not have a source in the source map.`));
 			}
 
@@ -39,6 +63,10 @@ export function nls(options: { preserveEnglish: boolean }): NodeJS.ReadWriteStre
 
 			const typescript = f.sourceMap.sourcesContent![0];
 			if (!typescript) {
+				if (options.allowEmptySourcemap && f.sourceMap.sources.length === 0) {
+					this.emit('data', f);
+					return;
+				}
 				return this.emit('error', new Error(`File ${f.relative} does not have the original content in the source map.`));
 			}
 
@@ -140,6 +168,7 @@ const _nls = (() => {
 		let currentLine = -1;
 		let currentLineDiff = 0;
 		let source: string | null = null;
+		let originalSource: string | null = null;
 
 		smc.eachMapping(m => {
 			const patch = patches[patches.length - 1];
@@ -163,21 +192,34 @@ const _nls = (() => {
 				patches.pop();
 			}
 
-			source = rsm.sourceRoot ? path.relative(rsm.sourceRoot, m.source) : m.source;
+			originalSource = m.source;
+			source = rsm.sourceRoot ? path.relative(rsm.sourceRoot, originalSource) : originalSource;
 			source = source.replace(/\\/g, '/');
 			smg.addMapping({ source, name: m.name, original, generated });
 		}, null, sm.SourceMapConsumer.GENERATED_ORDER);
 
-		if (source) {
-			smg.setSourceContent(source, smc.sourceContentFor(source));
+		if (source && originalSource) {
+			smg.setSourceContent(source, smc.sourceContentFor(originalSource));
 		}
 
 		return JSON.parse(smg.toString());
 	}
 
-	function patch(typescript: string, javascript: string, sourcemap: sm.RawSourceMap, options: { preserveEnglish: boolean }): INlsPatchResult {
-		const localizeCalls = analyzeLocalizeCalls(typescript, 'localize');
-		const localize2Calls = analyzeLocalizeCalls(typescript, 'localize2');
+	function patch(sourceCode: string, javascript: string, sourcemap: sm.RawSourceMap, options: INlsOptions): INlsPatchResult {
+		const hasStaticKeyAndMessage = (call: { key: string; value: string }): boolean => {
+			try {
+				parseLocalizeKeyOrValue(call.key);
+				parseLocalizeKeyOrValue(call.value);
+				return true;
+			} catch {
+				// Dynamic messages cannot be represented in the flat NLS table. Keep
+				// the original call so its runtime-selected message remains intact.
+				return false;
+			}
+		};
+		const generatedCalls = options.analyzeGeneratedJavaScript ? analyzeGeneratedLocalizeCalls(sourceCode) : undefined;
+		const localizeCalls = (generatedCalls?.localize ?? analyzeLocalizeCalls(sourceCode, 'localize')).filter(hasStaticKeyAndMessage);
+		const localize2Calls = (generatedCalls?.localize2 ?? analyzeLocalizeCalls(sourceCode, 'localize2')).filter(hasStaticKeyAndMessage);
 
 		if (localizeCalls.length === 0 && localize2Calls.length === 0) {
 			return { javascript, sourcemap };
@@ -190,6 +232,9 @@ const _nls = (() => {
 
 		// build patches
 		const toPatch = (c: { range: ISpan; content: string }): IPatch => {
+			if (options.analyzeGeneratedJavaScript) {
+				return { span: c.range, content: c.content };
+			}
 			const start = lcFrom(smc.generatedPositionFor(positionFrom(c.range.start)));
 			const end = lcFrom(smc.generatedPositionFor(positionFrom(c.range.end)));
 			return { span: { start, end }, content: c.content };
@@ -234,14 +279,14 @@ const _nls = (() => {
 		return { javascript, sourcemap, nlsKeys, nlsMessages };
 	}
 
-	function patchFile(javascriptFile: File, typescript: string, options: { preserveEnglish: boolean }): File {
+	function patchFile(javascriptFile: File, sourceCode: string, options: INlsOptions): File {
 		// hack?
 		const moduleId = javascriptFile.relative
 			.replace(/\.js$/, '')
 			.replace(/\\/g, '/');
 
 		const { javascript, sourcemap, nlsKeys, nlsMessages } = patch(
-			typescript,
+			sourceCode,
 			javascriptFile.contents!.toString(),
 			javascriptFile.sourceMap,
 			options

@@ -12,6 +12,7 @@ import { ISessionsProvidersService } from '../../../../services/sessions/browser
 import { Registry } from '../../../../../platform/registry/common/platform.js';
 import { IConfigurationRegistry, Extensions as ConfigurationExtensions } from '../../../../../platform/configuration/common/configurationRegistry.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
 	id: 'sessions',
@@ -53,6 +54,9 @@ class DefaultSessionsProviderContribution extends Disposable implements IWorkben
 		@ISessionsProvidersService sessionsProvidersService: ISessionsProvidersService,
 	) {
 		super();
+		if (branding.isAnagu) {
+			return;
+		}
 
 		const provider = this._register(instantiationService.createInstance(CopilotChatSessionsProvider));
 		this._register(sessionsProvidersService.registerProvider(provider));

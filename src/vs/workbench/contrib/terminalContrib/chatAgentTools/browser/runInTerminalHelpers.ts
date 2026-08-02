@@ -8,6 +8,7 @@ import { coalesce } from '../../../../../base/common/arrays.js';
 import { posix as pathPosix, win32 as pathWin32 } from '../../../../../base/common/path.js';
 import { OperatingSystem } from '../../../../../base/common/platform.js';
 import { escapeRegExpCharacters } from '../../../../../base/common/strings.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../nls.js';
 import type { TerminalNewAutoApproveButtonData } from '../../../chat/browser/widget/chatContentParts/toolInvocationParts/chatTerminalToolConfirmationSubPart.js';
 import type { ToolConfirmationAction } from '../../../chat/common/tools/languageModelToolsService.js';
@@ -196,12 +197,14 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 			if (subCommandsToSuggest.length === 1) {
 				subCommandLabel = `\`${subCommandsToSuggest[0]} \u2026\``;
 			} else {
-				subCommandLabel = `Commands ${subCommandsToSuggest.map(e => `\`${e} \u2026\``).join(', ')}`;
+				subCommandLabel = branding.isAnagu
+					? localize('anagu.autoApprove.commands', 'Comandos {0}', subCommandsToSuggest.map(e => `\`${e} \u2026\``).join(', '))
+					: `Commands ${subCommandsToSuggest.map(e => `\`${e} \u2026\``).join(', ')}`;
 			}
 
 			if (!options?.skipSessionScoped) {
 				actions.push({
-					label: `Allow ${subCommandLabel} in this Session`,
+					label: branding.isAnagu ? localize('anagu.autoApprove.allowInSession', 'Permitir {0} nesta Sessão', subCommandLabel) : `Allow ${subCommandLabel} in this Session`,
 					data: {
 						type: 'newRule',
 						rule: subCommandsToSuggest.map(key => ({
@@ -213,7 +216,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 				});
 			}
 			actions.push({
-				label: `Allow ${subCommandLabel} in this Workspace`,
+				label: branding.isAnagu ? localize('anagu.autoApprove.allowInWorkspace', 'Permitir {0} neste Espaço de Trabalho', subCommandLabel) : `Allow ${subCommandLabel} in this Workspace`,
 				data: {
 					type: 'newRule',
 					rule: subCommandsToSuggest.map(key => ({
@@ -224,7 +227,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 				} satisfies TerminalNewAutoApproveButtonData
 			});
 			actions.push({
-				label: `Always Allow ${subCommandLabel}`,
+				label: branding.isAnagu ? localize('anagu.autoApprove.alwaysAllow', 'Sempre Permitir {0}', subCommandLabel) : `Always Allow ${subCommandLabel}`,
 				data: {
 					type: 'newRule',
 					rule: subCommandsToSuggest.map(key => ({
@@ -250,7 +253,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 		) {
 			if (!options?.skipSessionScoped) {
 				actions.push({
-					label: localize('autoApprove.exactCommand1', 'Allow Exact Command Line in this Session'),
+					label: branding.isAnagu ? localize('anagu.autoApprove.exactCommand1', 'Permitir Linha de Comando Exata nesta Sessão') : localize('autoApprove.exactCommand1', 'Allow Exact Command Line in this Session'),
 					data: {
 						type: 'newRule',
 						rule: {
@@ -265,7 +268,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 				});
 			}
 			actions.push({
-				label: localize('autoApprove.exactCommand2', 'Allow Exact Command Line in this Workspace'),
+				label: branding.isAnagu ? localize('anagu.autoApprove.exactCommand2', 'Permitir Linha de Comando Exata neste Espaço de Trabalho') : localize('autoApprove.exactCommand2', 'Allow Exact Command Line in this Workspace'),
 				data: {
 					type: 'newRule',
 					rule: {
@@ -279,7 +282,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 				} satisfies TerminalNewAutoApproveButtonData
 			});
 			actions.push({
-				label: localize('autoApprove.exactCommand', 'Always Allow Exact Command Line'),
+				label: branding.isAnagu ? localize('anagu.autoApprove.exactCommand', 'Sempre Permitir a Linha de Comando Exata') : localize('autoApprove.exactCommand', 'Always Allow Exact Command Line'),
 				data: {
 					type: 'newRule',
 					rule: {
@@ -303,8 +306,8 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 	// Allow all commands for this session
 	if (!options?.skipSessionScoped) {
 		actions.push({
-			label: localize('allowSession', 'Allow All Commands in this Session'),
-			tooltip: localize('allowSessionTooltip', 'Allow this tool to run in this session without confirmation.'),
+			label: branding.isAnagu ? localize('anagu.allowSession', 'Permitir Todos os Comandos nesta Sessão') : localize('allowSession', 'Allow All Commands in this Session'),
+			tooltip: branding.isAnagu ? localize('anagu.allowSessionTooltip', 'Permitir que esta ferramenta seja executada nesta sessão sem confirmação.') : localize('allowSessionTooltip', 'Allow this tool to run in this session without confirmation.'),
 			data: {
 				type: 'sessionApproval'
 			} satisfies TerminalNewAutoApproveButtonData
@@ -315,7 +318,7 @@ export function generateAutoApproveActions(commandLine: string, subCommands: str
 
 	// Always show configure option
 	actions.push({
-		label: localize('autoApprove.configure', 'Configure Auto Approve...'),
+		label: branding.isAnagu ? localize('anagu.autoApprove.configure', 'Configurar Aprovação Automática...') : localize('autoApprove.configure', 'Configure Auto Approve...'),
 		data: {
 			type: 'configure'
 		} satisfies TerminalNewAutoApproveButtonData

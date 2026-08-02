@@ -7,6 +7,7 @@ import { Disposable } from '../../../../../../../base/common/lifecycle.js';
 import { URI } from '../../../../../../../base/common/uri.js';
 import { win32, posix } from '../../../../../../../base/common/path.js';
 import { extUri, normalizePath } from '../../../../../../../base/common/resources.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../../../nls.js';
 import { IConfigurationService } from '../../../../../../../platform/configuration/common/configuration.js';
 import { IWorkspaceContextService } from '../../../../../../../platform/workspace/common/workspace.js';
@@ -195,9 +196,9 @@ export class CommandLineFileWriteAnalyzer extends Disposable implements ICommand
 		if (fileWrites.length > 0) {
 			const fileWritesList = fileWrites.map(fw => `\`${URI.isUri(fw) ? this._labelService.getUriLabel(fw) : fw === nullDevice ? '/dev/null' : fw.toString()}\``).join(', ');
 			if (!isAutoApproveAllowed) {
-				disclaimers.push(localize('runInTerminal.fileWriteBlockedDisclaimer', 'File write operations detected that cannot be auto approved: {0}', fileWritesList));
+				disclaimers.push(branding.isAnagu ? localize('anagu.runInTerminal.fileWriteBlockedDisclaimer', 'Foram detectadas operações de gravação de arquivos que não podem ser aprovadas automaticamente: {0}', fileWritesList) : localize('runInTerminal.fileWriteBlockedDisclaimer', 'File write operations detected that cannot be auto approved: {0}', fileWritesList));
 			} else {
-				disclaimers.push(localize('runInTerminal.fileWriteDisclaimer', 'File write operations detected: {0}', fileWritesList));
+				disclaimers.push(branding.isAnagu ? localize('anagu.runInTerminal.fileWriteDisclaimer', 'Operações de gravação de arquivos detectadas: {0}', fileWritesList) : localize('runInTerminal.fileWriteDisclaimer', 'File write operations detected: {0}', fileWritesList));
 			}
 		}
 		return {

@@ -41,6 +41,7 @@ import { HoverPosition } from '../../../../base/browser/ui/hover/hoverWidget.js'
 import { renderIcon } from '../../../../base/browser/ui/iconLabel/iconLabels.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import * as aria from '../../../../base/browser/ui/aria/aria.js';
 import { ContextMenuController } from '../../../../editor/contrib/contextmenu/browser/contextmenu.js';
 import { getSimpleEditorOptions } from '../../../../workbench/contrib/codeEditor/browser/simpleEditorOptions.js';
@@ -260,23 +261,31 @@ export interface INewChatInputSendRequest {
  * to add a bit of personality. One is picked per widget instance, avoiding
  * an immediate repeat of the previous pick.
  */
-const RANDOM_PLACEHOLDERS = [
-	localize('sessionsChatInput.placeholder.whatAreYouBuilding', "What are you building?"),
-	localize('sessionsChatInput.placeholder.whatWillYouShipToday', "What will you ship today?"),
-	localize('sessionsChatInput.placeholder.describeWhatYouWantToBuild', "Describe what you want to build"),
-	localize('sessionsChatInput.placeholder.whatsYourNextMilestone', "What's your next milestone?"),
-	localize('sessionsChatInput.placeholder.whatAreYouTryingToAchieve', "What are you trying to achieve?"),
-	localize('sessionsChatInput.placeholder.pitchYourIdea', "Pitch your idea"),
-	localize('sessionsChatInput.placeholder.whatsTheGoal', "What's the goal?"),
-	localize('sessionsChatInput.placeholder.whatWillYouCreate', "What will you create?"),
-	localize('sessionsChatInput.placeholder.whatFeatureAreYouDreamingUp', "What feature are you dreaming up?"),
-	localize('sessionsChatInput.placeholder.describeTheOutcome', "Describe the outcome you want"),
-	localize('sessionsChatInput.placeholder.whatProblemAreYouSolving', "What problem are you solving?"),
-	localize('sessionsChatInput.placeholder.whatsNextOnYourRoadmap', "What's next on your roadmap?"),
-	localize('sessionsChatInput.placeholder.whatWouldYouLikeToAutomate', "What would you like to automate?"),
-	localize('sessionsChatInput.placeholder.whatWillYouLaunch', "What will you launch?"),
-	localize('sessionsChatInput.placeholder.describeYourMission', "Describe your mission"),
-];
+const RANDOM_PLACEHOLDERS = branding.isAnagu
+	? [
+		localize('anagu.sessionsChatInput.placeholder.whatAreYouBuilding', "O que vamos desenvolver?"),
+		localize('anagu.sessionsChatInput.placeholder.describeWhatYouWantToBuild', "Descreva o que deseja criar ou ajustar"),
+		localize('anagu.sessionsChatInput.placeholder.whatAreYouTryingToAchieve', "Qual resultado você deseja alcançar?"),
+		localize('anagu.sessionsChatInput.placeholder.whatProblemAreYouSolving', "Qual problema vamos resolver?"),
+		localize('anagu.sessionsChatInput.placeholder.whatWouldYouLikeToAutomate', "O que você deseja automatizar?"),
+	]
+	: [
+		localize('sessionsChatInput.placeholder.whatAreYouBuilding', "What are you building?"),
+		localize('sessionsChatInput.placeholder.whatWillYouShipToday', "What will you ship today?"),
+		localize('sessionsChatInput.placeholder.describeWhatYouWantToBuild', "Describe what you want to build"),
+		localize('sessionsChatInput.placeholder.whatsYourNextMilestone', "What's your next milestone?"),
+		localize('sessionsChatInput.placeholder.whatAreYouTryingToAchieve', "What are you trying to achieve?"),
+		localize('sessionsChatInput.placeholder.pitchYourIdea', "Pitch your idea"),
+		localize('sessionsChatInput.placeholder.whatsTheGoal', "What's the goal?"),
+		localize('sessionsChatInput.placeholder.whatWillYouCreate', "What will you create?"),
+		localize('sessionsChatInput.placeholder.whatFeatureAreYouDreamingUp', "What feature are you dreaming up?"),
+		localize('sessionsChatInput.placeholder.describeTheOutcome', "Describe the outcome you want"),
+		localize('sessionsChatInput.placeholder.whatProblemAreYouSolving', "What problem are you solving?"),
+		localize('sessionsChatInput.placeholder.whatsNextOnYourRoadmap', "What's next on your roadmap?"),
+		localize('sessionsChatInput.placeholder.whatWouldYouLikeToAutomate', "What would you like to automate?"),
+		localize('sessionsChatInput.placeholder.whatWillYouLaunch', "What will you launch?"),
+		localize('sessionsChatInput.placeholder.describeYourMission', "Describe your mission"),
+	];
 
 let lastPlaceholderIndex = -1;
 function getRandomChatInputPlaceholder(): string {

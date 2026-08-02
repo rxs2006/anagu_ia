@@ -12,6 +12,7 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable, toDisposab
 import { autorun, observableValue, type IObservable } from '../../../../../base/common/observable.js';
 import { MicrotaskDelay } from '../../../../../base/common/symbols.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
 import { IContextKey, IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
@@ -243,7 +244,7 @@ export class TerminalChatWidget extends Disposable {
 
 	private _resetPlaceholder() {
 		const defaultAgent = this._chatAgentService.getDefaultAgent(ChatAgentLocation.Terminal);
-		this.inlineChatWidget.placeholder = defaultAgent?.description ?? localize('askAboutCommands', 'Ask about commands');
+		this.inlineChatWidget.placeholder = defaultAgent?.description ?? (branding.isAnagu ? localize('anagu.askAboutCommands','Pergunte sobre comandos') : localize('askAboutCommands', 'Ask about commands'));
 	}
 
 	async reveal(): Promise<void> {

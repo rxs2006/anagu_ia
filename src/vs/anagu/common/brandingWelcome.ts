@@ -4,7 +4,7 @@
  *--------------------------------------------------------------------------------------------*/
 
 export const brandingWelcome = {
-title: 'Anagu IA Dev',
+title: 'Anagu IA',
 tabTitle: 'Início',
 subtitle: 'Desenvolvimento inteligente',
 start: 'Começar',

@@ -22,6 +22,7 @@ import { IConfigurationService } from '../../../../../platform/configuration/com
 import { IChatSessionRequestHistoryItem } from '../../../../../workbench/contrib/chat/common/chatSessionsService.js';
 import { IChatService } from '../../../../../workbench/contrib/chat/common/chatService/chatService.js';
 import { isAgentHostProviderId } from '../../../../common/agentHostSessionsProvider.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 
 Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).registerConfiguration({
 	id: 'sessions',
@@ -31,7 +32,9 @@ Registry.as<IConfigurationRegistry>(ConfigurationExtensions.Configuration).regis
 			default: true,
 			tags: ['experimental'],
 			experiment: { mode: 'startup' },
-			description: localize('sessions.chat.localAgent.enabled', "Enable Local VS Code chat sessions in the Agents Window. Reload the window for changes to take effect."),
+			description: branding.isAnagu
+				? localize('anagu.sessions.agent.enabled', 'Habilita o Agente Anagu na janela Agentes. Recarregue a janela após alterar esta opção.')
+				: localize('sessions.chat.localAgent.enabled', "Enable Local VS Code chat sessions in the Agents Window. Reload the window for changes to take effect."),
 		},
 	},
 });

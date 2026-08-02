@@ -20,6 +20,7 @@ import { IContextMenuService } from '../../../../platform/contextview/browser/co
 import { ILogService } from '../../../../platform/log/common/log.js';
 import { IUriIdentityService } from '../../../../platform/uriIdentity/common/uriIdentity.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IActiveSession, ISessionsManagementService } from '../../../services/sessions/common/sessionsManagement.js';
 import { ISession } from '../../../services/sessions/common/session.js';
 import { IOpenNewSessionResult, ISessionsService } from '../../../services/sessions/browser/sessionsService.js';
@@ -638,14 +639,14 @@ export class NewChatWidget extends Disposable {
 		const pickersRow = dom.append(container, dom.$('.session-workspace-picker'));
 		const pickersLabel = dom.append(pickersRow, dom.$('.session-workspace-picker-label'));
 		pickersLabel.textContent = this._workspacePicker.selectedFolderUri
-			? localize('newSessionIn', "New session in")
-			: localize('newSessionChooseWorkspace', "Start by picking a");
+			? (branding.isAnagu ? localize('anagu.newSessionIn', "Nova sessão no projeto") : localize('newSessionIn', "New session in"))
+			: (branding.isAnagu ? localize('anagu.newSessionChooseWorkspace', "Comece escolhendo um") : localize('newSessionChooseWorkspace', "Start by picking a"));
 
 		this._workspacePicker.render(pickersRow);
 
 		if (!this._renderHarnessPickerInControls) {
 			const withLabel = dom.append(pickersRow, dom.$('.session-workspace-picker-label.session-workspace-picker-with-label'));
-			withLabel.textContent = localize('newSessionWith', "with");
+			withLabel.textContent = branding.isAnagu ? localize('anagu.newSessionWith', "com") : localize('newSessionWith', "with");
 			this._workspacePickerRow = pickersRow;
 			// On web the composer is never a quick chat, so keep the harness
 			// picker inline in the workspace row. On desktop the placement is
@@ -657,8 +658,8 @@ export class NewChatWidget extends Disposable {
 		return this._workspacePicker.onDidSelectWorkspace(() => {
 			const folderUri = this._workspacePicker.selectedFolderUri;
 			pickersLabel.textContent = folderUri
-				? localize('newSessionIn', "New session in")
-				: localize('newSessionChooseWorkspace', "Start by picking a");
+				? (branding.isAnagu ? localize('anagu.newSessionIn', "Nova sessão no projeto") : localize('newSessionIn', "New session in"))
+				: (branding.isAnagu ? localize('anagu.newSessionChooseWorkspace', "Comece escolhendo um") : localize('newSessionChooseWorkspace', "Start by picking a"));
 		});
 	}
 

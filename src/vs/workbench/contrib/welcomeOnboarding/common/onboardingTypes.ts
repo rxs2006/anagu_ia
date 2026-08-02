@@ -6,6 +6,7 @@
 import { localize } from '../../../../nls.js';
 import { isMacintosh } from '../../../../base/common/platform.js';
 import { IProductOnboardingTheme } from '../../../../base/common/product.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 /**
  * Step identifiers for the onboarding walkthrough.
@@ -23,13 +24,17 @@ export const enum OnboardingStepId {
 export function getOnboardingStepTitle(stepId: OnboardingStepId): string {
 	switch (stepId) {
 		case OnboardingStepId.SignIn:
-			return localize('onboarding.step.signIn', "Sign In");
+			return branding.isAnagu
+				? localize('anagu.onboarding.step.engine', 'Configurar Agente')
+				: localize('onboarding.step.signIn', "Sign In");
 		case OnboardingStepId.Personalize:
 			return localize('onboarding.step.personalize', "Make It Yours");
 		case OnboardingStepId.AiPreference:
 			return localize('onboarding.step.aiPreference', "Your AI Style");
 		case OnboardingStepId.AgentSessions:
-			return localize('onboarding.step.agentSessions', "Build with AI Agents");
+			return branding.isAnagu
+				? localize('anagu.onboarding.step.agentSessions', 'Programe com o Agente Anagu')
+				: localize('onboarding.step.agentSessions', "Build with AI Agents");
 	}
 }
 
@@ -39,13 +44,17 @@ export function getOnboardingStepTitle(stepId: OnboardingStepId): string {
 export function getOnboardingStepSubtitle(stepId: OnboardingStepId): string {
 	switch (stepId) {
 		case OnboardingStepId.SignIn:
-			return localize('onboarding.step.signIn.subtitle', "Sync settings, unlock AI features, and connect to GitHub");
+			return branding.isAnagu
+				? localize('anagu.onboarding.step.engine.subtitle', 'Escolha onde a mesma Engine Anagu será executada')
+				: localize('onboarding.step.signIn.subtitle', "Sync settings, unlock AI features, and connect to GitHub");
 		case OnboardingStepId.Personalize:
 			return localize('onboarding.step.personalize.subtitle', "Choose your theme and keyboard mapping");
 		case OnboardingStepId.AiPreference:
 			return localize('onboarding.step.aiPreference.subtitle', "Choose how much AI collaboration fits your workflow");
 		case OnboardingStepId.AgentSessions:
-			return localize('onboarding.step.agentSessions.subtitle', "Open Chat anytime with {0}", isMacintosh ? '\u2318\u2303I' : 'Ctrl+Alt+I');
+			return branding.isAnagu
+				? localize('anagu.onboarding.step.agentSessions.subtitle', 'Abra o Chat Anagu a qualquer momento com {0}', isMacintosh ? '\u2318\u2303I' : 'Ctrl+Alt+I')
+				: localize('onboarding.step.agentSessions.subtitle', "Open Chat anytime with {0}", isMacintosh ? '\u2318\u2303I' : 'Ctrl+Alt+I');
 	}
 }
 

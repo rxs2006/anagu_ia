@@ -10,6 +10,7 @@ import { URI } from '../../../../base/common/uri.js';
 import { Schemas } from '../../../../base/common/network.js';
 import { IUntypedEditorInput } from '../../../common/editor.js';
 import { IEditorOptions } from '../../../../platform/editor/common/editor.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 export const gettingStartedInputTypeId = 'workbench.editors.gettingStartedInput';
 
@@ -79,6 +80,10 @@ export class GettingStartedInput extends EditorInput {
 
 	override getName() {
 		return this.walkthroughPageTitle ? localize('walkthroughPageTitle', 'Walkthrough: {0}', this.walkthroughPageTitle) : localize('getStarted', "Welcome");
+	}
+
+	override getLabelExtraClasses(): string[] {
+		return branding.isAnagu ? ['anagu-getting-started-icon'] : super.getLabelExtraClasses();
 	}
 
 	get selectedCategory() {

@@ -9,6 +9,7 @@ import { DisposableStore, dispose, IDisposable, MutableDisposable, toDisposable 
 import { isMacintosh, OS } from '../../../../../base/common/platform.js';
 import { URI } from '../../../../../base/common/uri.js';
 import * as nls from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { ITunnelService } from '../../../../../platform/tunnel/common/tunnel.js';
@@ -478,7 +479,7 @@ export class TerminalLinkManager extends DisposableStore {
 			}
 		}
 
-		let fallbackLabel = nls.localize('followLink', "Follow link");
+		let fallbackLabel = branding.isAnagu ? nls.localize('anagu.followLink','Abrir link') : nls.localize('followLink', "Follow link");
 		try {
 			if (this._tunnelService.canTunnel(URI.parse(uri))) {
 				fallbackLabel = nls.localize('followForwardedLink', "Follow link using forwarded port");

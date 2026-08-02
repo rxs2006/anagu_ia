@@ -15,6 +15,7 @@ import { basename, dirname, extUriBiasedIgnorePathCase, isEqual, originalFSPath 
 import { URI } from '../../../base/common/uri.js';
 import { Promises } from '../../../base/node/pfs.js';
 import { localize } from '../../../nls.js';
+import { branding } from '../../../anagu/common/branding.js';
 import { createDecorator } from '../../instantiation/common/instantiation.js';
 import { ILifecycleMainService, LifecycleMainPhase } from '../../lifecycle/electron-main/lifecycleMainService.js';
 import { ILogService } from '../../log/common/log.js';
@@ -214,7 +215,9 @@ export class WorkspacesHistoryMainService extends Disposable implements IWorkspa
 					agentsWindowAdded = true;
 					result.push({
 						workspace: getWorkspaceIdentifier(this.environmentMainService.agentSessionsWorkspace),
-						label: localize('agentsWindowRecentWorkspace', "Agents Window")
+						label: branding.isAnagu
+							? localize('anagu.agentsWindowRecentWorkspace', "Agentes Anagu")
+							: localize('agentsWindowRecentWorkspace', "Agents Window")
 					});
 				}
 			} else {

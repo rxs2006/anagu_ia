@@ -5,6 +5,7 @@
 
 import type { IStringDictionary } from '../../../../../base/common/collections.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import type { IConfigurationPropertySchema } from '../../../../../platform/configuration/common/configurationRegistry.js';
 
 export const enum TerminalResizeDimensionsOverlaySettingId {
@@ -13,7 +14,7 @@ export const enum TerminalResizeDimensionsOverlaySettingId {
 
 export const terminalResizeDimensionsOverlayConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	[TerminalResizeDimensionsOverlaySettingId.Enabled]: {
-		markdownDescription: localize('resizeDimensionsOverlay.enabled', "Whether to show a visual overlay with the terminal's columns and rows when it is resized."),
+		markdownDescription: branding.isAnagu ? localize('anagu.resizeDimensionsOverlay.enabled', "Define se uma sobreposição visual com o número de colunas e linhas do terminal será exibida durante o redimensionamento.") : localize('resizeDimensionsOverlay.enabled', "Whether to show a visual overlay with the terminal's columns and rows when it is resized."),
 		type: 'boolean',
 		default: true
 	},

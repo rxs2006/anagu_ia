@@ -6,6 +6,7 @@
 import { EventType } from '../../../../../base/browser/dom.js';
 import { Emitter, Event } from '../../../../../base/common/event.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { QuickPickItem, IQuickInputService, IQuickPickItem, QuickInputHideReason } from '../../../../../platform/quickinput/common/quickInput.js';
 import { IDetectedLinks } from './terminalLinkManager.js';
 import { TerminalLinkQuickPickEvent, type IDetachedTerminalInstance, type ITerminalInstance } from '../../../terminal/browser/terminal.js';
@@ -80,7 +81,7 @@ export class TerminalLinkQuickpick extends DisposableStore {
 		const disposables = new DisposableStore();
 		disposables.add(pick);
 		pick.items = picks;
-		pick.placeholder = localize('terminal.integrated.openDetectedLink', "Select the link to open, type to filter all links");
+		pick.placeholder = branding.isAnagu ? localize('anagu.terminal.integrated.openDetectedLink','Selecione o link para abrir ou digite para filtrar.') : localize('terminal.integrated.openDetectedLink', "Select the link to open, type to filter all links");
 		pick.sortByLabel = false;
 		pick.show();
 		if (pick.activeItems.length > 0) {

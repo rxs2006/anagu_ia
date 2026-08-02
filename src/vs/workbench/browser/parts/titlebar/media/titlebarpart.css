@@ -296,6 +296,11 @@
 	background-size: 16px;
 }
 
+.monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.anagu-appicon {
+	background-image: url('../../../media/anagu-ia-icon.svg');
+	background-size: 18px;
+}
+
 .monaco-workbench .part.titlebar > .titlebar-container > .titlebar-left > .window-appicon.codicon {
 	line-height: 30px;
 }

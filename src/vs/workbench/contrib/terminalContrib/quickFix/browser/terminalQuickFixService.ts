@@ -6,6 +6,7 @@
 import { Emitter } from '../../../../../base/common/event.js';
 import { IDisposable, toDisposable } from '../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { ITerminalCommandSelector } from '../../../../../platform/terminal/common/terminal.js';
 import { ITerminalQuickFixService, ITerminalQuickFixProvider, ITerminalQuickFixProviderSelector } from './quickFix.js';
 import { isProposedApiEnabled } from '../../../../services/extensions/common/extensions.js';
@@ -100,7 +101,7 @@ const quickFixExtensionPoint = ExtensionsRegistry.registerExtensionPoint<ITermin
 		}
 	},
 	jsonSchema: {
-		description: localize('vscode.extension.contributes.terminalQuickFixes', 'Contributes terminal quick fixes.'),
+		description: branding.isAnagu ? localize('anagu.vscode.extension.contributes.terminalQuickFixes','Adiciona correções rápidas para o terminal.') : localize('vscode.extension.contributes.terminalQuickFixes', 'Contributes terminal quick fixes.'),
 		type: 'array',
 		items: {
 			type: 'object',
@@ -116,11 +117,11 @@ const quickFixExtensionPoint = ExtensionsRegistry.registerExtensionPoint<ITermin
 			}],
 			properties: {
 				id: {
-					description: localize('vscode.extension.contributes.terminalQuickFixes.id', "The ID of the quick fix provider"),
+					description: branding.isAnagu ? localize('anagu.vscode.extension.contributes.terminalQuickFixes.id','Identificador do provedor de correção rápida.') : localize('vscode.extension.contributes.terminalQuickFixes.id', "The ID of the quick fix provider"),
 					type: 'string',
 				},
 				commandLineMatcher: {
-					description: localize('vscode.extension.contributes.terminalQuickFixes.commandLineMatcher', "A regular expression or string to test the command line against"),
+					description: branding.isAnagu ? localize('anagu.vscode.extension.contributes.terminalQuickFixes.commandLineMatcher','Expressão regular ou texto utilizado para validar a linha de comando.') : localize('vscode.extension.contributes.terminalQuickFixes.commandLineMatcher', "A regular expression or string to test the command line against"),
 					type: 'string',
 				},
 				outputMatcher: {
@@ -147,7 +148,7 @@ const quickFixExtensionPoint = ExtensionsRegistry.registerExtensionPoint<ITermin
 					}
 				},
 				commandExitResult: {
-					description: localize('vscode.extension.contributes.terminalQuickFixes.commandExitResult', "The command exit result to match on"),
+					description: branding.isAnagu ? localize('anagu.vscode.extension.contributes.terminalQuickFixes.commandExitResult','Resultado de saída do comando utilizado na correspondência.') : localize('vscode.extension.contributes.terminalQuickFixes.commandExitResult', "The command exit result to match on"),
 					enum: ['success', 'error'],
 					enumDescriptions: [
 						'The command exited with an exit code of zero.',
@@ -155,7 +156,7 @@ const quickFixExtensionPoint = ExtensionsRegistry.registerExtensionPoint<ITermin
 					]
 				},
 				kind: {
-					description: localize('vscode.extension.contributes.terminalQuickFixes.kind', "The kind of the resulting quick fix. This changes how the quick fix is presented. Defaults to {0}.", '`"fix"`'),
+					description: branding.isAnagu ? localize('anagu.vscode.extension.contributes.terminalQuickFixes.kind','Tipo da correção rápida gerada. Isso altera a forma de apresentação. O padrão é {0}.', '`"fix"`') : localize('vscode.extension.contributes.terminalQuickFixes.kind', "The kind of the resulting quick fix. This changes how the quick fix is presented. Defaults to {0}.", '`"fix"`'),
 					enum: ['default', 'explain'],
 					enumDescriptions: [
 						'A high confidence quick fix.',

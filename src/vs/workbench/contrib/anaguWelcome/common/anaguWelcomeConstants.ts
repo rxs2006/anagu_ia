@@ -19,3 +19,12 @@ engineConfigured: 'anagu.engine.configured',
 engineConnected: 'anagu.engine.connected',
 modelConfigured: 'anagu.model.configured'
 } as const;
+
+export const ANAGU_ENGINE_CONFIGURATION = {
+	mode: 'anagu.engine.mode',
+	localEndpoint: 'anagu.engine.localEndpoint',
+	remoteEndpoint: 'anagu.engine.remoteEndpoint',
+	model: 'anagu.engine.model'
+} as const;
+
+export type AnaguEngineMode = 'local' | 'remote';

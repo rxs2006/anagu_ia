@@ -48,15 +48,17 @@ function getTypeScriptCompilerOptions(src: string): ts.CompilerOptions {
 
 interface ICompileTaskOptions {
 	readonly build: boolean;
+	readonly developmentNls?: boolean;
 	readonly emitError: boolean;
 	readonly transpileOnly: boolean | { esbuild: boolean };
 	readonly preserveEnglish: boolean;
 	readonly noEmit?: boolean;
 }
 
-export function createCompile(src: string, { build, emitError, transpileOnly, preserveEnglish, noEmit }: ICompileTaskOptions) {
+export function createCompile(src: string, { build, developmentNls, emitError, transpileOnly, preserveEnglish, noEmit }: ICompileTaskOptions) {
 	const projectPath = path.join(import.meta.dirname, '../../', src, 'tsconfig.json');
-	const overrideOptions = { ...getTypeScriptCompilerOptions(src), inlineSources: Boolean(build) };
+	const processNls = build || Boolean(developmentNls);
+	const overrideOptions = { ...getTypeScriptCompilerOptions(src), inlineSources: processNls };
 	if (!build) {
 		overrideOptions.inlineSourceMap = true;
 	}
@@ -75,6 +77,7 @@ export function createCompile(src: string, { build, emitError, transpileOnly, pr
 		const tsFilter = util.filter(data => /\.ts$/.test(data.path));
 		const isUtf8Test = (f: File) => /(\/|\\)test(\/|\\).*utf8/.test(f.path);
 		const isRuntimeJs = (f: File) => f.path.endsWith('.js') && !f.path.includes('fixtures');
+		const isDevelopmentNlsJs = (f: File) => Boolean(developmentNls && f.path.endsWith('.js') && f.contents?.toString().includes('/nls.js'));
 		const noDeclarationsFilter = util.filter(data => !(/\.d\.ts$/.test(data.path)));
 
 		const input = es.through();
@@ -84,11 +87,12 @@ export function createCompile(src: string, { build, emitError, transpileOnly, pr
 			.pipe(tsFilter)
 			.pipe(util.loadSourcemaps())
 			.pipe(compilation(token))
+			.pipe(util.$if(isDevelopmentNlsJs, util.loadSourcemaps({ force: true })))
 			.pipe(noDeclarationsFilter)
-			.pipe(util.$if(build, nls.nls({ preserveEnglish })))
+			.pipe(util.$if(processNls, nls.nls({ allowEmptySourcemap: Boolean(developmentNls), analyzeGeneratedJavaScript: Boolean(developmentNls), preserveEnglish })))
 			.pipe(noDeclarationsFilter.restore)
-			.pipe(util.$if(!transpileOnly, sourcemaps.write('.', {
-				addComment: false,
+			.pipe(util.$if(processNls || !transpileOnly, sourcemaps.write('.', {
+				addComment: !build,
 				includeContent: !!build,
 				sourceRoot: overrideOptions.sourceRoot
 			})))
@@ -120,7 +124,7 @@ export function transpileTask(src: string, out: string, esbuild?: boolean): task
 	return task;
 }
 
-export function compileTask(src: string, out: string, build: boolean, options: { disableMangle?: boolean; preserveEnglish?: boolean } = {}): task.Task {
+export function compileTask(src: string, out: string, build: boolean, options: { developmentNls?: boolean; disableMangle?: boolean; preserveEnglish?: boolean } = {}): task.Task {
 
 	const task = async () => {
 
@@ -130,7 +134,7 @@ export function compileTask(src: string, out: string, build: boolean, options: {
 
 		// For dev builds we can transpile with esbuild for speed and type-check with tsgo (no emit).
 		// For `build`, keep the full tsb pipeline because the NLS step requires `file.sourceMap`.
-		const compile = createCompile(src, { build, emitError: true, transpileOnly: build ? false : { esbuild: true }, preserveEnglish: !!options.preserveEnglish });
+		const compile = createCompile(src, { build, developmentNls: options.developmentNls, emitError: true, transpileOnly: build ? false : { esbuild: true }, preserveEnglish: !!options.preserveEnglish });
 		const srcPipe = gulp.src(`${src}/**`, { base: `${src}` });
 		const generator = new MonacoGenerator(false);
 		if (src === 'src') {

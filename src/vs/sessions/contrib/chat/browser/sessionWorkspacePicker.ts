@@ -14,6 +14,7 @@ import { Disposable, DisposableStore, IDisposable, MutableDisposable } from '../
 import { URI } from '../../../../base/common/uri.js';
 import { autorun } from '../../../../base/common/observable.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IActionWidgetService } from '../../../../platform/actionWidget/browser/actionWidget.js';
 import { ActionListItemKind, IActionListDelegate, IActionListItem, IActionListOptions } from '../../../../platform/actionWidget/browser/actionList.js';
 import { ITabDescriptor, TabbedActionListWidget } from '../../../../platform/actionWidget/browser/tabbedActionListWidget.js';
@@ -921,12 +922,14 @@ export class WorkspacePicker extends Disposable {
 	protected _renderTriggerLabel(trigger: HTMLElement): void {
 		dom.clearNode(trigger);
 		const workspace = this._selectedResolved?.workspace;
-		const label = workspace ? workspace.label : localize('pickWorkspace', "workspace");
+		const label = workspace
+			? workspace.label
+			: (branding.isAnagu ? localize('anagu.pickWorkspace', "projeto") : localize('pickWorkspace', "workspace"));
 		const icon = workspace ? workspace.icon : Codicon.project;
 
 		trigger.setAttribute('aria-label', workspace
-			? localize('workspacePicker.selectedAriaLabel', "New session in {0}", label)
-			: localize('workspacePicker.pickAriaLabel', "Start by picking a workspace"));
+			? (branding.isAnagu ? localize('anagu.workspacePicker.selectedAriaLabel', "Nova sessão no projeto {0}", label) : localize('workspacePicker.selectedAriaLabel', "New session in {0}", label))
+			: (branding.isAnagu ? localize('anagu.workspacePicker.pickAriaLabel', "Comece escolhendo um projeto") : localize('workspacePicker.pickAriaLabel', "Start by picking a workspace")));
 
 		dom.append(trigger, renderIcon(icon));
 		const labelSpan = dom.append(trigger, dom.$('span.sessions-chat-dropdown-label'));

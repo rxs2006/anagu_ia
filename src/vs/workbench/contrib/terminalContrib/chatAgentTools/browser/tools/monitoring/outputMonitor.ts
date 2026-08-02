@@ -7,6 +7,7 @@ import { timeout } from '../../../../../../../base/common/async.js';
 import { CancellationToken, CancellationTokenSource } from '../../../../../../../base/common/cancellation.js';
 import { Emitter, Event } from '../../../../../../../base/common/event.js';
 import { Disposable, MutableDisposable, toDisposable, type IDisposable } from '../../../../../../../base/common/lifecycle.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../../../nls.js';
 import { IToolInvocationContext } from '../../../../../chat/common/tools/languageModelToolsService.js';
 import { ITaskService } from '../../../../../tasks/common/taskService.js';
@@ -781,13 +782,13 @@ export function detectsNonInteractiveHelpPattern(cursorLine: string): boolean {
  */
 const taskFinishMessages = [
 	// "Terminal will be reused by tasks, press any key to close it."
-	localize('closeTerminal', "Terminal will be reused by tasks, press any key to close it."),
-	localize('reuseTerminal', "Terminal will be reused by tasks, press any key to close it."),
+	branding.isAnagu ? localize('anagu.closeTerminal', "O terminal será reutilizado por tarefas; pressione qualquer tecla para fechá-lo.") : localize('closeTerminal', "Terminal will be reused by tasks, press any key to close it."),
+	branding.isAnagu ? localize('anagu.reuseTerminal', "O terminal será reutilizado por tarefas; pressione qualquer tecla para fechá-lo.") : localize('reuseTerminal', "Terminal will be reused by tasks, press any key to close it."),
 	// "Press any key to close the terminal." (with exit code placeholder removed for matching)
-	localize('exitCode.closeTerminal', "Press any key to close the terminal."),
-	localize('exitCode.reuseTerminal', "Press any key to close the terminal."),
+	branding.isAnagu ? localize('anagu.exitCode.closeTerminal', "Pressione qualquer tecla para fechar o terminal.") : localize('exitCode.closeTerminal', "Press any key to close the terminal."),
+	branding.isAnagu ? localize('anagu.exitCode.reuseTerminal', "Pressione qualquer tecla para fechar o terminal.") : localize('exitCode.reuseTerminal', "Press any key to close the terminal."),
 	// Punctuation variant: "The terminal will be reused by tasks. Press any key to close."
-	localize('reuseTerminal.pressClose', "The terminal will be reused by tasks. Press any key to close."),
+	branding.isAnagu ? localize('anagu.reuseTerminal.pressClose', "O terminal será reutilizado por tarefas. Pressione qualquer tecla para fechar.") : localize('reuseTerminal.pressClose', "The terminal will be reused by tasks. Press any key to close."),
 ];
 
 const normalizedTaskFinishMessages = taskFinishMessages.map(msg =>

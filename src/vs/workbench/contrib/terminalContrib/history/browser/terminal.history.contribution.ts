@@ -7,6 +7,7 @@ import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { Disposable, DisposableMap, DisposableStore } from '../../../../../base/common/lifecycle.js';
 import { Schemas } from '../../../../../base/common/network.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { AccessibleViewProviderId } from '../../../../../platform/accessibility/browser/accessibleView.js';
 import { CONTEXT_ACCESSIBILITY_MODE_ENABLED } from '../../../../../platform/accessibility/common/accessibility.js';
 import { MenuId } from '../../../../../platform/actions/common/actions.js';
@@ -105,7 +106,7 @@ const precondition = ContextKeyExpr.or(TerminalContextKeys.processSupported, Ter
 
 registerTerminalAction({
 	id: TerminalHistoryCommandId.ClearPreviousSessionHistory,
-	title: localize2('workbench.action.terminal.clearPreviousSessionHistory', 'Clear Previous Session History'),
+	title: branding.isAnagu ? localize2('anagu.clearPreviousSessionHistory','Limpar Histórico da Sessão Anterior') : localize2('workbench.action.terminal.clearPreviousSessionHistory', 'Clear Previous Session History'),
 	precondition,
 	run: async (c, accessor) => {
 		getCommandHistory(accessor).clear();
@@ -115,7 +116,7 @@ registerTerminalAction({
 
 registerActiveInstanceAction({
 	id: TerminalHistoryCommandId.GoToRecentDirectory,
-	title: localize2('workbench.action.terminal.goToRecentDirectory', 'Go to Recent Directory...'),
+	title: branding.isAnagu ? localize2('anagu.goToRecentDirectory','Ir para Diretório Recente...') : localize2('workbench.action.terminal.goToRecentDirectory', 'Go to Recent Directory...'),
 	metadata: {
 		description: localize2('goToRecentDirectory.metadata', 'Goes to a recent folder'),
 	},
@@ -157,7 +158,7 @@ registerActiveInstanceAction({
 
 registerTerminalAction({
 	id: TerminalHistoryCommandId.RunRecentCommand,
-	title: localize2('workbench.action.terminal.runRecentCommand', 'Run Recent Command...'),
+	title: branding.isAnagu ? localize2('anagu.runRecentCommand','Executar Comando Recente...') : localize2('workbench.action.terminal.runRecentCommand', 'Run Recent Command...'),
 	precondition,
 	keybinding: [
 		{

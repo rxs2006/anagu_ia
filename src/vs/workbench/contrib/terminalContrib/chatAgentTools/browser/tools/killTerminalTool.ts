@@ -7,6 +7,7 @@ import type { CancellationToken } from '../../../../../../base/common/cancellati
 import { Codicon } from '../../../../../../base/common/codicons.js';
 import { Disposable } from '../../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../../nls.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 import { ToolDataSource, type CountTokensCallback, type IPreparedToolInvocation, type IToolData, type IToolImpl, type IToolInvocation, type IToolInvocationPreparationContext, type IToolResult, type ToolProgress } from '../../../../chat/common/tools/languageModelToolsService.js';
 import { RunInTerminalTool } from './runInTerminalTool.js';
 import { TerminalToolId } from './toolIds.js';
@@ -14,7 +15,7 @@ import { TerminalToolId } from './toolIds.js';
 export const KillTerminalToolData: IToolData = {
 	id: TerminalToolId.KillTerminal,
 	toolReferenceName: 'killTerminal',
-	displayName: localize('killTerminalTool.displayName', 'Kill Terminal'),
+	displayName: branding.isAnagu ? localize('anagu.killTerminalTool.displayName', 'Encerrar Terminal') : localize('killTerminalTool.displayName', 'Kill Terminal'),
 	modelDescription: `Kill a terminal by its ID. Use this to clean up terminals that are no longer needed (e.g., after stopping a server or when a long-running task completes). The terminal ID is returned by ${TerminalToolId.RunInTerminal} in async mode (legacy: isBackground=true).`,
 	icon: Codicon.terminal,
 	source: ToolDataSource.Internal,
@@ -40,8 +41,8 @@ export interface IKillTerminalInputParams {
 export class KillTerminalTool extends Disposable implements IToolImpl {
 	async prepareToolInvocation(_context: IToolInvocationPreparationContext, _token: CancellationToken): Promise<IPreparedToolInvocation | undefined> {
 		return {
-			invocationMessage: localize('kill.progressive', "Killing terminal"),
-			pastTenseMessage: localize('kill.past', "Killed terminal"),
+			invocationMessage: branding.isAnagu ? localize('anagu.kill.progressive', 'Encerrando terminal') : localize('kill.progressive', "Killing terminal"),
+			pastTenseMessage: branding.isAnagu ? localize('anagu.kill.past', 'Terminal encerrado') : localize('kill.past', "Killed terminal"),
 		};
 	}
 

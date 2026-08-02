@@ -18,6 +18,7 @@ import { getErrorMessage } from '../../../../base/common/errors.js';
 import { IWorkbenchExtensionManagementService } from '../../extensionManagement/common/extensionManagement.js';
 import { toExtensionDescription } from '../common/extensions.js';
 import { IWorkbenchEnvironmentService } from '../../environment/common/environmentService.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 export class CachedExtensionScanner {
 
@@ -113,6 +114,9 @@ export class CachedExtensionScanner {
 			const workspace = workspaceExtensions.map(e => toExtensionDescription(e, false));
 			const development = scannedDevelopedExtensions.map(e => toExtensionDescriptionFromScannedExtension(e, true));
 			const r = dedupExtensions(system, user, workspace, development, this._logService);
+			const availableExtensions = branding.isAnagu
+				? r.filter(extension => !['github.copilot', 'github.copilot-chat'].includes(extension.identifier.value.toLocaleLowerCase()))
+				: r;
 
 			if (!hasErrors) {
 				const disposable = this._extensionsScannerService.onDidChangeCache(() => {
@@ -129,7 +133,7 @@ export class CachedExtensionScanner {
 				timeout(5000).then(() => disposable.dispose());
 			}
 
-			return r;
+			return availableExtensions;
 		} catch (err) {
 			this._logService.error(`Error scanning installed extensions:`);
 			this._logService.error(err);

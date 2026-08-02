@@ -1,0 +1,192 @@
+{
+	"name": "anagu-agent",
+	"displayName": "Agente Anagu",
+	"description": "Agente de programação da Anagu IA.",
+	"version": "0.1.0",
+	"publisher": "Anagu",
+	"license": "UNLICENSED",
+	"engines": {
+		"vscode": "^1.132.0"
+	},
+	"categories": [
+		"AI",
+		"Chat"
+	],
+	"activationEvents": [
+		"*",
+		"onStartupFinished",
+		"onChatParticipant:anagu.agent",
+		"onLanguageModelChat:anagu"
+	],
+	"main": "./out/extension",
+	"enabledApiProposals": [
+		"chatParticipantAdditions",
+		"defaultChatParticipant"
+	],
+	"scripts": {
+		"compile": "gulp compile-extension:anagu-agent",
+		"watch": "gulp watch-extension:anagu-agent"
+	},
+	"contributes": {
+		"chatParticipants": [
+			{
+				"id": "anagu.agent",
+				"name": "anagu",
+				"fullName": "Agente Anagu",
+				"description": "Agente da Anagu IA para analisar, criar, ajustar e validar projetos.",
+				"isDefault": true,
+				"isEngine": true,
+				"isAgent": true,
+				"when": "anagu.isAnagu",
+				"locations": [
+					"panel"
+				],
+				"modes": [
+					"agent"
+				],
+				"commands": [
+					{
+						"name": "status",
+						"description": "Mostra modelo, execução, projeto e ID do contexto."
+					},
+					{
+						"name": "continuar",
+						"description": "Continua uma conversa pelo ID do contexto."
+					},
+					{
+						"name": "explicar",
+						"description": "Explica o código ou projeto selecionado."
+					},
+					{
+						"name": "corrigir",
+						"description": "Investiga e corrige um problema no projeto."
+					},
+					{
+						"name": "testar",
+						"description": "Cria ou executa testes para validar o projeto."
+					},
+					{
+						"name": "criar",
+						"description": "Cria um recurso ou um novo projeto."
+					}
+				]
+			}
+		],
+		"languageModelChatProviders": [
+			{
+				"vendor": "anagu",
+				"displayName": "Anagu IA",
+				"when": "anagu.isAnagu"
+			}
+		],
+		"languageModelTools": [
+			{
+				"name": "anagu_listar_arquivos",
+				"toolReferenceName": "listarArquivos",
+				"displayName": "Listar arquivos",
+				"modelDescription": "Lista arquivos do projeto usando um padrão glob. Use para conhecer a estrutura antes de editar.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(files)",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"padrao": { "type": "string", "description": "Padrão glob, por exemplo src/**/*.ts." },
+						"limite": { "type": "number", "description": "Quantidade máxima de arquivos." }
+					}
+				}
+			},
+			{
+				"name": "anagu_ler_arquivo",
+				"toolReferenceName": "lerArquivo",
+				"displayName": "Ler arquivo",
+				"modelDescription": "Lê o conteúdo de um arquivo dentro do projeto.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(file-code)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["caminho"],
+					"properties": {
+						"caminho": { "type": "string", "description": "Caminho relativo ao projeto." },
+						"inicio": { "type": "number", "description": "Primeira linha, começando em 1." },
+						"fim": { "type": "number", "description": "Última linha inclusiva." }
+					}
+				}
+			},
+			{
+				"name": "anagu_buscar_texto",
+				"toolReferenceName": "buscarTexto",
+				"displayName": "Buscar texto",
+				"modelDescription": "Pesquisa texto nos arquivos do projeto e retorna caminhos, linhas e trechos encontrados.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(search)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["texto"],
+					"properties": {
+						"texto": { "type": "string", "description": "Texto literal a pesquisar." },
+						"padraoArquivos": { "type": "string", "description": "Padrão glob dos arquivos." },
+						"limite": { "type": "number", "description": "Quantidade máxima de resultados." }
+					}
+				}
+			},
+			{
+				"name": "anagu_gravar_arquivos",
+				"toolReferenceName": "gravarArquivos",
+				"displayName": "Criar ou alterar arquivos",
+				"modelDescription": "Cria ou substitui um ou vários arquivos no disco. Use para implementar projetos e alterações completas.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(edit)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["arquivos"],
+					"properties": {
+						"arquivos": {
+							"type": "array",
+							"minItems": 1,
+							"maxItems": 100,
+							"items": {
+								"type": "object",
+								"required": ["caminho", "conteudo"],
+								"properties": {
+									"caminho": { "type": "string", "description": "Caminho relativo ao projeto." },
+									"conteudo": { "type": "string", "description": "Conteúdo completo do arquivo." }
+								}
+							}
+						}
+					}
+				}
+			},
+			{
+				"name": "anagu_executar_comando",
+				"toolReferenceName": "executarComando",
+				"displayName": "Executar comando",
+				"modelDescription": "Executa um comando no terminal do projeto e retorna a saída e o código de saída. Use para instalar dependências, compilar, testar e validar.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(terminal)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["comando"],
+					"properties": {
+						"comando": { "type": "string", "description": "Linha de comando completa." },
+						"diretorio": { "type": "string", "description": "Diretório de trabalho relativo ao projeto." },
+						"tempoLimiteSegundos": { "type": "number", "description": "Tempo limite entre 1 e 600 segundos." }
+					}
+				}
+			}
+		],
+		"commands": [
+			{
+				"command": "anagu.engine.testConnection",
+				"title": "Testar conexão com a Engine",
+				"category": "Anagu IA"
+			}
+		]
+	},
+	"devDependencies": {
+		"@types/node": "24.x"
+	},
+	"repository": {
+		"type": "git",
+		"url": "https://anagu.com.br/anagu-ia"
+	}
+}

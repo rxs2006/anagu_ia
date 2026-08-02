@@ -7,6 +7,7 @@ import type { Terminal as RawXtermTerminal } from '@xterm/xterm';
 import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { DisposableStore, MutableDisposable } from '../../../../../base/common/lifecycle.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { InstantiationType, registerSingleton } from '../../../../../platform/instantiation/common/extensions.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { KeybindingWeight } from '../../../../../platform/keybinding/common/keybindingsRegistry.js';
@@ -86,7 +87,7 @@ const enum TerminalQuickFixCommandId {
 
 registerActiveInstanceAction({
 	id: TerminalQuickFixCommandId.ShowQuickFixes,
-	title: localize2('workbench.action.terminal.showQuickFixes', 'Show Terminal Quick Fixes'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.showQuickFixes','Mostrar Correções Rápidas do Terminal') : localize2('workbench.action.terminal.showQuickFixes', 'Show Terminal Quick Fixes'),
 	precondition: TerminalContextKeys.focus,
 	keybinding: {
 		primary: KeyMod.CtrlCmd | KeyCode.Period,

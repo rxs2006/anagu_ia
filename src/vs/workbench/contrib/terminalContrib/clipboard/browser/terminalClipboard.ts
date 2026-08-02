@@ -5,6 +5,7 @@
 
 import { isString } from '../../../../../base/common/types.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { IDialogService } from '../../../../../platform/dialogs/common/dialogs.js';
 import { ServicesAccessor } from '../../../../../platform/instantiation/common/instantiation.js';
@@ -63,7 +64,7 @@ export async function shouldPasteTerminalText(accessor: ServicesAccessor, text: 
 	const displayItemsCount = 3;
 	const maxPreviewLineLength = 30;
 
-	let detail = localize('preview', "Preview:");
+	let detail = branding.isAnagu ? localize('anagu.preview','Pré-visualização:') : localize('preview', 'Preview:');
 	for (let i = 0; i < Math.min(textForLines.length, displayItemsCount); i++) {
 		const line = textForLines[i];
 		const cleanedLine = line.length > maxPreviewLineLength ? `${line.slice(0, maxPreviewLineLength)}…` : line;
@@ -75,22 +76,22 @@ export async function shouldPasteTerminalText(accessor: ServicesAccessor, text: 
 	}
 
 	const { result, checkboxChecked } = await dialogService.prompt<{ confirmed: boolean; singleLine: boolean }>({
-		message: localize('confirmMoveTrashMessageFilesAndDirectories', "Are you sure you want to paste {0} lines of text into the terminal?", textForLines.length),
+		message: branding.isAnagu ? localize('anagu.confirmPaste','Tem certeza de que deseja colar {0} linhas de texto no terminal?', textForLines.length) : localize('confirmMoveTrashMessageFilesAndDirectories', "Are you sure you want to paste {0} lines of text into the terminal?", textForLines.length),
 		detail,
 		type: 'warning',
 		buttons: [
 			{
-				label: localize({ key: 'multiLinePasteButton', comment: ['&& denotes a mnemonic'] }, "&&Paste"),
+				label: branding.isAnagu ? localize({ key: 'anagu.multiLinePasteButton', comment: ['&& indica um mnemônico'] }, '&&Colar') : localize({ key: 'multiLinePasteButton', comment: ['&& denotes a mnemonic'] }, '&&Paste'),
 				run: () => ({ confirmed: true, singleLine: false })
 			},
 			{
-				label: localize({ key: 'multiLinePasteButton.oneLine', comment: ['&& denotes a mnemonic'] }, "Paste as &&one line"),
+				label: branding.isAnagu ? localize({ key: 'anagu.multiLinePasteButton.oneLine', comment: ['&& indica um mnemônico'] }, 'Colar em &&uma linha') : localize({ key: 'multiLinePasteButton.oneLine', comment: ['&& denotes a mnemonic'] }, 'Paste as &&one line'),
 				run: () => ({ confirmed: true, singleLine: true })
 			}
 		],
 		cancelButton: true,
 		checkbox: {
-			label: localize('doNotAskAgain', "Do not ask me again")
+			label: branding.isAnagu ? localize('anagu.doNotAskAgain','Não perguntar novamente') : localize('doNotAskAgain', 'Do not ask me again')
 		}
 	});
 

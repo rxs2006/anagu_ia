@@ -8,6 +8,7 @@ import type { CancellationToken } from '../../../../../../../base/common/cancell
 import { MarkdownString } from '../../../../../../../base/common/htmlContent.js';
 import { Disposable, DisposableStore } from '../../../../../../../base/common/lifecycle.js';
 import { localize } from '../../../../../../../nls.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../../../platform/configuration/common/configuration.js';
 import { IInstantiationService } from '../../../../../../../platform/instantiation/common/instantiation.js';
 import { ITelemetryService } from '../../../../../../../platform/telemetry/common/telemetry.js';
@@ -23,7 +24,7 @@ export const GetTaskOutputToolData: IToolData = {
 	id: TerminalToolId.GetTaskOutput,
 	toolReferenceName: 'getTaskOutput',
 	legacyToolReferenceFullNames: ['runTasks/getTaskOutput'],
-	displayName: localize('getTaskOutputTool.displayName', 'Get Task Output'),
+	displayName: branding.isAnagu ? localize('anagu.getTaskOutputTool.displayName', 'Obter Saída da Tarefa') : localize('getTaskOutputTool.displayName', 'Get Task Output'),
 	modelDescription: 'Get the output of a task',
 	source: ToolDataSource.Internal,
 	inputSchema: {
@@ -66,17 +67,17 @@ export class GetTaskOutputTool extends Disposable implements IToolImpl {
 		const taskDefinition = getTaskDefinition(args.id);
 		const task = await getTaskForTool(args.id, taskDefinition, args.workspaceFolder, this._configurationService, this._tasksService, true);
 		if (!task) {
-			return { invocationMessage: new MarkdownString(localize('copilotChat.taskNotFound', 'Task not found: \`{0}\`', args.id)) };
+			return { invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.taskNotFound', 'Tarefa não encontrada: \`{0}\`', args.id) : localize('copilotChat.taskNotFound', 'Task not found: \`{0}\`', args.id)) };
 		}
 		const taskLabel = task._label;
 		const activeTasks = await this._tasksService.getActiveTasks();
 		if (activeTasks.includes(task)) {
-			return { invocationMessage: new MarkdownString(localize('copilotChat.taskAlreadyRunning', 'The task \`{0}\` is already running.', taskLabel)) };
+			return { invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.taskAlreadyRunning', 'A tarefa \`{0}\` já está em execução.', taskLabel) : localize('copilotChat.taskAlreadyRunning', 'The task \`{0}\` is already running.', taskLabel)) };
 		}
 
 		return {
-			invocationMessage: new MarkdownString(localize('copilotChat.checkingTerminalOutput', 'Checking output for task \`{0}\`', taskLabel)),
-			pastTenseMessage: new MarkdownString(localize('copilotChat.checkedTerminalOutput', 'Checked output for task \`{0}\`', taskLabel)),
+			invocationMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.checkingTerminalOutput', 'Verificando a saída da tarefa \`{0}\`', taskLabel) : localize('copilotChat.checkingTerminalOutput', 'Checking output for task \`{0}\`', taskLabel)),
+			pastTenseMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.checkedTerminalOutput', 'Saída da tarefa \`{0}\` verificada', taskLabel) : localize('copilotChat.checkedTerminalOutput', 'Checked output for task \`{0}\`', taskLabel)),
 		};
 	}
 
@@ -85,7 +86,7 @@ export class GetTaskOutputTool extends Disposable implements IToolImpl {
 		const taskDefinition = getTaskDefinition(args.id);
 		const task = await getTaskForTool(args.id, taskDefinition, args.workspaceFolder, this._configurationService, this._tasksService, true);
 		if (!task) {
-			return { content: [{ kind: 'text', value: `Task not found: ${args.id}` }], toolResultMessage: new MarkdownString(localize('copilotChat.taskNotFound', 'Task not found: \`{0}\`', args.id)) };
+			return { content: [{ kind: 'text', value: `Task not found: ${args.id}` }], toolResultMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.taskNotFound', 'Tarefa não encontrada: \`{0}\`', args.id) : localize('copilotChat.taskNotFound', 'Task not found: \`{0}\`', args.id)) };
 		}
 
 		const dependencyTasks = await resolveDependencyTasks(task, args.workspaceFolder, this._configurationService, this._tasksService);
@@ -93,7 +94,7 @@ export class GetTaskOutputTool extends Disposable implements IToolImpl {
 		const taskLabel = task._label;
 		const terminals = resources?.map(resource => this._terminalService.instances.find(t => t.resource.path === resource?.path && t.resource.scheme === resource.scheme)).filter(t => !!t);
 		if (!terminals || terminals.length === 0) {
-			return { content: [{ kind: 'text', value: `Terminal not found for task ${taskLabel}` }], toolResultMessage: new MarkdownString(localize('copilotChat.terminalNotFound', 'Terminal not found for task \`{0}\`', taskLabel)) };
+			return { content: [{ kind: 'text', value: `Terminal not found for task ${taskLabel}` }], toolResultMessage: new MarkdownString(branding.isAnagu ? localize('anagu.copilotChat.terminalNotFound', 'Terminal não encontrado para a tarefa \`{0}\`', taskLabel) : localize('copilotChat.terminalNotFound', 'Terminal not found for task \`{0}\`', taskLabel)) };
 		}
 		const startMarkersByTerminalInstanceId = task.configurationProperties.isBackground
 			? new Map<number, IXtermMarker | undefined>()

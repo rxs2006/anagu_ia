@@ -7,6 +7,7 @@ import { MarkdownString, type IMarkdownString } from '../../../../../../../../ba
 import { visit, type JSONVisitor } from '../../../../../../../../base/common/json.js';
 import { Disposable } from '../../../../../../../../base/common/lifecycle.js';
 import { URI } from '../../../../../../../../base/common/uri.js';
+import { branding } from '../../../../../../../../anagu/common/branding.js';
 import { IUriIdentityService } from '../../../../../../../../platform/uriIdentity/common/uriIdentity.js';
 import { localize } from '../../../../../../../../nls.js';
 import { IConfigurationService } from '../../../../../../../../platform/configuration/common/configuration.js';
@@ -118,7 +119,7 @@ export class NpmScriptAutoApprover extends Disposable {
 			isAutoApproved: true,
 			scriptName,
 			autoApproveInfo: new MarkdownString(
-				localize('autoApprove.npmScript', 'Auto approved as {0} is defined in package.json', `\`${scriptName}\``)
+				branding.isAnagu ? localize('anagu.autoApprove.npmScript', 'Aprovado automaticamente porque {0} está definido no package.json', `\`${scriptName}\``) : localize('autoApprove.npmScript', 'Auto approved as {0} is defined in package.json', `\`${scriptName}\``)
 			),
 		};
 	}

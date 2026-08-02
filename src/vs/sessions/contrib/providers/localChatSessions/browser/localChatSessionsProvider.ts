@@ -33,20 +33,23 @@ import { ILanguageModelToolsService } from '../../../../../workbench/contrib/cha
 import { createChangesets } from '../../copilotChatSessions/browser/copilotChatSessionsChangesets.js';
 import { IMarkdownString } from '../../../../../base/common/htmlContent.js';
 import { CancellationToken } from '../../../../../base/common/cancellation.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 
 /** Local session type — in-process VS Code chat, no background agent or worktree. */
 export const LocalSessionType: ISessionType = {
 	id: 'local',
-	label: localize('localSession', "Local"),
+	label: branding.isAnagu
+		? localize('anagu.sessions.agent.type', 'Agente Anagu')
+		: localize('localSession', "Local"),
 	icon: Codicon.vm,
 };
 
 /** Setting key controlling whether Local VS Code chat sessions are available in the Agents app. */
 export const LOCAL_SESSION_ENABLED_SETTING = 'sessions.chat.localAgent.enabled';
 
-export const LOCAL_PROVIDER_ID = 'local-chat';
-const STORAGE_KEY_SESSIONS = 'sessions.localChat.sessions';
-const STORAGE_KEY_MIGRATED = 'sessions.localChat.migrated';
+export const LOCAL_PROVIDER_ID = branding.isAnagu ? 'anagu' : 'local-chat';
+const STORAGE_KEY_SESSIONS = branding.isAnagu ? 'anagu.sessions' : 'sessions.localChat.sessions';
+const STORAGE_KEY_MIGRATED = branding.isAnagu ? 'anagu.sessions.migrated' : 'sessions.localChat.migrated';
 
 interface IStoredLocalSession {
 	readonly uri: UriComponents;
@@ -410,7 +413,9 @@ class LocalSession extends Disposable {
 export class LocalChatSessionsProvider extends Disposable implements ISessionsProvider {
 
 	readonly id = LOCAL_PROVIDER_ID;
-	readonly label = localize('localChatSessionsProvider', "Copilot Chat");
+	readonly label = branding.isAnagu
+		? localize('anagu.sessions.agent.provider', 'Agente Anagu')
+		: localize('localChatSessionsProvider', "Copilot Chat");
 	readonly icon = Codicon.vm;
 	readonly order = 0;
 	readonly browseActions: readonly [] = [];
@@ -456,11 +461,15 @@ export class LocalChatSessionsProvider extends Disposable implements ISessionsPr
 			}
 		}));
 
-		// One-time migration: import existing local chat history into our storage
-		this._migrateFromHistory().finally(() => {
-			// Load persisted local sessions on initialization
+		if (branding.isAnagu) {
 			this._loadPersistedSessions();
-		});
+		} else {
+			// One-time migration: import existing local chat history into our storage
+			this._migrateFromHistory().finally(() => {
+				// Load persisted local sessions on initialization
+				this._loadPersistedSessions();
+			});
+		}
 	}
 
 	/**

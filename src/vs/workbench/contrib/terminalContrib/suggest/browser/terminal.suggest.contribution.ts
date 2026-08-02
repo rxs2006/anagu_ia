@@ -11,6 +11,7 @@ import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { DisposableStore, MutableDisposable, toDisposable, Disposable, DisposableMap } from '../../../../../base/common/lifecycle.js';
 import { isWindows } from '../../../../../base/common/platform.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IConfigurationService } from '../../../../../platform/configuration/common/configuration.js';
 import { ContextKeyExpr, IContextKey, IContextKeyService } from '../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
@@ -399,7 +400,7 @@ registerTerminalAction({
 
 registerTerminalAction({
 	id: TerminalSuggestCommandId.LearnMore,
-	title: localize2('workbench.action.terminal.learnMore', 'Learn More'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.learnMore','Saiba Mais') : localize2('workbench.action.terminal.learnMore', 'Learn More'),
 	f1: false,
 	precondition: ContextKeyExpr.and(ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated), TerminalContextKeys.focus, TerminalContextKeys.isOpen, TerminalContextKeys.suggestWidgetVisible),
 	icon: Codicon.question,
@@ -415,7 +416,7 @@ registerTerminalAction({
 
 registerTerminalAction({
 	id: TerminalSuggestCommandId.ConfigureSettings,
-	title: localize2('workbench.action.terminal.configureSuggestSettings', 'Configure'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.configureSuggestSettings','Configurar') : localize2('workbench.action.terminal.configureSuggestSettings', 'Configure'),
 	f1: false,
 	precondition: ContextKeyExpr.and(ContextKeyExpr.or(TerminalContextKeys.processSupported, TerminalContextKeys.terminalHasBeenCreated), TerminalContextKeys.focus, TerminalContextKeys.isOpen, TerminalContextKeys.suggestWidgetVisible),
 	icon: Codicon.gear,
@@ -429,7 +430,7 @@ registerTerminalAction({
 
 registerActiveInstanceAction({
 	id: TerminalSuggestCommandId.TriggerSuggest,
-	title: localize2('workbench.action.terminal.triggerSuggest', 'Trigger Suggest'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.triggerSuggest','Acionar Sugestões') : localize2('workbench.action.terminal.triggerSuggest', 'Trigger Suggest'),
 	f1: false,
 	keybinding: {
 		primary: KeyMod.CtrlCmd | KeyCode.Space,

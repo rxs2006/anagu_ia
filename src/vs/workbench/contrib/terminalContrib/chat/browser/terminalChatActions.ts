@@ -8,6 +8,7 @@ import { DisposableStore } from '../../../../../base/common/lifecycle.js';
 import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { localize, localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { Action2, MenuId, MenuRegistry, registerAction2 } from '../../../../../platform/actions/common/actions.js';
 import { ContextKeyExpr } from '../../../../../platform/contextkey/common/contextkey.js';
 import { KeybindingsRegistry, KeybindingWeight } from '../../../../../platform/keybinding/common/keybindingsRegistry.js';
@@ -37,7 +38,7 @@ import { AbstractInlineChatAction } from '../../../inlineChat/browser/inlineChat
 
 registerActiveXtermAction({
 	id: TerminalChatCommandId.Start,
-	title: localize2('startChat', 'Open Inline Chat'),
+	title: branding.isAnagu ? localize2('anagu.startChat','Abrir Chat Integrado') : localize2('startChat', 'Open Inline Chat'),
 	category: localize2('terminalCategory', "Terminal"),
 	keybinding: {
 		primary: KeyMod.CtrlCmd | KeyCode.KeyI,
@@ -87,7 +88,7 @@ registerActiveXtermAction({
 
 registerActiveXtermAction({
 	id: TerminalChatCommandId.Close,
-	title: localize2('closeChat', 'Close'),
+	title: branding.isAnagu ? localize2('anagu.closeChat','Fechar') : localize2('closeChat', 'Close'),
 	category: AbstractInlineChatAction.category,
 	keybinding: {
 		primary: KeyCode.Escape,
@@ -119,7 +120,7 @@ registerActiveXtermAction({
 
 registerActiveXtermAction({
 	id: TerminalChatCommandId.RunCommand,
-	title: localize2('runCommand', 'Run Chat Command'),
+	title: branding.isAnagu ? localize2('anagu.runCommand','Executar Comando do Chat') : localize2('runCommand', 'Run Chat Command'),
 	shortTitle: localize2('run', 'Run'),
 	category: AbstractInlineChatAction.category,
 	precondition: ContextKeyExpr.and(
@@ -184,7 +185,7 @@ registerActiveXtermAction({
 
 registerActiveXtermAction({
 	id: TerminalChatCommandId.InsertCommand,
-	title: localize2('insertCommand', 'Insert Chat Command'),
+	title: branding.isAnagu ? localize2('anagu.insertCommand','Inserir Comando do Chat') : localize2('insertCommand', 'Insert Chat Command'),
 	shortTitle: localize2('insert', 'Insert'),
 	category: AbstractInlineChatAction.category,
 	icon: Codicon.insert,
@@ -294,7 +295,7 @@ registerActiveXtermAction({
 
 registerActiveXtermAction({
 	id: TerminalChatCommandId.ViewInChat,
-	title: localize2('viewInChat', 'View in Chat'),
+	title: branding.isAnagu ? localize2('anagu.viewInChat','Ver no Chat') : localize2('viewInChat', 'View in Chat'),
 	category: AbstractInlineChatAction.category,
 	precondition: ContextKeyExpr.and(
 		ChatContextKeys.enabled,

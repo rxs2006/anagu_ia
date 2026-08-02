@@ -21,6 +21,11 @@ export interface ILocalizeCall {
 	value: string;
 }
 
+export interface IGeneratedLocalizeCalls {
+	readonly localize: ILocalizeCall[];
+	readonly localize2: ILocalizeCall[];
+}
+
 // ============================================================================
 // AST Collection
 // ============================================================================
@@ -104,6 +109,70 @@ export class SingleFileServiceHost implements ts.LanguageServiceHost {
 // ============================================================================
 // Analysis
 // ============================================================================
+
+/**
+ * Analyzes generated JavaScript where imports and calls no longer require
+ * language-service based reference resolution.
+ */
+export function analyzeGeneratedLocalizeCalls(contents: string): IGeneratedLocalizeCalls {
+	const sourceFile = ts.createSourceFile('file.js', contents, ts.ScriptTarget.Latest, true, ts.ScriptKind.JS);
+	const directImports = new Map<string, 'localize' | 'localize2'>();
+	const namespaceImports = new Set<string>();
+
+	for (const statement of sourceFile.statements) {
+		if (!ts.isImportDeclaration(statement) || !ts.isStringLiteral(statement.moduleSpecifier) || !/\/nls(?:\.js)?$/.test(statement.moduleSpecifier.text)) {
+			continue;
+		}
+
+		const bindings = statement.importClause?.namedBindings;
+		if (bindings && ts.isNamespaceImport(bindings)) {
+			namespaceImports.add(bindings.name.text);
+		} else if (bindings && ts.isNamedImports(bindings)) {
+			for (const element of bindings.elements) {
+				const importedName = element.propertyName?.text ?? element.name.text;
+				if (importedName === 'localize' || importedName === 'localize2') {
+					directImports.set(element.name.text, importedName);
+				}
+			}
+		}
+	}
+
+	const result: { localize: ILocalizeCall[]; localize2: ILocalizeCall[] } = { localize: [], localize2: [] };
+	const visit = (node: ts.Node): void => {
+		if (ts.isCallExpression(node) && node.arguments.length > 1) {
+			let functionName: 'localize' | 'localize2' | undefined;
+			if (ts.isIdentifier(node.expression)) {
+				functionName = directImports.get(node.expression.text);
+			} else if (ts.isPropertyAccessExpression(node.expression) && ts.isIdentifier(node.expression.expression) && namespaceImports.has(node.expression.expression.text)) {
+				const name = node.expression.name.text;
+				if (name === 'localize' || name === 'localize2') {
+					functionName = name;
+				}
+			}
+
+			if (functionName) {
+				const [key, value] = node.arguments;
+				result[functionName].push({
+					keySpan: {
+						start: ts.getLineAndCharacterOfPosition(sourceFile, key.getStart()),
+						end: ts.getLineAndCharacterOfPosition(sourceFile, key.getEnd())
+					},
+					key: key.getText(),
+					valueSpan: {
+						start: ts.getLineAndCharacterOfPosition(sourceFile, value.getStart()),
+						end: ts.getLineAndCharacterOfPosition(sourceFile, value.getEnd())
+					},
+					value: value.getText()
+				});
+			}
+		}
+
+		ts.forEachChild(node, visit);
+	};
+	visit(sourceFile);
+
+	return result;
+}
 
 /**
  * Analyzes TypeScript source code to find localize() or localize2() calls.

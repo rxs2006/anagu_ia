@@ -7,6 +7,7 @@ import { Disposable, type IDisposable } from '../../../../../base/common/lifecyc
 import { basename } from '../../../../../base/common/path.js';
 import { isWindows } from '../../../../../base/common/platform.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { IExtensionManagementService } from '../../../../../platform/extensionManagement/common/extensionManagement.js';
 import { IInstantiationService } from '../../../../../platform/instantiation/common/instantiation.js';
 import { INotificationService, NeverShowAgainScope, NotificationPriority, Severity } from '../../../../../platform/notification/common/notification.js';
@@ -56,10 +57,10 @@ export class TerminalWslRecommendationContribution extends Disposable implements
 
 			notificationService.prompt(
 				Severity.Info,
-				localize('useWslExtension.title', "The '{0}' extension is recommended for opening a terminal in WSL.", exeBasedExtensionTips.wsl.friendlyName),
+				branding.isAnagu ? localize('anagu.useWslExtension.title', "A extensão '{0}' é recomendada para abrir um terminal no WSL.", exeBasedExtensionTips.wsl.friendlyName) : localize('useWslExtension.title', "The '{0}' extension is recommended for opening a terminal in WSL.", exeBasedExtensionTips.wsl.friendlyName),
 				[
 					{
-						label: localize('install', 'Install'),
+						label: branding.isAnagu ? localize('anagu.install','Instalar') : localize('install','Install'),
 						run: () => {
 							instantiationService.createInstance(InstallRecommendedExtensionAction, extId).run();
 						}

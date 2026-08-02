@@ -8,6 +8,7 @@ import { Event } from '../../../../../base/common/event.js';
 import { KeyCode, KeyMod } from '../../../../../base/common/keyCodes.js';
 import { DisposableStore } from '../../../../../base/common/lifecycle.js';
 import { localize2 } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { AccessibleViewProviderId } from '../../../../../platform/accessibility/browser/accessibleView.js';
 import { ContextKeyExpr } from '../../../../../platform/contextkey/common/contextkey.js';
 import { InstantiationType, registerSingleton } from '../../../../../platform/instantiation/common/extensions.js';
@@ -116,7 +117,7 @@ const category = terminalStrings.actionCategory;
 
 registerActiveInstanceAction({
 	id: TerminalLinksCommandId.OpenDetectedLink,
-	title: localize2('workbench.action.terminal.openDetectedLink', 'Open Detected Link...'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.openDetectedLink','Abrir Link Detectado...') : localize2('workbench.action.terminal.openDetectedLink', 'Open Detected Link...'),
 	f1: true,
 	category,
 	precondition: TerminalContextKeys.terminalHasBeenCreated,
@@ -134,7 +135,7 @@ registerActiveInstanceAction({
 });
 registerActiveInstanceAction({
 	id: TerminalLinksCommandId.OpenWebLink,
-	title: localize2('workbench.action.terminal.openLastUrlLink', 'Open Last URL Link'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.openLastUrlLink','Abrir Último Link URL') : localize2('workbench.action.terminal.openLastUrlLink', 'Open Last URL Link'),
 	metadata: {
 		description: localize2('workbench.action.terminal.openLastUrlLink.description', 'Opens the last detected URL/URI link in the terminal')
 	},
@@ -145,7 +146,7 @@ registerActiveInstanceAction({
 });
 registerActiveInstanceAction({
 	id: TerminalLinksCommandId.OpenFileLink,
-	title: localize2('workbench.action.terminal.openLastLocalFileLink', 'Open Last Local File Link'),
+	title: branding.isAnagu ? localize2('anagu.workbench.action.terminal.openLastLocalFileLink','Abrir Último Arquivo Local') : localize2('workbench.action.terminal.openLastLocalFileLink', 'Open Last Local File Link'),
 	f1: true,
 	category,
 	precondition: TerminalContextKeys.terminalHasBeenCreated,

@@ -6,7 +6,9 @@ import { EventEmitter } from 'events';
 EventEmitter.defaultMaxListeners = 100;
 
 import glob from 'glob';
+import fs from 'node:fs';
 import { createRequire } from 'node:module';
+import path from 'node:path';
 import { monacoTypecheckTask /* , monacoTypecheckWatchTask */ } from './gulpfile.editor.ts';
 import { compileExtensionMediaTask, compileExtensionsTask, watchExtensionsTask } from './gulpfile.extensions.ts';
 import * as compilation from './lib/compilation.ts';
@@ -18,6 +20,8 @@ import { runEsbuildTranspile } from './lib/esbuild.ts';
 task.task(compilation.compileExtensionPointNamesTask);
 
 const require = createRequire(import.meta.url);
+const product = JSON.parse(fs.readFileSync(path.join(import.meta.dirname, '../product.json'), 'utf8'));
+const developmentNls = Boolean(product.defaultLocale && product.defaultLanguagePack);
 
 // API proposal names
 task.task(compilation.compileApiProposalNamesTask);
@@ -34,7 +38,7 @@ const transpileClientTask = task.define('transpile-client', task.series(util.rim
 task.task(transpileClientTask);
 
 // Fast compile for development time
-const compileClientTask = task.define('compile-client', task.series(util.rimraf('out'), compilation.copyCodiconsTask, compilation.compileApiProposalNamesTask, compilation.compileExtensionPointNamesTask, compilation.compileTask('src', 'out', false)));
+const compileClientTask = task.define('compile-client', task.series(util.rimraf('out'), compilation.copyCodiconsTask, compilation.compileApiProposalNamesTask, compilation.compileExtensionPointNamesTask, compilation.compileTask('src', 'out', false, { developmentNls, preserveEnglish: developmentNls })));
 task.task(compileClientTask);
 
 const watchClientTask = task.define('watch-client', task.parallel(compilation.watchTypeCheckTask('src'), compilation.watchApiProposalNamesTask, compilation.watchExtensionPointNamesTask, compilation.watchCodiconsTask));

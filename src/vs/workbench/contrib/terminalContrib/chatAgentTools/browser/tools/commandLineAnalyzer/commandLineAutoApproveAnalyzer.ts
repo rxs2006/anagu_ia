@@ -7,6 +7,7 @@ import { asArray } from '../../../../../../../base/common/arrays.js';
 import { createCommandUri, MarkdownString, type IMarkdownString } from '../../../../../../../base/common/htmlContent.js';
 import { Disposable } from '../../../../../../../base/common/lifecycle.js';
 import type { SingleOrMany } from '../../../../../../../base/common/types.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { localize } from '../../../../../../../nls.js';
 import { ConfigurationTarget, IConfigurationService } from '../../../../../../../platform/configuration/common/configuration.js';
 import { IInstantiationService } from '../../../../../../../platform/instantiation/common/instantiation.js';
@@ -64,7 +65,7 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 				isAutoApproved: true,
 				isAutoApproveAllowed: true,
 				disclaimers: [],
-				autoApproveInfo: new MarkdownString(`${localize('autoApprove.session', 'Auto approved for this session')} ([${localize('autoApprove.session.disable', 'Disable')}](${disableUri.toString()}))`, mdTrustSettings),
+				autoApproveInfo: new MarkdownString(`${branding.isAnagu ? localize('anagu.autoApprove.session', 'Aprovado automaticamente nesta sessão') : localize('autoApprove.session', 'Auto approved for this session')} ([${branding.isAnagu ? localize('anagu.autoApprove.session.disable', 'Desativar') : localize('autoApprove.session.disable', 'Disable')}](${disableUri.toString()}))`, mdTrustSettings),
 			};
 		}
 
@@ -190,7 +191,7 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 			subCommandsLowerFirstWordOnly.some(command => promptInjectionWarningCommandsLower.includes(command)) ||
 			(isPowerShell(options.shell, options.os) && subCommandsLowerFirstWordOnly.some(command => promptInjectionWarningCommandsLowerPwshOnly.includes(command)))
 		)) {
-			disclaimers.push(localize('runInTerminal.promptInjectionDisclaimer', 'Web content may contain malicious code or attempt prompt injection attacks.'));
+			disclaimers.push(branding.isAnagu ? localize('anagu.runInTerminal.promptInjectionDisclaimer', 'O conteúdo da Web pode conter código mal-intencionado ou tentar ataques de injeção de prompt.') : localize('runInTerminal.promptInjectionDisclaimer', 'Web content may contain malicious code or attempt prompt injection attacks.'));
 		}
 
 		// Add denial reason to disclaimers when auto-approve is enabled but command was denied by a rule
@@ -237,10 +238,10 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 					// Session rules cannot be actioned currently so no link
 					const escapedSourceText = e.rule.sourceText.replaceAll('$', '\\$');
 					if (e.rule.sourceTarget === 'session') {
-						return localize('autoApproveRule.sessionIndicator', '{0} (session)', `\`${escapedSourceText}\``);
+						return branding.isAnagu ? localize('anagu.autoApproveRule.sessionIndicator', '{0} (sessão)', `\`${escapedSourceText}\``) : localize('autoApproveRule.sessionIndicator', '{0} (session)', `\`${escapedSourceText}\``);
 					}
 					const settingsUri = createCommandUri(TerminalChatCommandId.OpenTerminalSettingsLink, e.rule.sourceTarget);
-					const tooltip = localize('ruleTooltip', 'View rule in settings');
+					const tooltip = branding.isAnagu ? localize('anagu.ruleTooltip', 'Exibir regra nas configurações') : localize('ruleTooltip', 'View rule in settings');
 					let label = escapedSourceText;
 					switch (e.rule?.sourceTarget) {
 						case ConfigurationTarget.DEFAULT:
@@ -272,14 +273,16 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 		const isGlobalAutoApproved = config?.value ?? config.defaultValue;
 		if (isGlobalAutoApproved) {
 			const settingsUri = createCommandUri(TerminalChatCommandId.OpenTerminalSettingsLink, 'global');
-			return new MarkdownString(`${localize('autoApprove.global', 'Auto approved by setting {0}', `[\`${ChatConfiguration.GlobalAutoApprove}\`](${settingsUri.toString()} "${localize('ruleTooltip.global', 'View settings')}")`)}`, mdTrustSettings);
+			return new MarkdownString(`${branding.isAnagu
+				? localize('anagu.autoApprove.global', 'Aprovado automaticamente pela configuração {0}', `[\`${ChatConfiguration.GlobalAutoApprove}\`](${settingsUri.toString()} "${localize('anagu.ruleTooltip.global', 'Exibir configurações')}")`)
+				: localize('autoApprove.global', 'Auto approved by setting {0}', `[\`${ChatConfiguration.GlobalAutoApprove}\`](${settingsUri.toString()} "${localize('ruleTooltip.global', 'View settings')}")`)}`, mdTrustSettings);
 		}
 
 		if (isAutoApproved) {
 			switch (autoApproveReason) {
 				case 'commandLine': {
 					if (isAutoApproveRule(commandLineResult.rule)) {
-						return new MarkdownString(localize('autoApprove.rule', 'Auto approved by rule {0}', formatRuleLinks(commandLineResult)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApprove.rule', 'Aprovado automaticamente pela regra {0}', formatRuleLinks(commandLineResult)) : localize('autoApprove.rule', 'Auto approved by rule {0}', formatRuleLinks(commandLineResult)), mdTrustSettings);
 					}
 					break;
 				}
@@ -291,9 +294,9 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 					}
 					const uniqueRules = dedupeRules(subCommandResults);
 					if (uniqueRules.length === 1) {
-						return new MarkdownString(localize('autoApprove.rule', 'Auto approved by rule {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApprove.rule', 'Aprovado automaticamente pela regra {0}', formatRuleLinks(uniqueRules)) : localize('autoApprove.rule', 'Auto approved by rule {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
 					} else if (uniqueRules.length > 1) {
-						return new MarkdownString(localize('autoApprove.rules', 'Auto approved by rules {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApprove.rules', 'Aprovado automaticamente pelas regras {0}', formatRuleLinks(uniqueRules)) : localize('autoApprove.rules', 'Auto approved by rules {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
 					}
 					break;
 				}
@@ -302,16 +305,16 @@ export class CommandLineAutoApproveAnalyzer extends Disposable implements IComma
 			switch (autoApproveReason) {
 				case 'commandLine': {
 					if (commandLineResult.rule) {
-						return new MarkdownString(localize('autoApproveDenied.rule', 'Auto approval denied by rule {0}', formatRuleLinks(commandLineResult)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApproveDenied.rule', 'Aprovação automática negada pela regra {0}', formatRuleLinks(commandLineResult)) : localize('autoApproveDenied.rule', 'Auto approval denied by rule {0}', formatRuleLinks(commandLineResult)), mdTrustSettings);
 					}
 					break;
 				}
 				case 'subCommand': {
 					const uniqueRules = dedupeRules(subCommandResults.filter(e => e.result === 'denied'));
 					if (uniqueRules.length === 1) {
-						return new MarkdownString(localize('autoApproveDenied.rule', 'Auto approval denied by rule {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApproveDenied.rule', 'Aprovação automática negada pela regra {0}', formatRuleLinks(uniqueRules)) : localize('autoApproveDenied.rule', 'Auto approval denied by rule {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
 					} else if (uniqueRules.length > 1) {
-						return new MarkdownString(localize('autoApproveDenied.rules', 'Auto approval denied by rules {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
+						return new MarkdownString(branding.isAnagu ? localize('anagu.autoApproveDenied.rules', 'Aprovação automática negada pelas regras {0}', formatRuleLinks(uniqueRules)) : localize('autoApproveDenied.rules', 'Auto approval denied by rules {0}', formatRuleLinks(uniqueRules)), mdTrustSettings);
 					}
 					break;
 				}

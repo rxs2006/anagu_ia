@@ -10,9 +10,12 @@ import { CloudSandboxAgentHostService } from './cloudSandboxAgentHostService.js'
 import { CloudSandboxAgentHostContribution } from './cloudSandboxAgentHostContribution.js';
 import { CloudSandboxCredentialsService } from './cloudSandboxCredentialsService.js';
 import { CloudSandboxTelemetryService, ICloudSandboxTelemetryService } from './cloudSandboxTelemetry.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 
 registerSingleton(ICloudSandboxTelemetryService, CloudSandboxTelemetryService, InstantiationType.Delayed);
 registerSingleton(ICloudSandboxCredentialsService, CloudSandboxCredentialsService, InstantiationType.Delayed);
 registerSingleton(ICloudSandboxAgentHostService, CloudSandboxAgentHostService, InstantiationType.Delayed);
 
-registerWorkbenchContribution2(CloudSandboxAgentHostContribution.ID, CloudSandboxAgentHostContribution, WorkbenchPhase.AfterRestored);
+if (!branding.isAnagu) {
+	registerWorkbenchContribution2(CloudSandboxAgentHostContribution.ID, CloudSandboxAgentHostContribution, WorkbenchPhase.AfterRestored);
+}

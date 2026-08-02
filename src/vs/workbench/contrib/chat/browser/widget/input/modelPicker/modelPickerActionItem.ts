@@ -14,6 +14,7 @@ import { Event } from '../../../../../../../base/common/event.js';
 import { MutableDisposable } from '../../../../../../../base/common/lifecycle.js';
 import { autorun, IObservable } from '../../../../../../../base/common/observable.js';
 import { localize } from '../../../../../../../nls.js';
+import { branding } from '../../../../../../../anagu/common/branding.js';
 import { IContextKeyService } from '../../../../../../../platform/contextkey/common/contextkey.js';
 import { IInstantiationService } from '../../../../../../../platform/instantiation/common/instantiation.js';
 import { IKeybindingService } from '../../../../../../../platform/keybinding/common/keybinding.js';
@@ -178,7 +179,9 @@ export class ModelPickerActionItem extends BaseActionViewItem {
 	private _getHoverContents(): IManagedHoverContent {
 		// Keep the hover prefix in sync with the picker's visible "Models" label
 		// (the same localization key) so the hover doesn't read "Pick Model • …".
-		let label = localize('chat.modelPicker.modelsLabel', "Models");
+		let label = branding.isAnagu
+			? localize('anagu.chat.modelPicker.modelsLabel', "Modelos")
+			: localize('chat.modelPicker.modelsLabel', "Models");
 		const keybindingLabel = this.keybindingService.lookupKeybinding(this._action.id, this._contextKeyService)?.getLabel();
 		if (keybindingLabel) {
 			label += ` (${keybindingLabel})`;

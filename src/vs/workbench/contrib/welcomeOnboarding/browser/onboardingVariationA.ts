@@ -48,6 +48,8 @@ import {
 	parseGheInstanceInput,
 } from '../common/onboardingTypes.js';
 import { IOnboardingService } from '../common/onboardingService.js';
+import { branding } from '../../../../anagu/common/branding.js';
+import { ANAGU_ENGINE_CONFIGURATION, type AnaguEngineMode } from '../../anaguWelcome/common/anaguWelcomeConstants.js';
 
 type OnboardingStepViewClassification = {
 	owner: 'cwebster-99';
@@ -130,6 +132,7 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 	private _detectedEditorIds: Set<string> | undefined;
 	private _userSignedIn = false;
 	private selectedAiMode: AiCollaborationMode = AiCollaborationMode.Balanced;
+	private selectedAnaguEngineMode: AnaguEngineMode = 'local';
 	private enterpriseSignInUiState: EnterpriseSignInUiState = 'options';
 	private enterpriseInstanceValue = '';
 	private enterpriseSignInWatch: StopWatch | undefined;
@@ -158,6 +161,11 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 			this.selectedThemeId = matchingTheme.id;
 		}
 
+		const configuredAnaguEngineMode = this.configurationService.getValue<string>(ANAGU_ENGINE_CONFIGURATION.mode);
+		if (configuredAnaguEngineMode === 'local' || configuredAnaguEngineMode === 'remote') {
+			this.selectedAnaguEngineMode = configuredAnaguEngineMode;
+		}
+
 		// Start detecting installed editors early so results are ready by the Personalize step
 		this._detectInstalledEditors().then(ids => { this._detectedEditorIds = ids; });
 	}
@@ -180,7 +188,9 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		this.overlay = append(container, $('.onboarding-a-overlay'));
 		this.overlay.setAttribute('role', 'dialog');
 		this.overlay.setAttribute('aria-modal', 'true');
-		this.overlay.setAttribute('aria-label', localize('onboarding.a.aria', "Welcome to Visual Studio Code"));
+		this.overlay.setAttribute('aria-label', branding.isAnagu
+			? localize('anagu.onboarding.aria', 'Bem-vindo ao Anagu IA')
+			: localize('onboarding.a.aria', "Welcome to Visual Studio Code"));
 
 		// Card
 		this.card = append(this.overlay, $('.onboarding-a-card'));
@@ -243,7 +253,7 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 				this._logAction('complete');
 				this._dismiss('complete');
 			} else if (this.currentStepIndex === 0) {
-				this._logAction('continueWithoutSignIn');
+				this._logAction(branding.isAnagu ? 'continueWithAnaguEngine' : 'continueWithoutSignIn', undefined, branding.isAnagu ? this.selectedAnaguEngineMode : undefined);
 				this._nextStep();
 			} else {
 				this._logAction('next');
@@ -425,7 +435,10 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		}
 		if (this.nextButton) {
 			if (this.currentStepIndex === 0) {
-				if (this._userSignedIn) {
+				if (branding.isAnagu) {
+					this.nextButton.className = 'onboarding-a-btn onboarding-a-btn-primary';
+					this.nextButton.textContent = localize('anagu.onboarding.continue', 'Continuar');
+				} else if (this._userSignedIn) {
 					this.nextButton.className = 'onboarding-a-btn onboarding-a-btn-primary';
 					this.nextButton.textContent = localize('onboarding.continue', "Continue");
 				} else {
@@ -444,7 +457,7 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		if (this.footerLeft) {
 			if (this._isLastStep()) {
 				// Show sign-in nudge in footer
-				if (!this._footerSignInBtn && !this._userSignedIn) {
+				if (!branding.isAnagu && !this._footerSignInBtn && !this._userSignedIn) {
 					this._footerSignInBtn = append(this.footerLeft, $<HTMLButtonElement>('button.onboarding-a-signin-nudge-btn'));
 					this._footerSignInBtn.type = 'button';
 					this._footerSignInBtn.textContent = localize('onboarding.sessions.signInNudge', "Sign in to use GitHub Copilot");
@@ -474,19 +487,28 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		const brand = append(wrapper, $('.onboarding-a-signin-brand'));
 		const brandIcon = append(brand, $('span.onboarding-a-signin-brand-icon'));
 		brandIcon.setAttribute('role', 'img');
-		brandIcon.setAttribute('aria-label', product.nameLong);
+		brandIcon.setAttribute('aria-label', branding.isAnagu
+			? localize('anagu.onboarding.brand.aria', 'Símbolo do Anagu IA')
+			: product.nameLong);
+		brandIcon.classList.toggle('anagu', branding.isAnagu);
 
 		const content = append(wrapper, $('.onboarding-a-signin-content'));
 		const contentMain = append(content, $('.onboarding-a-signin-content-main'));
 		const title = append(contentMain, $('h2.onboarding-a-signin-title'));
-		title.textContent = localize('onboarding.signIn.heroTitle', "Welcome to VS Code");
+		title.textContent = branding.isAnagu
+			? localize('anagu.onboarding.heroTitle', 'Bem-vindo ao Anagu IA')
+			: localize('onboarding.signIn.heroTitle', "Welcome to VS Code");
 
 		const subtitle = append(contentMain, $('p.onboarding-a-signin-subtitle'));
-		subtitle.textContent = localize('onboarding.signIn.heroSubtitle', "Sign in to use GitHub Copilot.");
+		subtitle.textContent = branding.isAnagu
+			? localize('anagu.onboarding.heroSubtitle', 'Escolha onde a Engine e o Agente Anagu serão executados.')
+			: localize('onboarding.signIn.heroSubtitle', "Sign in to use GitHub Copilot.");
 
 		const actions = append(contentMain, $('.onboarding-a-signin-actions'));
 
-		if (this._userSignedIn) {
+		if (branding.isAnagu) {
+			this._renderAnaguEngineOptions(actions);
+		} else if (this._userSignedIn) {
 			const signedIn = append(actions, $('.onboarding-a-signin-confirmation'));
 			const icon = append(signedIn, $('span'));
 			icon.classList.add(...ThemeIcon.asClassNameArray(Codicon.check));
@@ -510,6 +532,14 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		const footer = append(wrapper, $('.onboarding-a-signin-footer'));
 
 		const disclaimerCol = append(footer, $('.onboarding-a-signin-disclaimer-col'));
+		if (branding.isAnagu) {
+			const anaguDisclaimer = append(disclaimerCol, $('.onboarding-a-signin-disclaimer'));
+			anaguDisclaimer.textContent = localize(
+				'anagu.onboarding.engine.disclaimer',
+				'O mesmo Agente Anagu funciona localmente ou na VPS. Seu código e contexto serão enviados somente para o endereço da Engine que você configurar.'
+			);
+			return;
+		}
 
 		// GitHub Copilot disclaimer
 		const copilotDisclaimer = append(disclaimerCol, $('.onboarding-a-signin-disclaimer'));
@@ -524,6 +554,62 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		copilotDisclaimer.append(localize('onboarding.signIn.disclaimer.settingsPrefix', "You can change these "));
 		this._createInlineLink(copilotDisclaimer, localize('onboarding.signIn.disclaimer.settings', "settings"), this.defaultAccountService.resolveGitHubUrl(GitHubPaths.copilotSettings));
 		copilotDisclaimer.append(localize('onboarding.signIn.disclaimer.suffix', " anytime."));
+	}
+
+	private _renderAnaguEngineOptions(actions: HTMLElement): void {
+		actions.classList.add('anagu-engine-options');
+		actions.setAttribute('role', 'radiogroup');
+		actions.setAttribute('aria-label', localize('anagu.onboarding.engine.options.aria', 'Escolha onde executar a Engine Anagu'));
+
+		const options: readonly { mode: AnaguEngineMode; icon: ThemeIcon; title: string; description: string }[] = [
+			{
+				mode: 'local',
+				icon: Codicon.vm,
+				title: localize('anagu.onboarding.engine.local', 'Neste computador'),
+				description: localize('anagu.onboarding.engine.local.description', 'Executa a Engine, o modelo e o Agente Anagu diretamente neste computador.')
+			},
+			{
+				mode: 'remote',
+				icon: Codicon.cloud,
+				title: localize('anagu.onboarding.engine.remote', 'Na VPS Anagu'),
+				description: localize('anagu.onboarding.engine.remote.description', 'Conecta por HTTPS à mesma Engine Anagu instalada na sua VPS.')
+			}
+		];
+
+		const optionButtons: HTMLButtonElement[] = [];
+		for (const option of options) {
+			const button = this._registerStepFocusable(append(actions, $<HTMLButtonElement>('button.onboarding-a-anagu-engine-option')));
+			button.type = 'button';
+			button.dataset.mode = option.mode;
+			button.setAttribute('role', 'radio');
+			button.setAttribute('aria-checked', option.mode === this.selectedAnaguEngineMode ? 'true' : 'false');
+			button.classList.toggle('selected', option.mode === this.selectedAnaguEngineMode);
+			optionButtons.push(button);
+
+			const icon = append(button, $('span.onboarding-a-anagu-engine-option-icon'));
+			icon.setAttribute('aria-hidden', 'true');
+			icon.appendChild(renderIcon(option.icon));
+
+			const text = append(button, $('span.onboarding-a-anagu-engine-option-text'));
+			const title = append(text, $('span.onboarding-a-anagu-engine-option-title'));
+			title.textContent = option.title;
+			const description = append(text, $('span.onboarding-a-anagu-engine-option-description'));
+			description.textContent = option.description;
+
+			this.stepDisposables.add(addDisposableListener(button, EventType.CLICK, () => {
+				this.selectedAnaguEngineMode = option.mode;
+				this._logAction('selectAnaguEngineMode', undefined, option.mode);
+				for (const candidate of optionButtons) {
+					const selected = candidate.dataset.mode === option.mode;
+					candidate.classList.toggle('selected', selected);
+					candidate.setAttribute('aria-checked', selected ? 'true' : 'false');
+				}
+				void this.configurationService.updateValue(ANAGU_ENGINE_CONFIGURATION.mode, option.mode, ConfigurationTarget.USER);
+				this.accessibilityService.alert(localize('anagu.onboarding.engine.selected', '{0} selecionado', option.title));
+			}));
+		}
+
+		this._setupRadioGroupNavigation(optionButtons, Math.max(0, options.findIndex(option => option.mode === this.selectedAnaguEngineMode)));
 	}
 
 	private _renderDefaultSignInActions(actions: HTMLElement): void {
@@ -899,7 +985,9 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 			this._createKbd(localize('onboarding.personalize.tip.shift', "Shift")),
 			'+',
 			this._createKbd(localize('onboarding.personalize.tip.p', "P")),
-			localize('onboarding.personalize.tip.suffix', " to access all VS Code commands."),
+			branding.isAnagu
+				? localize('anagu.onboarding.personalize.tip.suffix', ' para acessar todos os comandos do Anagu IA.')
+				: localize('onboarding.personalize.tip.suffix', " to access all VS Code commands."),
 		);
 	}
 
@@ -1116,7 +1204,9 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 			? ['\u2318', '\u2303', 'I']  // Cmd+Control+I
 			: ['Ctrl', 'Alt', 'I'];
 		const shortcut = keys.map(k => this._createKbd(k));
-		el.append(localize('onboarding.step.agentSessions.subtitle.before', "Open Chat anytime with "));
+		el.append(branding.isAnagu
+			? localize('anagu.onboarding.step.agentSessions.subtitle.before', 'Abra o Chat Anagu a qualquer momento com ')
+			: localize('onboarding.step.agentSessions.subtitle.before', "Open Chat anytime with "));
 		for (let i = 0; i < shortcut.length; i++) {
 			if (i > 0) {
 				el.append('+');
@@ -1129,6 +1219,40 @@ export class OnboardingVariationA extends Disposable implements IOnboardingServi
 		const wrapper = append(container, $('.onboarding-a-sessions'));
 
 		const features = append(wrapper, $('.onboarding-a-sessions-features'));
+		if (branding.isAnagu) {
+			const executionGroup = append(features, $('.onboarding-a-sessions-group'));
+			const executionLabel = append(executionGroup, $('div.onboarding-a-sessions-group-label'));
+			executionLabel.textContent = localize('anagu.onboarding.sessions.execution.group', 'Um agente, duas formas de execução');
+			const executionGrid = append(executionGroup, $('.onboarding-a-sessions-grid.onboarding-a-sessions-grid-2'));
+
+			this._createFeatureCard(executionGrid, Codicon.vm,
+				localize('anagu.onboarding.sessions.local', 'Execução local'),
+				localize('anagu.onboarding.sessions.local.description', 'A Engine Anagu, o modelo e o agente executam neste computador com privacidade e funcionamento offline.'));
+
+			this._createFeatureCard(executionGrid, Codicon.cloud,
+				localize('anagu.onboarding.sessions.remote', 'Execução na VPS'),
+				localize('anagu.onboarding.sessions.remote.description', 'A mesma Engine e o mesmo agente executam na sua VPS; somente o endereço e a autenticação mudam.'));
+
+			const capabilitiesGroup = append(features, $('.onboarding-a-sessions-group'));
+			const capabilitiesLabel = append(capabilitiesGroup, $('div.onboarding-a-sessions-group-label'));
+			capabilitiesLabel.textContent = localize('anagu.onboarding.sessions.capabilities.group', 'Agente Anagu para programação');
+			const capabilitiesGrid = append(capabilitiesGroup, $('.onboarding-a-sessions-grid.onboarding-a-sessions-grid-2'));
+
+			this._createFeatureCard(capabilitiesGrid, Codicon.code,
+				localize('anagu.onboarding.sessions.existingProjects', 'Projetos existentes'),
+				localize('anagu.onboarding.sessions.existingProjects.description', 'Analisa projetos Java, React e outras tecnologias, localiza problemas e realiza ajustes com revisão.'));
+
+			this._createFeatureCard(capabilitiesGrid, Codicon.tools,
+				localize('anagu.onboarding.sessions.tools', 'Projetos, comandos e testes'),
+				localize('anagu.onboarding.sessions.tools.description', 'Cria projetos, sugere e executa comandos, altera arquivos e valida resultados com sua aprovação.'));
+
+			const privacyNotice = append(wrapper, $('.onboarding-a-sessions-tip'));
+			const privacyIcon = append(privacyNotice, $('span.onboarding-a-sessions-tip-icon'));
+			privacyIcon.appendChild(renderIcon(Codicon.shield));
+			const privacyText = append(privacyNotice, $('span.onboarding-a-sessions-tip-text'));
+			privacyText.textContent = localize('anagu.onboarding.sessions.product', 'A experiência é a mesma nos modos local e remoto; somente o local de execução da Engine muda.');
+			return;
+		}
 
 		// Group 1: Chat modes — Plan / Agent
 		const chatGroup = append(features, $('.onboarding-a-sessions-group'));
