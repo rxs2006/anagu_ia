@@ -9,6 +9,7 @@ import { IJSONSchemaSnippet } from '../../../../base/common/jsonSchema.js';
 import { isMacintosh, isWindows } from '../../../../base/common/platform.js';
 import { isString } from '../../../../base/common/types.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { ConfigurationScope, Extensions, IConfigurationRegistry, type IConfigurationPropertySchema } from '../../../../platform/configuration/common/configurationRegistry.js';
 import product from '../../../../platform/product/common/product.js';
 import { Registry } from '../../../../platform/registry/common/platform.js';
@@ -50,58 +51,58 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		default: false
 	},
 	[TerminalSettingId.TabsDefaultColor]: {
-		description: localize('terminal.integrated.tabs.defaultColor', "A theme color ID to associate with terminal icons by default."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.defaultColor', "ID de cor do tema associado por padrão aos ícones do terminal.") : localize('terminal.integrated.tabs.defaultColor', "A theme color ID to associate with terminal icons by default."),
 		...terminalColorSchema,
 		scope: ConfigurationScope.RESOURCE
 	},
 	[TerminalSettingId.TabsDefaultIcon]: {
-		description: localize('terminal.integrated.tabs.defaultIcon', "A codicon ID to associate with terminal icons by default."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.defaultIcon', "ID de codicon associado por padrão aos ícones do terminal.") : localize('terminal.integrated.tabs.defaultIcon', "A codicon ID to associate with terminal icons by default."),
 		...terminalIconSchema,
 		default: Codicon.terminal.id,
 		scope: ConfigurationScope.RESOURCE
 	},
 	[TerminalSettingId.TabsEnabled]: {
-		description: localize('terminal.integrated.tabs.enabled', 'Controls whether terminal tabs display as a list to the side of the terminal. When this is disabled a dropdown will display instead.'),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.enabled', 'Controla se as abas do terminal são exibidas como uma lista ao lado do terminal. Quando desativado, será exibida uma lista suspensa.') : localize('terminal.integrated.tabs.enabled', 'Controls whether terminal tabs display as a list to the side of the terminal. When this is disabled a dropdown will display instead.'),
 		type: 'boolean',
 		default: true,
 	},
 	[TerminalSettingId.TabsEnableAnimation]: {
-		description: localize('terminal.integrated.tabs.enableAnimation', 'Controls whether terminal tab statuses support animation (eg. in progress tasks).'),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.enableAnimation', 'Controla se os status das abas do terminal oferecem suporte a animações, como em tarefas em andamento.') : localize('terminal.integrated.tabs.enableAnimation', 'Controls whether terminal tab statuses support animation (eg. in progress tasks).'),
 		type: 'boolean',
 		default: true,
 	},
 	[TerminalSettingId.TabsHideCondition]: {
-		description: localize('terminal.integrated.tabs.hideCondition', 'Controls whether the terminal tabs view will hide under certain conditions.'),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.hideCondition', 'Controla se a visualização das abas do terminal será ocultada em determinadas condições.') : localize('terminal.integrated.tabs.hideCondition', 'Controls whether the terminal tabs view will hide under certain conditions.'),
 		type: 'string',
 		enum: ['never', 'singleTerminal', 'singleGroup'],
 		enumDescriptions: [
-			localize('terminal.integrated.tabs.hideCondition.never', "Never hide the terminal tabs view"),
-			localize('terminal.integrated.tabs.hideCondition.singleTerminal', "Hide the terminal tabs view when there is only a single terminal opened"),
-			localize('terminal.integrated.tabs.hideCondition.singleGroup', "Hide the terminal tabs view when there is only a single terminal group opened"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.hideCondition.never', "Nunca ocultar a visualização das abas do terminal") : localize('terminal.integrated.tabs.hideCondition.never', "Never hide the terminal tabs view"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.hideCondition.singleTerminal', "Ocultar a visualização das abas quando houver apenas um terminal aberto") : localize('terminal.integrated.tabs.hideCondition.singleTerminal', "Hide the terminal tabs view when there is only a single terminal opened"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.hideCondition.singleGroup', "Ocultar a visualização das abas quando houver apenas um grupo de terminais aberto") : localize('terminal.integrated.tabs.hideCondition.singleGroup', "Hide the terminal tabs view when there is only a single terminal group opened"),
 		],
 		default: 'singleTerminal',
 	},
 	[TerminalSettingId.TabsShowActiveTerminal]: {
-		description: localize('terminal.integrated.tabs.showActiveTerminal', 'Shows the active terminal information in the view. This is particularly useful when the title within the tabs aren\'t visible.'),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActiveTerminal', 'Mostra as informações do terminal ativo na visualização. Isso é especialmente útil quando o título das abas não está visível.') : localize('terminal.integrated.tabs.showActiveTerminal', 'Shows the active terminal information in the view. This is particularly useful when the title within the tabs aren\'t visible.'),
 		type: 'string',
 		enum: ['always', 'singleTerminal', 'singleTerminalOrNarrow', 'never'],
 		enumDescriptions: [
-			localize('terminal.integrated.tabs.showActiveTerminal.always', "Always show the active terminal"),
-			localize('terminal.integrated.tabs.showActiveTerminal.singleTerminal', "Show the active terminal when it is the only terminal opened"),
-			localize('terminal.integrated.tabs.showActiveTerminal.singleTerminalOrNarrow', "Show the active terminal when it is the only terminal opened or when the tabs view is in its narrow textless state"),
-			localize('terminal.integrated.tabs.showActiveTerminal.never', "Never show the active terminal"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActiveTerminal.always', "Sempre mostrar o terminal ativo") : localize('terminal.integrated.tabs.showActiveTerminal.always', "Always show the active terminal"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActiveTerminal.singleTerminal', "Mostrar o terminal ativo quando ele for o único terminal aberto") : localize('terminal.integrated.tabs.showActiveTerminal.singleTerminal', "Show the active terminal when it is the only terminal opened"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActiveTerminal.singleTerminalOrNarrow', "Mostrar o terminal ativo quando ele for o único terminal aberto ou quando a visualização das abas estiver estreita e sem texto") : localize('terminal.integrated.tabs.showActiveTerminal.singleTerminalOrNarrow', "Show the active terminal when it is the only terminal opened or when the tabs view is in its narrow textless state"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActiveTerminal.never', "Nunca mostrar o terminal ativo") : localize('terminal.integrated.tabs.showActiveTerminal.never', "Never show the active terminal"),
 		],
 		default: 'singleTerminalOrNarrow',
 	},
 	[TerminalSettingId.TabsShowActions]: {
-		description: localize('terminal.integrated.tabs.showActions', 'Controls whether terminal split and kill buttons are displays next to the new terminal button.'),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActions', 'Controla se os botões de dividir e encerrar o terminal são exibidos ao lado do botão de novo terminal.') : localize('terminal.integrated.tabs.showActions', 'Controls whether terminal split and kill buttons are displays next to the new terminal button.'),
 		type: 'string',
 		enum: ['always', 'singleTerminal', 'singleTerminalOrNarrow', 'never'],
 		enumDescriptions: [
-			localize('terminal.integrated.tabs.showActions.always', "Always show the actions"),
-			localize('terminal.integrated.tabs.showActions.singleTerminal', "Show the actions when it is the only terminal opened"),
-			localize('terminal.integrated.tabs.showActions.singleTerminalOrNarrow', "Show the actions when it is the only terminal opened or when the tabs view is in its narrow textless state"),
-			localize('terminal.integrated.tabs.showActions.never', "Never show the actions"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActions.always', "Sempre mostrar as ações") : localize('terminal.integrated.tabs.showActions.always', "Always show the actions"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActions.singleTerminal', "Mostrar as ações quando houver apenas um terminal aberto") : localize('terminal.integrated.tabs.showActions.singleTerminal', "Show the actions when it is the only terminal opened"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActions.singleTerminalOrNarrow', "Mostrar as ações quando houver apenas um terminal aberto ou quando a visualização das abas estiver estreita e sem texto") : localize('terminal.integrated.tabs.showActions.singleTerminalOrNarrow', "Show the actions when it is the only terminal opened or when the tabs view is in its narrow textless state"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.showActions.never', "Nunca mostrar as ações") : localize('terminal.integrated.tabs.showActions.never', "Never show the actions"),
 		],
 		default: 'singleTerminalOrNarrow',
 	},
@@ -109,35 +110,35 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		type: 'string',
 		enum: ['left', 'right'],
 		enumDescriptions: [
-			localize('terminal.integrated.tabs.location.left', "Show the terminal tabs view to the left of the terminal"),
-			localize('terminal.integrated.tabs.location.right', "Show the terminal tabs view to the right of the terminal")
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.location.left', "Mostrar a visualização das abas à esquerda do terminal") : localize('terminal.integrated.tabs.location.left', "Show the terminal tabs view to the left of the terminal"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.location.right', "Mostrar a visualização das abas à direita do terminal") : localize('terminal.integrated.tabs.location.right', "Show the terminal tabs view to the right of the terminal")
 		],
 		default: 'right',
-		description: localize('terminal.integrated.tabs.location', "Controls the location of the terminal tabs, either to the left or right of the actual terminal(s).")
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.location', "Controla a posição das abas do terminal, à esquerda ou à direita dos terminais.") : localize('terminal.integrated.tabs.location', "Controls the location of the terminal tabs, either to the left or right of the actual terminal(s).")
 	},
 	[TerminalSettingId.DefaultLocation]: {
 		type: 'string',
 		enum: [TerminalLocationConfigValue.Editor, TerminalLocationConfigValue.TerminalView],
 		enumDescriptions: [
-			localize('terminal.integrated.defaultLocation.editor', "Create terminals in the editor"),
-			localize('terminal.integrated.defaultLocation.view', "Create terminals in the terminal view")
+			branding.isAnagu ? localize('anagu.terminal.integrated.defaultLocation.editor', "Criar terminais no editor") : localize('terminal.integrated.defaultLocation.editor', "Create terminals in the editor"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.defaultLocation.view', "Criar terminais na visualização do terminal") : localize('terminal.integrated.defaultLocation.view', "Create terminals in the terminal view")
 		],
 		default: 'view',
-		description: localize('terminal.integrated.defaultLocation', "Controls where newly created terminals will appear."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.defaultLocation', "Controla onde os novos terminais serão exibidos.") : localize('terminal.integrated.defaultLocation', "Controls where newly created terminals will appear."),
 		agentsWindow: { default: 'view', readOnly: true },
 	},
 	[TerminalSettingId.TabsFocusMode]: {
 		type: 'string',
 		enum: ['singleClick', 'doubleClick'],
 		enumDescriptions: [
-			localize('terminal.integrated.tabs.focusMode.singleClick', "Focus the terminal when clicking a terminal tab"),
-			localize('terminal.integrated.tabs.focusMode.doubleClick', "Focus the terminal when double-clicking a terminal tab")
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.focusMode.singleClick', "Focar o terminal ao clicar em uma aba") : localize('terminal.integrated.tabs.focusMode.singleClick', "Focus the terminal when clicking a terminal tab"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.tabs.focusMode.doubleClick', "Focar o terminal ao clicar duas vezes em uma aba") : localize('terminal.integrated.tabs.focusMode.doubleClick', "Focus the terminal when double-clicking a terminal tab")
 		],
 		default: 'doubleClick',
-		description: localize('terminal.integrated.tabs.focusMode', "Controls whether focusing the terminal of a tab happens on double or single click.")
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.focusMode', "Controla se o terminal de uma aba recebe foco com um ou dois cliques.") : localize('terminal.integrated.tabs.focusMode', "Controls whether focusing the terminal of a tab happens on double or single click.")
 	},
 	[TerminalSettingId.TabsAllowAgentCliTitle]: {
-		description: localize('terminal.integrated.tabs.allowAgentCliTitle', "Controls whether agentic CLIs (such as Claude Code, Codex, Command Code, GitHub Copilot CLI, and Gemini CLI) are allowed to set the terminal tab title via escape sequences. When disabled, the configured tab title template is used instead."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.tabs.allowAgentCliTitle', "Controla se CLIs de agentes, como Claude Code, Codex, Command Code, GitHub Copilot CLI e Gemini CLI, podem definir o título da aba do terminal por sequências de escape. Quando desativado, será usado o modelo de título configurado.") : localize('terminal.integrated.tabs.allowAgentCliTitle', "Controls whether agentic CLIs (such as Claude Code, Codex, Command Code, GitHub Copilot CLI, and Gemini CLI) are allowed to set the terminal tab title via escape sequences. When disabled, the configured tab title template is used instead."),
 		type: 'boolean',
 		default: true,
 	},
@@ -178,16 +179,16 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		default: true
 	},
 	[TerminalSettingId.FontFamily]: {
-		markdownDescription: localize('terminal.integrated.fontFamily', "Controls the font family of the terminal. Defaults to {0}'s value.", '`#editor.fontFamily#`'),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.fontFamily', "Controla a família da fonte do terminal. Por padrão, usa o valor de {0}.", '`#editor.fontFamily#`') : localize('terminal.integrated.fontFamily', "Controls the font family of the terminal. Defaults to {0}'s value.", '`#editor.fontFamily#`'),
 		type: 'string',
 	},
 	[TerminalSettingId.FontLigaturesEnabled]: {
-		markdownDescription: localize('terminal.integrated.fontLigatures.enabled', "Controls whether font ligatures are enabled in the terminal. Ligatures will only work if the configured {0} supports them.", `\`#${TerminalSettingId.FontFamily}#\``),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.fontLigatures.enabled', "Controla se as ligaduras de fonte são habilitadas no terminal. Elas funcionarão apenas se a fonte configurada em {0} oferecer suporte.", `\`#${TerminalSettingId.FontFamily}#\``) : localize('terminal.integrated.fontLigatures.enabled', "Controls whether font ligatures are enabled in the terminal. Ligatures will only work if the configured {0} supports them.", `\`#${TerminalSettingId.FontFamily}#\``),
 		type: 'boolean',
 		default: false
 	},
 	[TerminalSettingId.FontLigaturesFeatureSettings]: {
-		markdownDescription: localize('terminal.integrated.fontLigatures.featureSettings', "Controls what font feature settings are used when ligatures are enabled, in the format of the `font-feature-settings` CSS property. Some examples which may be valid depending on the font:") + '\n\n- ' + [
+		markdownDescription: (branding.isAnagu ? localize('anagu.terminal.integrated.fontLigatures.featureSettings', "Controla quais recursos tipográficos são usados quando as ligaduras estão habilitadas, no formato da propriedade CSS `font-feature-settings`. Alguns exemplos que podem ser válidos dependendo da fonte:") : localize('terminal.integrated.fontLigatures.featureSettings', "Controls what font feature settings are used when ligatures are enabled, in the format of the `font-feature-settings` CSS property. Some examples which may be valid depending on the font:")) + '\n\n- ' + [
 			`\`"calt" off, "ss03"\``,
 			`\`"liga" on\``,
 			`\`"calt" off, "dlig" on\``
@@ -196,7 +197,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		default: '"calt" on'
 	},
 	[TerminalSettingId.FontLigaturesFallbackLigatures]: {
-		markdownDescription: localize('terminal.integrated.fontLigatures.fallbackLigatures', "When {0} is enabled and the particular {1} cannot be parsed, this is the set of character sequences that will always be drawn together. This allows the use of a fixed set of ligatures even when the font isn't supported.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.FontFamily}#\``),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.fontLigatures.fallbackLigatures', "Quando {0} está habilitado e a fonte em {1} não pode ser analisada, este é o conjunto de sequências de caracteres que sempre será desenhado em conjunto. Isso permite usar um conjunto fixo de ligaduras mesmo quando a fonte não é compatível.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.FontFamily}#\``) : localize('terminal.integrated.fontLigatures.fallbackLigatures', "When {0} is enabled and the particular {1} cannot be parsed, this is the set of character sequences that will always be drawn together. This allows the use of a fixed set of ligatures even when the font isn't supported.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.FontFamily}#\``),
 		type: 'array',
 		items: [{ type: 'string' }],
 		default: [
@@ -209,46 +210,46 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		]
 	},
 	[TerminalSettingId.FontSize]: {
-		description: localize('terminal.integrated.fontSize', "Controls the font size in pixels of the terminal."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.fontSize', "Controla o tamanho da fonte do terminal em pixels.") : localize('terminal.integrated.fontSize', "Controls the font size in pixels of the terminal."),
 		type: 'number',
 		default: defaultTerminalFontSize,
 		minimum: 6,
 		maximum: 100
 	},
 	[TerminalSettingId.LetterSpacing]: {
-		description: localize('terminal.integrated.letterSpacing', "Controls the letter spacing of the terminal. This is an integer value which represents the number of additional pixels to add between characters."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.letterSpacing', "Controla o espaçamento entre caracteres no terminal. Este valor inteiro representa a quantidade de pixels adicionais entre os caracteres.") : localize('terminal.integrated.letterSpacing', "Controls the letter spacing of the terminal. This is an integer value which represents the number of additional pixels to add between characters."),
 		type: 'number',
 		default: DEFAULT_LETTER_SPACING
 	},
 	[TerminalSettingId.LineHeight]: {
-		description: localize('terminal.integrated.lineHeight', "Controls the line height of the terminal. This number is multiplied by the terminal font size to get the actual line-height in pixels."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.lineHeight', "Controla a altura da linha do terminal. Este número é multiplicado pelo tamanho da fonte para obter a altura real da linha em pixels.") : localize('terminal.integrated.lineHeight', "Controls the line height of the terminal. This number is multiplied by the terminal font size to get the actual line-height in pixels."),
 		type: 'number',
 		default: DEFAULT_LINE_HEIGHT
 	},
 	[TerminalSettingId.MinimumContrastRatio]: {
-		markdownDescription: localize('terminal.integrated.minimumContrastRatio', "When set, the foreground color of each cell will change to try meet the contrast ratio specified. Note that this will not apply to `powerline` characters per #146406. Example values:\n\n- 1: Do nothing and use the standard theme colors.\n- 4.5: [WCAG AA compliance (minimum)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (default).\n- 7: [WCAG AAA compliance (enhanced)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast7.html).\n- 21: White on black or black on white."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.minimumContrastRatio', "Quando definido, a cor de primeiro plano de cada célula será ajustada para tentar atingir a taxa de contraste especificada. Isso não se aplica aos caracteres `powerline`, conforme #146406. Exemplos:\n\n- 1: Não altera nada e usa as cores padrão do tema.\n- 4.5: [Conformidade WCAG AA (mínima)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (padrão).\n- 7: [Conformidade WCAG AAA (aprimorada)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast7.html).\n- 21: Branco sobre preto ou preto sobre branco.") : localize('terminal.integrated.minimumContrastRatio', "When set, the foreground color of each cell will change to try meet the contrast ratio specified. Note that this will not apply to `powerline` characters per #146406. Example values:\n\n- 1: Do nothing and use the standard theme colors.\n- 4.5: [WCAG AA compliance (minimum)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast-contrast.html) (default).\n- 7: [WCAG AAA compliance (enhanced)](https://www.w3.org/TR/UNDERSTANDING-WCAG20/visual-audio-contrast7.html).\n- 21: White on black or black on white."),
 		type: 'number',
 		default: 4.5,
 		tags: ['accessibility']
 	},
 	[TerminalSettingId.TabStopWidth]: {
-		markdownDescription: localize('terminal.integrated.tabStopWidth', "The number of cells in a tab stop."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.tabStopWidth', "Número de células em uma tabulação.") : localize('terminal.integrated.tabStopWidth', "The number of cells in a tab stop."),
 		type: 'number',
 		minimum: 1,
 		default: 8
 	},
 	[TerminalSettingId.FastScrollSensitivity]: {
-		markdownDescription: localize('terminal.integrated.fastScrollSensitivity', "Scrolling speed multiplier when pressing `Alt`."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.fastScrollSensitivity', "Multiplicador da velocidade de rolagem ao pressionar `Alt`.") : localize('terminal.integrated.fastScrollSensitivity', "Scrolling speed multiplier when pressing `Alt`."),
 		type: 'number',
 		default: 5
 	},
 	[TerminalSettingId.MouseWheelScrollSensitivity]: {
-		markdownDescription: localize('terminal.integrated.mouseWheelScrollSensitivity', "A multiplier to be used on the `deltaY` of mouse wheel scroll events."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.mouseWheelScrollSensitivity', "Multiplicador aplicado ao `deltaY` dos eventos de rolagem da roda do mouse.") : localize('terminal.integrated.mouseWheelScrollSensitivity', "A multiplier to be used on the `deltaY` of mouse wheel scroll events."),
 		type: 'number',
 		default: 1
 	},
 	[TerminalSettingId.BellDuration]: {
-		markdownDescription: localize('terminal.integrated.bellDuration', "The number of milliseconds to show the bell within a terminal tab when triggered."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.bellDuration', "Número de milissegundos em que o indicador de campainha será exibido na aba do terminal.") : localize('terminal.integrated.bellDuration', "The number of milliseconds to show the bell within a terminal tab when triggered."),
 		type: 'number',
 		default: 1000
 	},
@@ -258,7 +259,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 				type: 'number',
 				minimum: MINIMUM_FONT_WEIGHT,
 				maximum: MAXIMUM_FONT_WEIGHT,
-				errorMessage: localize('terminal.integrated.fontWeightError', "Only \"normal\" and \"bold\" keywords or numbers between 1 and 1000 are allowed.")
+				errorMessage: branding.isAnagu ? localize('anagu.terminal.integrated.fontWeightError', "São permitidas apenas as palavras-chave \"normal\" e \"bold\" ou números entre 1 e 1000.") : localize('terminal.integrated.fontWeightError', "Only \"normal\" and \"bold\" keywords or numbers between 1 and 1000 are allowed.")
 			},
 			{
 				type: 'string',
@@ -268,7 +269,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 				enum: SUGGESTIONS_FONT_WEIGHT,
 			}
 		],
-		description: localize('terminal.integrated.fontWeight', "The font weight to use within the terminal for non-bold text. Accepts \"normal\" and \"bold\" keywords or numbers between 1 and 1000."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.fontWeight', "Peso da fonte usado no terminal para texto sem negrito. Aceita as palavras-chave \"normal\" e \"bold\" ou números entre 1 e 1000.") : localize('terminal.integrated.fontWeight', "The font weight to use within the terminal for non-bold text. Accepts \"normal\" and \"bold\" keywords or numbers between 1 and 1000."),
 		default: 'normal'
 	},
 	[TerminalSettingId.FontWeightBold]: {
@@ -287,31 +288,31 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 				enum: SUGGESTIONS_FONT_WEIGHT,
 			}
 		],
-		description: localize('terminal.integrated.fontWeightBold', "The font weight to use within the terminal for bold text. Accepts \"normal\" and \"bold\" keywords or numbers between 1 and 1000."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.fontWeightBold', "Peso da fonte usado no terminal para texto em negrito. Aceita as palavras-chave \"normal\" e \"bold\" ou números entre 1 e 1000.") : localize('terminal.integrated.fontWeightBold', "The font weight to use within the terminal for bold text. Accepts \"normal\" and \"bold\" keywords or numbers between 1 and 1000."),
 		default: 'bold'
 	},
 	[TerminalSettingId.CursorBlinking]: {
-		description: localize('terminal.integrated.cursorBlinking', "Controls whether the terminal cursor blinks."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.cursorBlinking', "Controla se o cursor do terminal pisca.") : localize('terminal.integrated.cursorBlinking', "Controls whether the terminal cursor blinks."),
 		type: 'boolean',
 		default: false
 	},
 	[TerminalSettingId.TextBlinking]: {
-		description: localize('terminal.integrated.textBlinking', "Controls whether text blinking is enabled in the terminal."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.textBlinking', "Controla se o texto piscante é habilitado no terminal.") : localize('terminal.integrated.textBlinking', "Controls whether text blinking is enabled in the terminal."),
 		type: 'boolean',
 		default: false
 	},
 	[TerminalSettingId.CursorStyle]: {
-		description: localize('terminal.integrated.cursorStyle', "Controls the style of terminal cursor when the terminal is focused."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.cursorStyle', "Controla o estilo do cursor quando o terminal está em foco.") : localize('terminal.integrated.cursorStyle', "Controls the style of terminal cursor when the terminal is focused."),
 		enum: ['block', 'line', 'underline'],
 		default: 'block'
 	},
 	[TerminalSettingId.CursorStyleInactive]: {
-		description: localize('terminal.integrated.cursorStyleInactive', "Controls the style of terminal cursor when the terminal is not focused."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.cursorStyleInactive', "Controla o estilo do cursor quando o terminal não está em foco.") : localize('terminal.integrated.cursorStyleInactive', "Controls the style of terminal cursor when the terminal is not focused."),
 		enum: ['outline', 'block', 'line', 'underline', 'none'],
 		default: 'outline'
 	},
 	[TerminalSettingId.CursorWidth]: {
-		markdownDescription: localize('terminal.integrated.cursorWidth', "Controls the width of the cursor when {0} is set to {1}.", '`#terminal.integrated.cursorStyle#`', '`line`'),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.cursorWidth', "Controla a largura do cursor quando {0} está definido como {1}.", '`#terminal.integrated.cursorStyle#`', '`line`') : localize('terminal.integrated.cursorWidth', "Controls the width of the cursor when {0} is set to {1}.", '`#terminal.integrated.cursorStyle#`', '`line`'),
 		type: 'number',
 		default: 1
 	},
@@ -361,52 +362,52 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		type: 'string',
 		enum: ['default', 'copyPaste', 'paste', 'selectWord', 'nothing'],
 		enumDescriptions: [
-			localize('terminal.integrated.rightClickBehavior.default', "Show the context menu."),
-			localize('terminal.integrated.rightClickBehavior.copyPaste', "Copy when there is a selection, otherwise paste."),
-			localize('terminal.integrated.rightClickBehavior.paste', "Paste on right click."),
-			localize('terminal.integrated.rightClickBehavior.selectWord', "Select the word under the cursor and show the context menu."),
-			localize('terminal.integrated.rightClickBehavior.nothing', "Do nothing and pass event to terminal.")
+			branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior.default', "Mostrar o menu de contexto.") : localize('terminal.integrated.rightClickBehavior.default', "Show the context menu."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior.copyPaste', "Copiar quando houver uma seleção; caso contrário, colar.") : localize('terminal.integrated.rightClickBehavior.copyPaste', "Copy when there is a selection, otherwise paste."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior.paste', "Colar ao clicar com o botão direito.") : localize('terminal.integrated.rightClickBehavior.paste', "Paste on right click."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior.selectWord', "Selecionar a palavra sob o cursor e mostrar o menu de contexto.") : localize('terminal.integrated.rightClickBehavior.selectWord', "Select the word under the cursor and show the context menu."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior.nothing', "Não fazer nada e encaminhar o evento ao terminal.") : localize('terminal.integrated.rightClickBehavior.nothing', "Do nothing and pass event to terminal.")
 		],
 		default: isMacintosh ? 'selectWord' : isWindows ? 'copyPaste' : 'default',
-		description: localize('terminal.integrated.rightClickBehavior', "Controls how terminal reacts to right click.")
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.rightClickBehavior', "Controla como o terminal reage ao clique com o botão direito.") : localize('terminal.integrated.rightClickBehavior', "Controls how terminal reacts to right click.")
 	},
 	[TerminalSettingId.MiddleClickBehavior]: {
 		type: 'string',
 		enum: ['default', 'paste'],
 		enumDescriptions: [
-			localize('terminal.integrated.middleClickBehavior.default', "The platform default to focus the terminal. On Linux this will also paste the selection."),
-			localize('terminal.integrated.middleClickBehavior.paste', "Paste on middle click."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.middleClickBehavior.default', "Usar o comportamento padrão da plataforma para focar o terminal. No Linux, isso também cola a seleção.") : localize('terminal.integrated.middleClickBehavior.default', "The platform default to focus the terminal. On Linux this will also paste the selection."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.middleClickBehavior.paste', "Colar ao clicar com o botão do meio.") : localize('terminal.integrated.middleClickBehavior.paste', "Paste on middle click."),
 		],
 		default: 'default',
-		description: localize('terminal.integrated.middleClickBehavior', "Controls how terminal reacts to middle click.")
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.middleClickBehavior', "Controla como o terminal reage ao clique com o botão do meio.") : localize('terminal.integrated.middleClickBehavior', "Controls how terminal reacts to middle click.")
 	},
 	[TerminalSettingId.Cwd]: {
 		restricted: true,
-		description: localize('terminal.integrated.cwd', "An explicit start path where the terminal will be launched, this is used as the current working directory (cwd) for the shell process. This may be particularly useful in workspace settings if the root directory is not a convenient cwd."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.cwd', "Caminho inicial explícito em que o terminal será aberto. Ele será usado como diretório de trabalho atual (cwd) do processo do shell. Isso pode ser especialmente útil nas configurações do workspace quando a pasta raiz não for um cwd conveniente.") : localize('terminal.integrated.cwd', "An explicit start path where the terminal will be launched, this is used as the current working directory (cwd) for the shell process. This may be particularly useful in workspace settings if the root directory is not a convenient cwd."),
 		type: 'string',
 		default: undefined,
 		scope: ConfigurationScope.RESOURCE
 	},
 	[TerminalSettingId.ConfirmOnExit]: {
-		description: localize('terminal.integrated.confirmOnExit', "Controls whether to confirm when the window closes if there are active terminal sessions. Background terminals like those launched by some extensions will not trigger the confirmation."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnExit', "Controla se deve ser solicitada confirmação ao fechar a janela quando houver sessões de terminal ativas. Terminais em segundo plano, como os iniciados por algumas extensões, não acionam a confirmação.") : localize('terminal.integrated.confirmOnExit', "Controls whether to confirm when the window closes if there are active terminal sessions. Background terminals like those launched by some extensions will not trigger the confirmation."),
 		type: 'string',
 		enum: ['never', 'always', 'hasChildProcesses'],
 		enumDescriptions: [
-			localize('terminal.integrated.confirmOnExit.never', "Never confirm."),
-			localize('terminal.integrated.confirmOnExit.always', "Always confirm if there are terminals."),
-			localize('terminal.integrated.confirmOnExit.hasChildProcesses', "Confirm if there are any terminals that have child processes."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnExit.never', "Nunca confirmar.") : localize('terminal.integrated.confirmOnExit.never', "Never confirm."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnExit.always', "Sempre confirmar quando houver terminais.") : localize('terminal.integrated.confirmOnExit.always', "Always confirm if there are terminals."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnExit.hasChildProcesses', "Confirmar quando houver terminais com processos filhos.") : localize('terminal.integrated.confirmOnExit.hasChildProcesses', "Confirm if there are any terminals that have child processes."),
 		],
 		default: 'never'
 	},
 	[TerminalSettingId.ConfirmOnKill]: {
-		description: localize('terminal.integrated.confirmOnKill', "Controls whether to confirm killing terminals when they have child processes. When set to editor, terminals in the editor area will be marked as changed when they have child processes. Note that child process detection may not work well for shells like Git Bash which don't run their processes as child processes of the shell. Background terminals like those launched by some extensions will not trigger the confirmation."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnKill', "Controla se deve ser solicitada confirmação ao encerrar terminais que tenham processos filhos. Quando definido como editor, os terminais na área do editor serão marcados como alterados quando tiverem processos filhos. A detecção pode não funcionar corretamente em shells como o Git Bash, que não executam seus processos como filhos do shell. Terminais em segundo plano, como os iniciados por algumas extensões, não acionam a confirmação.") : localize('terminal.integrated.confirmOnKill', "Controls whether to confirm killing terminals when they have child processes. When set to editor, terminals in the editor area will be marked as changed when they have child processes. Note that child process detection may not work well for shells like Git Bash which don't run their processes as child processes of the shell. Background terminals like those launched by some extensions will not trigger the confirmation."),
 		type: 'string',
 		enum: ['never', 'editor', 'panel', 'always'],
 		enumDescriptions: [
-			localize('terminal.integrated.confirmOnKill.never', "Never confirm."),
-			localize('terminal.integrated.confirmOnKill.editor', "Confirm if the terminal is in the editor."),
-			localize('terminal.integrated.confirmOnKill.panel', "Confirm if the terminal is in the panel."),
-			localize('terminal.integrated.confirmOnKill.always', "Confirm if the terminal is either in the editor or panel."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnKill.never', "Nunca confirmar.") : localize('terminal.integrated.confirmOnKill.never', "Never confirm."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnKill.editor', "Confirmar quando o terminal estiver no editor.") : localize('terminal.integrated.confirmOnKill.editor', "Confirm if the terminal is in the editor."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnKill.panel', "Confirmar quando o terminal estiver no painel.") : localize('terminal.integrated.confirmOnKill.panel', "Confirm if the terminal is in the panel."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.confirmOnKill.always', "Confirmar quando o terminal estiver no editor ou no painel.") : localize('terminal.integrated.confirmOnKill.always', "Confirm if the terminal is either in the editor or panel."),
 		],
 		default: 'editor'
 	},
@@ -446,7 +447,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.EnvMacOs]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.env.osx', "Object with environment variables that will be added to the VS Code process to be used by the terminal on macOS. Set to `null` to delete the environment variable."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.env.osx', "Objeto com variáveis de ambiente adicionadas ao processo do Anagu IA para uso pelo terminal no macOS. Defina como `null` para remover a variável.") : localize('terminal.integrated.env.osx', "Object with environment variables that will be added to the VS Code process to be used by the terminal on macOS. Set to `null` to delete the environment variable."),
 		type: 'object',
 		additionalProperties: {
 			type: ['string', 'null']
@@ -455,7 +456,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.EnvLinux]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.env.linux', "Object with environment variables that will be added to the VS Code process to be used by the terminal on Linux. Set to `null` to delete the environment variable."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.env.linux', "Objeto com variáveis de ambiente adicionadas ao processo do Anagu IA para uso pelo terminal no Linux. Defina como `null` para remover a variável.") : localize('terminal.integrated.env.linux', "Object with environment variables that will be added to the VS Code process to be used by the terminal on Linux. Set to `null` to delete the environment variable."),
 		type: 'object',
 		additionalProperties: {
 			type: ['string', 'null']
@@ -464,7 +465,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.EnvWindows]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.env.windows', "Object with environment variables that will be added to the VS Code process to be used by the terminal on Windows. Set to `null` to delete the environment variable."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.env.windows', "Objeto com variáveis de ambiente adicionadas ao processo do Anagu IA para uso pelo terminal no Windows. Defina como `null` para remover a variável.") : localize('terminal.integrated.env.windows', "Object with environment variables that will be added to the VS Code process to be used by the terminal on Windows. Set to `null` to delete the environment variable."),
 		type: 'object',
 		additionalProperties: {
 			type: ['string', 'null']
@@ -505,18 +506,18 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		default: ' ()[]{}\',"`─‘’“”|'
 	},
 	[TerminalSettingId.EnableFileLinks]: {
-		description: localize('terminal.integrated.enableFileLinks', "Whether to enable file links in terminals. Links can be slow when working on a network drive in particular because each file link is verified against the file system. Changing this will take effect only in new terminals."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.enableFileLinks', "Controla se links para arquivos são habilitados nos terminais. Eles podem ficar lentos em unidades de rede, pois cada link é verificado no sistema de arquivos. A alteração afeta apenas novos terminais.") : localize('terminal.integrated.enableFileLinks', "Whether to enable file links in terminals. Links can be slow when working on a network drive in particular because each file link is verified against the file system. Changing this will take effect only in new terminals."),
 		type: 'string',
 		enum: ['off', 'on', 'notRemote'],
 		enumDescriptions: [
-			localize('enableFileLinks.off', "Always off."),
-			localize('enableFileLinks.on', "Always on."),
-			localize('enableFileLinks.notRemote', "Enable only when not in a remote workspace.")
+			branding.isAnagu ? localize('anagu.enableFileLinks.off', "Sempre desativado.") : localize('enableFileLinks.off', "Always off."),
+			branding.isAnagu ? localize('anagu.enableFileLinks.on', "Sempre ativado.") : localize('enableFileLinks.on', "Always on."),
+			branding.isAnagu ? localize('anagu.enableFileLinks.notRemote', "Ativar somente quando não estiver em um workspace remoto.") : localize('enableFileLinks.notRemote', "Enable only when not in a remote workspace.")
 		],
 		default: 'on'
 	},
 	[TerminalSettingId.AllowedLinkSchemes]: {
-		description: localize('terminal.integrated.allowedLinkSchemes', "An array of strings containing the URI schemes that the terminal is allowed to open links for. By default, only a small subset of possible schemes are allowed for security reasons."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.allowedLinkSchemes', "Lista de esquemas de URI cujos links o terminal pode abrir. Por segurança, apenas um pequeno conjunto é permitido por padrão.") : localize('terminal.integrated.allowedLinkSchemes', "An array of strings containing the URI schemes that the terminal is allowed to open links for. By default, only a small subset of possible schemes are allowed for security reasons."),
 		type: 'array',
 		items: {
 			type: 'string'
@@ -534,41 +535,41 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		type: 'string',
 		enum: ['6', '11'],
 		enumDescriptions: [
-			localize('terminal.integrated.unicodeVersion.six', "Version 6 of Unicode. This is an older version which should work better on older systems."),
-			localize('terminal.integrated.unicodeVersion.eleven', "Version 11 of Unicode. This version provides better support on modern systems that use modern versions of Unicode.")
+			branding.isAnagu ? localize('anagu.terminal.integrated.unicodeVersion.six', "Versão 6 do Unicode. É uma versão mais antiga, com melhor compatibilidade em sistemas antigos.") : localize('terminal.integrated.unicodeVersion.six', "Version 6 of Unicode. This is an older version which should work better on older systems."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.unicodeVersion.eleven', "Versão 11 do Unicode. Oferece melhor suporte em sistemas modernos.") : localize('terminal.integrated.unicodeVersion.eleven', "Version 11 of Unicode. This version provides better support on modern systems that use modern versions of Unicode.")
 		],
 		default: '11',
-		description: localize('terminal.integrated.unicodeVersion', "Controls what version of Unicode to use when evaluating the width of characters in the terminal. If you experience emoji or other wide characters not taking up the right amount of space or backspace either deleting too much or too little then you may want to try tweaking this setting.")
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.unicodeVersion', "Controla a versão do Unicode usada para calcular a largura dos caracteres no terminal. Ajuste esta opção caso emojis ou caracteres largos ocupem espaço incorreto ou o Backspace apague caracteres demais ou de menos.") : localize('terminal.integrated.unicodeVersion', "Controls what version of Unicode to use when evaluating the width of characters in the terminal. If you experience emoji or other wide characters not taking up the right amount of space or backspace either deleting too much or too little then you may want to try tweaking this setting.")
 	},
 	[TerminalSettingId.EnablePersistentSessions]: {
-		description: localize('terminal.integrated.enablePersistentSessions', "Persist terminal sessions/history for the workspace across window reloads."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.enablePersistentSessions', "Mantém as sessões e o histórico do terminal no workspace após recarregar a janela.") : localize('terminal.integrated.enablePersistentSessions', "Persist terminal sessions/history for the workspace across window reloads."),
 		type: 'boolean',
 		default: true
 	},
 	[TerminalSettingId.PersistentSessionReviveProcess]: {
-		markdownDescription: localize('terminal.integrated.persistentSessionReviveProcess', "When the terminal process must be shut down (for example on window or application close), this determines when the previous terminal session contents/history should be restored and processes be recreated when the workspace is next opened.\n\nCaveats:\n\n- Restoring of the process current working directory depends on whether it is supported by the shell.\n- Time to persist the session during shutdown is limited, so it may be aborted when using high-latency remote connections."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.persistentSessionReviveProcess', "Quando o processo do terminal precisa ser encerrado, esta opção determina quando o conteúdo e o histórico da sessão anterior devem ser restaurados e os processos recriados na próxima abertura do workspace.\n\nObservações:\n\n- A restauração do diretório de trabalho atual depende do suporte do shell.\n- O tempo para persistir a sessão durante o encerramento é limitado e pode ser interrompido em conexões remotas de alta latência.") : localize('terminal.integrated.persistentSessionReviveProcess', "When the terminal process must be shut down (for example on window or application close), this determines when the previous terminal session contents/history should be restored and processes be recreated when the workspace is next opened.\n\nCaveats:\n\n- Restoring of the process current working directory depends on whether it is supported by the shell.\n- Time to persist the session during shutdown is limited, so it may be aborted when using high-latency remote connections."),
 		type: 'string',
 		enum: ['onExit', 'onExitAndWindowClose', 'never'],
 		markdownEnumDescriptions: [
-			localize('terminal.integrated.persistentSessionReviveProcess.onExit', "Revive the processes after the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu)."),
-			localize('terminal.integrated.persistentSessionReviveProcess.onExitAndWindowClose', "Revive the processes after the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu), or when the window is closed."),
-			localize('terminal.integrated.persistentSessionReviveProcess.never', "Never restore the terminal buffers or recreate the process.")
+			branding.isAnagu ? localize('anagu.terminal.integrated.persistentSessionReviveProcess.onExit', "Restaurar os processos após fechar a última janela no Windows/Linux ou ao executar o comando `workbench.action.quit`.") : localize('terminal.integrated.persistentSessionReviveProcess.onExit', "Revive the processes after the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu)."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.persistentSessionReviveProcess.onExitAndWindowClose', "Restaurar os processos após fechar a última janela no Windows/Linux, ao executar `workbench.action.quit` ou ao fechar a janela.") : localize('terminal.integrated.persistentSessionReviveProcess.onExitAndWindowClose', "Revive the processes after the last window is closed on Windows/Linux or when the `workbench.action.quit` command is triggered (command palette, keybinding, menu), or when the window is closed."),
+			branding.isAnagu ? localize('anagu.terminal.integrated.persistentSessionReviveProcess.never', "Nunca restaurar os buffers do terminal nem recriar o processo.") : localize('terminal.integrated.persistentSessionReviveProcess.never', "Never restore the terminal buffers or recreate the process.")
 		],
 		default: 'onExit'
 	},
 	[TerminalSettingId.HideOnStartup]: {
-		description: localize('terminal.integrated.hideOnStartup', "Whether to hide the terminal view on startup, avoiding creating a terminal when there are no persistent sessions."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.hideOnStartup', "Controla se a visualização do terminal deve ser ocultada na inicialização, evitando criar um terminal quando não houver sessões persistentes.") : localize('terminal.integrated.hideOnStartup', "Whether to hide the terminal view on startup, avoiding creating a terminal when there are no persistent sessions."),
 		type: 'string',
 		enum: ['never', 'whenEmpty', 'always'],
 		markdownEnumDescriptions: [
-			localize('hideOnStartup.never', "Never hide the terminal view on startup."),
-			localize('hideOnStartup.whenEmpty', "Only hide the terminal when there are no persistent sessions restored."),
-			localize('hideOnStartup.always', "Always hide the terminal, even when there are persistent sessions restored.")
+			branding.isAnagu ? localize('anagu.hideOnStartup.never', "Nunca ocultar a visualização do terminal na inicialização.") : localize('hideOnStartup.never', "Never hide the terminal view on startup."),
+			branding.isAnagu ? localize('anagu.hideOnStartup.whenEmpty', "Ocultar o terminal apenas quando nenhuma sessão persistente for restaurada.") : localize('hideOnStartup.whenEmpty', "Only hide the terminal when there are no persistent sessions restored."),
+			branding.isAnagu ? localize('anagu.hideOnStartup.always', "Sempre ocultar o terminal, mesmo quando houver sessões persistentes restauradas.") : localize('hideOnStartup.always', "Always hide the terminal, even when there are persistent sessions restored.")
 		],
 		default: 'never',
 	},
 	[TerminalSettingId.HideOnLastClosed]: {
-		description: localize('terminal.integrated.hideOnLastClosed', "Whether to hide the terminal view when the last terminal is closed. This will only happen when the terminal is the only visible view in the view container."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.hideOnLastClosed', "Controla se a visualização do terminal deve ser ocultada quando o último terminal for fechado. Isso ocorre apenas quando o terminal for a única visualização visível no contêiner.") : localize('terminal.integrated.hideOnLastClosed', "Whether to hide the terminal view when the last terminal is closed. This will only happen when the terminal is the only visible view in the view container."),
 		type: 'boolean',
 		default: true
 	},
@@ -615,14 +616,14 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.ShellIntegrationDecorationsEnabled]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.shellIntegration.decorationsEnabled', "When shell integration is enabled, adds a decoration for each command."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.decorationsEnabled', "Quando a integração com o shell está habilitada, adiciona uma decoração para cada comando.") : localize('terminal.integrated.shellIntegration.decorationsEnabled', "When shell integration is enabled, adds a decoration for each command."),
 		type: 'string',
 		enum: ['both', 'gutter', 'overviewRuler', 'never'],
 		enumDescriptions: [
-			localize('terminal.integrated.shellIntegration.decorationsEnabled.both', "Show decorations in the gutter (left) and overview ruler (right)"),
-			localize('terminal.integrated.shellIntegration.decorationsEnabled.gutter', "Show gutter decorations to the left of the terminal"),
-			localize('terminal.integrated.shellIntegration.decorationsEnabled.overviewRuler', "Show overview ruler decorations to the right of the terminal"),
-			localize('terminal.integrated.shellIntegration.decorationsEnabled.never', "Do not show decorations"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.decorationsEnabled.both', "Mostrar decorações na margem esquerda e na régua de visão geral à direita") : localize('terminal.integrated.shellIntegration.decorationsEnabled.both', "Show decorations in the gutter (left) and overview ruler (right)"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.decorationsEnabled.gutter', "Mostrar decorações na margem esquerda do terminal") : localize('terminal.integrated.shellIntegration.decorationsEnabled.gutter', "Show gutter decorations to the left of the terminal"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.decorationsEnabled.overviewRuler', "Mostrar decorações na régua de visão geral à direita do terminal") : localize('terminal.integrated.shellIntegration.decorationsEnabled.overviewRuler', "Show overview ruler decorations to the right of the terminal"),
+			branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.decorationsEnabled.never', "Não mostrar decorações") : localize('terminal.integrated.shellIntegration.decorationsEnabled.never', "Do not show decorations"),
 		],
 		default: 'both'
 	},
@@ -636,7 +637,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.ShellIntegrationQuickFixEnabled]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.shellIntegration.quickFixEnabled', "When shell integration is enabled, enables quick fixes for terminal commands that appear as a lightbulb or sparkle icon to the left of the prompt."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.shellIntegration.quickFixEnabled', "Quando a integração com o shell está habilitada, ativa correções rápidas para comandos do terminal, exibidas como ícone de lâmpada ou brilho à esquerda do prompt.") : localize('terminal.integrated.shellIntegration.quickFixEnabled', "When shell integration is enabled, enables quick fixes for terminal commands that appear as a lightbulb or sparkle icon to the left of the prompt."),
 		type: 'boolean',
 		default: true
 	},
@@ -646,7 +647,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 		default: product.quality !== 'stable'
 	},
 	[TerminalSettingId.SmoothScrolling]: {
-		markdownDescription: localize('terminal.integrated.smoothScrolling', "Controls whether the terminal will scroll using an animation."),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.smoothScrolling', "Controla se a rolagem do terminal usa animação.") : localize('terminal.integrated.smoothScrolling', "Controls whether the terminal will scroll using an animation."),
 		type: 'boolean',
 		default: false
 	},
@@ -657,7 +658,7 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.EnableImages]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.enableImages', "Enables image support in the terminal, this will only work when {0} is enabled. Sixel and iTerm's inline image protocol are supported on Linux and macOS. The kitty graphics protocol is supported on all platforms. On Windows, all image protocols will only work for versions of ConPTY >= v2 which is shipped with Windows itself, see also {1}. Images will currently not be restored between window reloads/reconnects. When enabled, transparency mode is also turned on in the terminal.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.WindowsUseConptyDll}#\``),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.enableImages', "Habilita o suporte a imagens no terminal; isso funciona apenas quando {0} está habilitado. Os protocolos Sixel e de imagem embutida do iTerm são compatíveis com Linux e macOS. O protocolo gráfico kitty funciona em todas as plataformas. No Windows, os protocolos de imagem exigem ConPTY v2 ou superior; consulte também {1}. As imagens não são restauradas após recarregamentos ou reconexões. Quando habilitado, o modo de transparência também é ativado.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.WindowsUseConptyDll}#\``) : localize('terminal.integrated.enableImages', "Enables image support in the terminal, this will only work when {0} is enabled. Sixel and iTerm's inline image protocol are supported on Linux and macOS. The kitty graphics protocol is supported on all platforms. On Windows, all image protocols will only work for versions of ConPTY >= v2 which is shipped with Windows itself, see also {1}. Images will currently not be restored between window reloads/reconnects. When enabled, transparency mode is also turned on in the terminal.", `\`#${TerminalSettingId.GpuAcceleration}#\``, `\`#${TerminalSettingId.WindowsUseConptyDll}#\``),
 		type: 'boolean',
 		default: false
 	},
@@ -674,26 +675,26 @@ const terminalConfiguration: IStringDictionary<IConfigurationPropertySchema> = {
 	},
 	[TerminalSettingId.AllowInUntrustedWorkspace]: {
 		restricted: true,
-		markdownDescription: localize('terminal.integrated.allowInUntrustedWorkspace', "Controls whether terminals can be created in an untrusted workspace.\n\n**This feature bypasses a security protection that prevents terminals from launching in untrusted workspaces. The reason this is a security risk is because shells are often set up to potentially execute code automatically based on the contents of the current working directory. This should be safe to use provided your shell is set up in such a way that code execution in the folder never happens.**"),
+		markdownDescription: branding.isAnagu ? localize('anagu.terminal.integrated.allowInUntrustedWorkspace', "Controla se terminais podem ser criados em um workspace não confiável.\n\n**Este recurso ignora uma proteção de segurança que impede a abertura de terminais em workspaces não confiáveis. Isso é arriscado porque shells podem executar código automaticamente com base no conteúdo do diretório atual. Use apenas quando seu shell estiver configurado para nunca executar código automaticamente na pasta.**") : localize('terminal.integrated.allowInUntrustedWorkspace', "Controls whether terminals can be created in an untrusted workspace.\n\n**This feature bypasses a security protection that prevents terminals from launching in untrusted workspaces. The reason this is a security risk is because shells are often set up to potentially execute code automatically based on the contents of the current working directory. This should be safe to use provided your shell is set up in such a way that code execution in the folder never happens.**"),
 		type: 'boolean',
 		default: false
 	},
 	[TerminalSettingId.DeveloperPtyHostLatency]: {
-		description: localize('terminal.integrated.developer.ptyHost.latency', "Simulated latency in milliseconds applied to all calls made to the pty host. This is useful for testing terminal behavior under high latency conditions."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.developer.ptyHost.latency', "Latência simulada, em milissegundos, aplicada a todas as chamadas ao host PTY. Útil para testar o terminal em condições de alta latência.") : localize('terminal.integrated.developer.ptyHost.latency', "Simulated latency in milliseconds applied to all calls made to the pty host. This is useful for testing terminal behavior under high latency conditions."),
 		type: 'number',
 		minimum: 0,
 		default: 0,
 		tags: ['advanced']
 	},
 	[TerminalSettingId.DeveloperPtyHostStartupDelay]: {
-		description: localize('terminal.integrated.developer.ptyHost.startupDelay', "Simulated startup delay in milliseconds for the pty host process. This is useful for testing terminal initialization under slow startup conditions."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.developer.ptyHost.startupDelay', "Atraso simulado de inicialização, em milissegundos, para o processo do host PTY. Útil para testar a inicialização do terminal em condições lentas.") : localize('terminal.integrated.developer.ptyHost.startupDelay', "Simulated startup delay in milliseconds for the pty host process. This is useful for testing terminal initialization under slow startup conditions."),
 		type: 'number',
 		minimum: 0,
 		default: 0,
 		tags: ['advanced']
 	},
 	[TerminalSettingId.DevMode]: {
-		description: localize('terminal.integrated.developer.devMode', "Enable developer mode for the terminal. This shows additional debug information and visualizations for shell integration sequences."),
+		description: branding.isAnagu ? localize('anagu.terminal.integrated.developer.devMode', "Habilita o modo de desenvolvedor do terminal. Exibe informações adicionais de depuração e visualizações das sequências de integração com o shell.") : localize('terminal.integrated.developer.devMode', "Enable developer mode for the terminal. This shows additional debug information and visualizations for shell integration sequences."),
 		type: 'boolean',
 		default: false,
 		tags: ['advanced']
@@ -706,7 +707,7 @@ export async function registerTerminalConfiguration(getFontSnippets: () => Promi
 	configurationRegistry.registerConfiguration({
 		id: 'terminal',
 		order: 100,
-		title: localize('terminalIntegratedConfigurationTitle', "Integrated Terminal"),
+		title: branding.isAnagu ? localize('anagu.terminalIntegratedConfigurationTitle', "Terminal Integrado") : localize('terminalIntegratedConfigurationTitle', "Integrated Terminal"),
 		type: 'object',
 		properties: terminalConfiguration,
 	});

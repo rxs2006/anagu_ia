@@ -12,6 +12,7 @@ import { IThemeService } from '../../../../platform/theme/common/themeService.js
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { ITerminalConfigurationService, ITerminalGroupService, ITerminalInstance, ITerminalService, ITerminalEditingService, TerminalDataTransfers } from './terminal.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import * as DOM from '../../../../base/browser/dom.js';
 import { IInstantiationService } from '../../../../platform/instantiation/common/instantiation.js';
 import { ActionBar } from '../../../../base/browser/ui/actionbar/actionbar.js';
@@ -455,7 +456,7 @@ class TerminalTabsRenderer implements IListRenderer<ITerminalInstance, ITerminal
 					};
 				}
 			},
-			ariaLabel: localize('terminalInputAriaLabel', "Type terminal name. Press Enter to confirm or Escape to cancel."),
+			ariaLabel: branding.isAnagu ? localize('anagu.terminalInputAriaLabel','Digite o nome do terminal. Pressione Enter para confirmar ou Esc para cancelar.') : localize('terminalInputAriaLabel', "Type terminal name. Press Enter to confirm or Escape to cancel."),
 			inputBoxStyles: defaultInputBoxStyles
 		});
 		inputBox.element.style.height = '22px';
@@ -587,7 +588,7 @@ class TerminalTabsAccessibilityProvider implements IListAccessibilityProvider<IT
 	) { }
 
 	getWidgetAriaLabel(): string {
-		return localize('terminal.tabs', "Terminal tabs");
+		return branding.isAnagu ? localize('anagu.terminal.tabs','Abas do Terminal') : localize('terminal.tabs', "Terminal tabs");
 	}
 
 	getAriaLabel(instance: ITerminalInstance): string {
@@ -603,7 +604,7 @@ class TerminalTabsAccessibilityProvider implements IListAccessibilityProvider<IT
 					`The terminal's split number`,
 					`The terminal group's total split number`
 				]
-			}, "Terminal {0} {1}, split {2} of {3}", instance.instanceId, instance.title, terminalIndex + 1, tab.terminalInstances.length);
+			}, branding.isAnagu ? "Terminal {0} {1}, divisão {2} de {3}" : "Terminal {0} {1}, split {2} of {3}", instance.instanceId, instance.title, terminalIndex + 1, tab.terminalInstances.length);
 		} else {
 			ariaLabel = localize({
 				key: 'terminalAriaLabel',
@@ -611,7 +612,7 @@ class TerminalTabsAccessibilityProvider implements IListAccessibilityProvider<IT
 					`The terminal's ID`,
 					`The terminal's title`
 				]
-			}, "Terminal {0} {1}", instance.instanceId, instance.title);
+			}, branding.isAnagu ? "Terminal {0} {1}" : "Terminal {0} {1}", instance.instanceId, instance.title);
 		}
 		return ariaLabel;
 	}
@@ -808,7 +809,7 @@ class TerminalTabsDragAndDrop extends Disposable implements IListDragAndDrop<ITe
 }
 
 class TabDecorationsProvider extends Disposable implements IDecorationsProvider {
-	readonly label: string = localize('label', "Terminal");
+	readonly label: string = branding.isAnagu ? localize('anagu.label','Terminal') : localize('label', 'Terminal');
 
 	private readonly _onDidChange = this._register(new Emitter<URI[]>());
 	readonly onDidChange = this._onDidChange.event;

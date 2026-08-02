@@ -8,6 +8,7 @@ import { asArray } from '../../../../base/common/arrays.js';
 import { MarkdownString } from '../../../../base/common/htmlContent.js';
 import { basename } from '../../../../base/common/path.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { StorageScope, StorageTarget, type IStorageService } from '../../../../platform/storage/common/storage.js';
 import type { ITerminalStatusHoverAction } from '../common/terminal.js';
 import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
@@ -34,7 +35,7 @@ export function getInstanceHoverInfo(instance: ITerminalInstance, storageService
 	}
 	actions.push({
 		commandId: 'toggleDetailedInfo',
-		label: showDetailed ? localize('hideDetails', 'Hide Details') : localize('showDetails', 'Show Details'),
+		label: showDetailed ? (branding.isAnagu ? localize('anagu.hideDetails','Ocultar Detalhes') : localize('hideDetails','Hide Details')) : (branding.isAnagu ? localize('anagu.showDetails','Mostrar Detalhes') : localize('showDetails','Show Details')),
 		run() {
 			storageService.store(TerminalStorageKeys.TabsShowDetailed, (showDetailed + 1) % 2, StorageScope.APPLICATION, StorageTarget.USER);
 		},
@@ -68,7 +69,7 @@ export function getShellProcessTooltip(instance: ITerminalInstance, showDetailed
 			commandLine += ` ${args}`;
 		}
 
-		lines.push(localize('shellProcessTooltip.commandLine', 'Command line: {0}', commandLine));
+		lines.push(branding.isAnagu ? localize('anagu.shellProcessTooltip.commandLine','Linha de comando: {0}', commandLine) : localize('shellProcessTooltip.commandLine','Command line: {0}', commandLine));
 	}
 
 	return lines.length ? `\n\n---\n\n${lines.join('\n')}` : '';

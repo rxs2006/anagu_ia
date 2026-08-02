@@ -5,6 +5,7 @@
 
 import { editorOverviewRulerBorder } from '../../../../editor/common/core/editorColorRegistry.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 import { registerColor, ColorIdentifier, ColorDefaults, editorFindMatch, editorFindMatchHighlight, overviewRulerFindMatchForeground, editorSelectionBackground, transparent, editorHoverHighlight } from '../../../../platform/theme/common/colorRegistry.js';
 import { EDITOR_DRAG_AND_DROP_BACKGROUND, PANEL_BORDER, TAB_ACTIVE_BORDER } from '../../../common/theme.js';
@@ -15,49 +16,49 @@ import { EDITOR_DRAG_AND_DROP_BACKGROUND, PANEL_BORDER, TAB_ACTIVE_BORDER } from
  */
 export const ansiColorIdentifiers: ColorIdentifier[] = [];
 
-export const TERMINAL_BACKGROUND_COLOR = registerColor('terminal.background', null, nls.localize('terminal.background', 'The background color of the terminal, this allows coloring the terminal differently to the panel.'));
+export const TERMINAL_BACKGROUND_COLOR = registerColor('terminal.background', null, branding.isAnagu ? nls.localize('anagu.terminal.background', 'Cor de fundo do terminal. Permite usar uma cor diferente da do painel.') : nls.localize('terminal.background', 'The background color of the terminal, this allows coloring the terminal differently to the panel.')));
 export const TERMINAL_FOREGROUND_COLOR = registerColor('terminal.foreground', {
 	light: '#333333',
 	dark: '#CCCCCC',
 	hcDark: '#FFFFFF',
 	hcLight: '#292929'
-}, nls.localize('terminal.foreground', 'The foreground color of the terminal.'));
-export const TERMINAL_CURSOR_FOREGROUND_COLOR = registerColor('terminalCursor.foreground', null, nls.localize('terminalCursor.foreground', 'The foreground color of the terminal cursor.'));
-export const TERMINAL_CURSOR_BACKGROUND_COLOR = registerColor('terminalCursor.background', null, nls.localize('terminalCursor.background', 'The background color of the terminal cursor. Allows customizing the color of a character overlapped by a block cursor.'));
-export const TERMINAL_SELECTION_BACKGROUND_COLOR = registerColor('terminal.selectionBackground', editorSelectionBackground, nls.localize('terminal.selectionBackground', 'The selection background color of the terminal.'));
+}, branding.isAnagu ? nls.localize('anagu.terminal.foreground', 'Cor do texto do terminal.') : nls.localize('terminal.foreground', 'The foreground color of the terminal.')));
+export const TERMINAL_CURSOR_FOREGROUND_COLOR = registerColor('terminalCursor.foreground', null, branding.isAnagu ? nls.localize('anagu.terminalCursor.foreground', 'Cor do cursor do terminal.') : nls.localize('terminalCursor.foreground', 'The foreground color of the terminal cursor.')));
+export const TERMINAL_CURSOR_BACKGROUND_COLOR = registerColor('terminalCursor.background', null, branding.isAnagu ? nls.localize('anagu.terminalCursor.background', 'Cor de fundo do cursor do terminal. Permite personalizar a cor do caractere coberto pelo cursor em bloco.') : nls.localize('terminalCursor.background', 'The background color of the terminal cursor. Allows customizing the color of a character overlapped by a block cursor.')));
+export const TERMINAL_SELECTION_BACKGROUND_COLOR = registerColor('terminal.selectionBackground', editorSelectionBackground, branding.isAnagu ? nls.localize('anagu.terminal.selectionBackground', 'Cor de fundo da seleção do terminal.') : nls.localize('terminal.selectionBackground', 'The selection background color of the terminal.')));
 export const TERMINAL_INACTIVE_SELECTION_BACKGROUND_COLOR = registerColor('terminal.inactiveSelectionBackground', {
 	light: transparent(TERMINAL_SELECTION_BACKGROUND_COLOR, 0.5),
 	dark: transparent(TERMINAL_SELECTION_BACKGROUND_COLOR, 0.5),
 	hcDark: transparent(TERMINAL_SELECTION_BACKGROUND_COLOR, 0.7),
 	hcLight: transparent(TERMINAL_SELECTION_BACKGROUND_COLOR, 0.5)
-}, nls.localize('terminal.inactiveSelectionBackground', 'The selection background color of the terminal when it does not have focus.'));
+}, branding.isAnagu ? nls.localize('anagu.terminal.inactiveSelectionBackground', 'Cor de fundo da seleção quando o terminal não está em foco.') : nls.localize('terminal.inactiveSelectionBackground', 'The selection background color of the terminal when it does not have focus.')));
 export const TERMINAL_SELECTION_FOREGROUND_COLOR = registerColor('terminal.selectionForeground', {
 	light: null,
 	dark: null,
 	hcDark: '#000000',
 	hcLight: '#ffffff'
-}, nls.localize('terminal.selectionForeground', 'The selection foreground color of the terminal. When this is null the selection foreground will be retained and have the minimum contrast ratio feature applied.'));
+}, branding.isAnagu ? nls.localize('anagu.terminal.selectionForeground', 'Cor do texto da seleção do terminal. Quando nula, a cor original é mantida com contraste mínimo aplicado.') : nls.localize('terminal.selectionForeground', 'The selection foreground color of the terminal. When this is null the selection foreground will be retained and have the minimum contrast ratio feature applied.')));
 export const TERMINAL_COMMAND_DECORATION_DEFAULT_BACKGROUND_COLOR = registerColor('terminalCommandDecoration.defaultBackground', {
 	light: '#00000040',
 	dark: '#ffffff40',
 	hcDark: '#ffffff80',
 	hcLight: '#00000040',
-}, nls.localize('terminalCommandDecoration.defaultBackground', 'The default terminal command decoration background color.'));
+}, branding.isAnagu ? nls.localize('anagu.terminalCommandDecoration.defaultBackground', 'Cor de fundo padrão das decorações de comandos do terminal.') : nls.localize('terminalCommandDecoration.defaultBackground', 'The default terminal command decoration background color.')));
 export const TERMINAL_COMMAND_DECORATION_SUCCESS_BACKGROUND_COLOR = registerColor('terminalCommandDecoration.successBackground', {
 	dark: '#1B81A8',
 	light: '#2090D3',
 	hcDark: '#1B81A8',
 	hcLight: '#007100'
-}, nls.localize('terminalCommandDecoration.successBackground', 'The terminal command decoration background color for successful commands.'));
+}, branding.isAnagu ? nls.localize('anagu.terminalCommandDecoration.successBackground', 'Cor de fundo das decorações para comandos executados com sucesso.') : nls.localize('terminalCommandDecoration.successBackground', 'The terminal command decoration background color for successful commands.')));
 export const TERMINAL_COMMAND_DECORATION_ERROR_BACKGROUND_COLOR = registerColor('terminalCommandDecoration.errorBackground', {
 	dark: '#F14C4C',
 	light: '#E51400',
 	hcDark: '#F14C4C',
 	hcLight: '#B5200D'
-}, nls.localize('terminalCommandDecoration.errorBackground', 'The terminal command decoration background color for error commands.'));
-export const TERMINAL_OVERVIEW_RULER_CURSOR_FOREGROUND_COLOR = registerColor('terminalOverviewRuler.cursorForeground', '#A0A0A0CC', nls.localize('terminalOverviewRuler.cursorForeground', 'The overview ruler cursor color.'));
-export const TERMINAL_BORDER_COLOR = registerColor('terminal.border', PANEL_BORDER, nls.localize('terminal.border', 'The color of the border that separates split panes within the terminal. This defaults to panel.border.'));
-export const TERMINAL_OVERVIEW_RULER_BORDER_COLOR = registerColor('terminalOverviewRuler.border', editorOverviewRulerBorder, nls.localize('terminalOverviewRuler.border', 'The overview ruler left-side border color.'));
+}, branding.isAnagu ? nls.localize('anagu.terminalCommandDecoration.errorBackground', 'Cor de fundo das decorações para comandos com erro.') : nls.localize('terminalCommandDecoration.errorBackground', 'The terminal command decoration background color for error commands.')));
+export const TERMINAL_OVERVIEW_RULER_CURSOR_FOREGROUND_COLOR = registerColor('terminalOverviewRuler.cursorForeground', '#A0A0A0CC', branding.isAnagu ? nls.localize('anagu.terminalOverviewRuler.cursorForeground', 'Cor do cursor na régua de visão geral.') : nls.localize('terminalOverviewRuler.cursorForeground', 'The overview ruler cursor color.')));
+export const TERMINAL_BORDER_COLOR = registerColor('terminal.border', PANEL_BORDER, branding.isAnagu ? nls.localize('anagu.terminal.border', 'Cor da borda que separa painéis divididos do terminal. O padrão é panel.border.') : nls.localize('terminal.border', 'The color of the border that separates split panes within the terminal. This defaults to panel.border.')));
+export const TERMINAL_OVERVIEW_RULER_BORDER_COLOR = registerColor('terminalOverviewRuler.border', editorOverviewRulerBorder, branding.isAnagu ? nls.localize('anagu.terminalOverviewRuler.border', 'Cor da borda esquerda da régua de visão geral.') : nls.localize('terminalOverviewRuler.border', 'The overview ruler left-side border color.')));
 export const TERMINAL_FIND_MATCH_BACKGROUND_COLOR = registerColor('terminal.findMatchBackground', {
 	dark: editorFindMatch,
 	light: editorFindMatch,
@@ -71,7 +72,7 @@ export const TERMINAL_FIND_MATCH_BORDER_COLOR = registerColor('terminal.findMatc
 	light: null,
 	hcDark: '#f38518',
 	hcLight: '#0F4A85'
-}, nls.localize('terminal.findMatchBorder', 'Border color of the current search match in the terminal.'));
+}, branding.isAnagu ? nls.localize('anagu.terminal.findMatchBorder', 'Cor da borda da ocorrência atual da pesquisa no terminal.') : nls.localize('terminal.findMatchBorder', 'Border color of the current search match in the terminal.')));
 export const TERMINAL_FIND_MATCH_HIGHLIGHT_BACKGROUND_COLOR = registerColor('terminal.findMatchHighlightBackground', {
 	dark: editorFindMatchHighlight,
 	light: editorFindMatchHighlight,
@@ -83,21 +84,21 @@ export const TERMINAL_FIND_MATCH_HIGHLIGHT_BORDER_COLOR = registerColor('termina
 	light: null,
 	hcDark: '#f38518',
 	hcLight: '#0F4A85'
-}, nls.localize('terminal.findMatchHighlightBorder', 'Border color of the other search matches in the terminal.'));
+}, branding.isAnagu ? nls.localize('anagu.terminal.findMatchHighlightBorder', 'Cor da borda das demais ocorrências da pesquisa no terminal.') : nls.localize('terminal.findMatchHighlightBorder', 'Border color of the other search matches in the terminal.')));
 export const TERMINAL_OVERVIEW_RULER_FIND_MATCH_FOREGROUND_COLOR = registerColor('terminalOverviewRuler.findMatchForeground', {
 	dark: overviewRulerFindMatchForeground,
 	light: overviewRulerFindMatchForeground,
 	hcDark: '#f38518',
 	hcLight: '#0F4A85'
-}, nls.localize('terminalOverviewRuler.findMatchHighlightForeground', 'Overview ruler marker color for find matches in the terminal.'));
+}, branding.isAnagu ? nls.localize('anagu.terminalOverviewRuler.findMatchHighlightForeground', 'Cor dos marcadores da régua de visão geral para ocorrências da pesquisa no terminal.') : nls.localize('terminalOverviewRuler.findMatchHighlightForeground', 'Overview ruler marker color for find matches in the terminal.')));
 export const TERMINAL_DRAG_AND_DROP_BACKGROUND = registerColor('terminal.dropBackground', EDITOR_DRAG_AND_DROP_BACKGROUND, nls.localize('terminal.dragAndDropBackground', "Background color when dragging on top of terminals. The color should have transparency so that the terminal contents can still shine through."), true);
-export const TERMINAL_TAB_ACTIVE_BORDER = registerColor('terminal.tab.activeBorder', TAB_ACTIVE_BORDER, nls.localize('terminal.tab.activeBorder', 'Border on the side of the terminal tab in the panel. This defaults to tab.activeBorder.'));
+export const TERMINAL_TAB_ACTIVE_BORDER = registerColor('terminal.tab.activeBorder', TAB_ACTIVE_BORDER, branding.isAnagu ? nls.localize('anagu.terminal.tab.activeBorder', 'Borda lateral da aba do terminal no painel. O padrão é tab.activeBorder.') : nls.localize('terminal.tab.activeBorder', 'Border on the side of the terminal tab in the panel. This defaults to tab.activeBorder.')));
 export const TERMINAL_INITIAL_HINT_FOREGROUND = registerColor('terminal.initialHintForeground', {
 	dark: '#ffffff56',
 	light: '#0007',
 	hcDark: null,
 	hcLight: null
-}, nls.localize('terminalInitialHintForeground', 'Foreground color of the terminal initial hint.'));
+}, branding.isAnagu ? nls.localize('anagu.terminalInitialHintForeground', 'Cor do texto da dica inicial do terminal.') : nls.localize('terminalInitialHintForeground', 'Foreground color of the terminal initial hint.')));
 
 export const ansiColorMap: { [key: string]: { index: number; defaults: ColorDefaults } } = {
 	'terminal.ansiBlack': {

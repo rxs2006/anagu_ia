@@ -18,6 +18,7 @@ import { IContextMenuService } from '../../../../platform/contextview/browser/co
 import { TerminalSettingId } from '../../../../platform/terminal/common/terminal.js';
 import { IStorageService, StorageScope, StorageTarget } from '../../../../platform/storage/common/storage.js';
 import { localize } from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { openContextMenu } from './terminalContextMenu.js';
 import { TerminalStorageKeys } from '../common/terminalStorageKeys.js';
 import { TerminalContextKeys } from '../common/terminalContextKey.js';
@@ -551,13 +552,34 @@ export class TerminalTabbedView extends Disposable {
 		return [
 			new Separator(),
 			this._configurationService.inspect(TerminalSettingId.TabsLocation).userValue === 'left' ?
-				new Action('moveRight', localize('moveTabsRight', "Move Tabs Right"), undefined, undefined, async () => {
+				new Action(
+					'moveRight',
+					branding.isAnagu
+						? localize('anagu.moveTabsRight', "Mover Abas para a Direita")
+						: localize('moveTabsRight', "Move Tabs Right"),
+					undefined,
+					undefined,
+					async () => {
 					this._configurationService.updateValue(TerminalSettingId.TabsLocation, 'right');
 				}) :
-				new Action('moveLeft', localize('moveTabsLeft', "Move Tabs Left"), undefined, undefined, async () => {
+				new Action(
+					'moveLeft',
+					branding.isAnagu
+						? localize('anagu.moveTabsLeft', "Mover Abas para a Esquerda")
+						: localize('moveTabsLeft', "Move Tabs Left"),
+					undefined,
+					undefined,
+					async () => {
 					this._configurationService.updateValue(TerminalSettingId.TabsLocation, 'left');
 				}),
-			new Action('hideTabs', localize('hideTabs', "Hide Tabs"), undefined, undefined, async () => {
+			new Action(
+				'hideTabs',
+				branding.isAnagu
+					? localize('anagu.hideTabs', "Ocultar Abas")
+					: localize('hideTabs', "Hide Tabs"),
+				undefined,
+				undefined,
+				async () => {
 				this._configurationService.updateValue(TerminalSettingId.TabsEnabled, false);
 			})
 		];

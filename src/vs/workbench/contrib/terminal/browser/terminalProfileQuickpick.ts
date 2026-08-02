@@ -10,6 +10,7 @@ import { IExtensionTerminalProfile, ITerminalProfile, ITerminalProfileObject, Te
 import { getUriClasses, getColorClass, createColorStyleElement } from './terminalIcon.js';
 import { configureTerminalProfileIcon } from './terminalIcons.js';
 import * as nls from '../../../../nls.js';
+import { branding } from '../../../../anagu/common/branding.js';
 import { IThemeService } from '../../../../platform/theme/common/themeService.js';
 import { ThemeIcon } from '../../../../base/common/themables.js';
 import { ITerminalProfileResolverService, ITerminalProfileService } from '../common/terminal.js';
@@ -117,7 +118,7 @@ export class TerminalProfileQuickpick {
 		const defaultProfileName = this._terminalProfileService.getDefaultProfileName();
 		let keyMods: IKeyMods | undefined;
 		const options: IPickOptions<IProfileQuickPickItem> = {
-			placeHolder: type === 'createInstance' ? nls.localize('terminal.integrated.selectProfileToCreate', "Select the terminal profile to create") : nls.localize('terminal.integrated.chooseDefaultProfile', "Select your default terminal profile"),
+			placeHolder: type === 'createInstance' ? (branding.isAnagu ? nls.localize('anagu.selectProfileToCreate', "Selecione o perfil de terminal a ser criado") : nls.localize('terminal.integrated.selectProfileToCreate', "Select the terminal profile to create")) : (branding.isAnagu ? nls.localize('anagu.chooseDefaultProfile', "Selecione o perfil padrão do terminal") : nls.localize('terminal.integrated.chooseDefaultProfile', "Select your default terminal profile")),
 			onDidTriggerItemButton: async (context) => {
 				// Get the user's explicit permission to use a potentially unsafe path
 				if (!await this._isProfileSafe(context.item.profile)) {
@@ -129,11 +130,11 @@ export class TerminalProfileQuickpick {
 				const configProfiles: { [key: string]: ITerminalExecutable | null | undefined } = this._configurationService.getValue(TerminalSettingPrefix.Profiles + platformKey);
 				const existingProfiles = !!configProfiles ? Object.keys(configProfiles) : [];
 				const name = await this._quickInputService.input({
-					prompt: nls.localize('enterTerminalProfileName', "Enter terminal profile name"),
+					prompt: branding.isAnagu ? nls.localize('anagu.enterTerminalProfileName', "Digite o nome do perfil do terminal") : nls.localize('enterTerminalProfileName', "Enter terminal profile name"),
 					value: context.item.profile.profileName,
 					validateInput: async input => {
 						if (existingProfiles.includes(input)) {
-							return nls.localize('terminalProfileAlreadyExists', "A terminal profile already exists with that name");
+							return branding.isAnagu ? nls.localize('anagu.terminalProfileAlreadyExists', "Já existe um perfil de terminal com esse nome") : nls.localize('terminalProfileAlreadyExists', "A terminal profile already exists with that name");
 						}
 						return undefined;
 					}
@@ -156,11 +157,11 @@ export class TerminalProfileQuickpick {
 		const autoDetectedProfiles = profiles.filter(e => e.isAutoDetected);
 
 		if (configProfiles.length > 0) {
-			quickPickItems.push({ type: 'separator', label: nls.localize('terminalProfiles', "profiles") });
+			quickPickItems.push({ type: 'separator', label: branding.isAnagu ? nls.localize('anagu.terminalProfiles', 'Perfis') : nls.localize('terminalProfiles', "profiles") });
 			quickPickItems.push(...this._sortProfileQuickPickItems(configProfiles.map(e => this._createProfileQuickPickItem(e)), defaultProfileName!));
 		}
 
-		quickPickItems.push({ type: 'separator', label: nls.localize('ICreateContributedTerminalProfileOptions', "contributed") });
+		quickPickItems.push({ type: 'separator', label: branding.isAnagu ? nls.localize('anagu.contributed', 'Contribuídos') : nls.localize('ICreateContributedTerminalProfileOptions', "contributed") });
 		const contributedProfiles: IProfileQuickPickItem[] = [];
 		for (const contributed of this._terminalProfileService.contributedProfiles) {
 			let icon: ThemeIcon | undefined;
@@ -203,7 +204,7 @@ export class TerminalProfileQuickpick {
 		}
 
 		if (autoDetectedProfiles.length > 0) {
-			quickPickItems.push({ type: 'separator', label: nls.localize('terminalProfiles.detected', "detected") });
+			quickPickItems.push({ type: 'separator', label: branding.isAnagu ? nls.localize('anagu.detected', 'Detectados') : nls.localize('terminalProfiles.detected', "detected") });
 			quickPickItems.push(...this._sortProfileQuickPickItems(autoDetectedProfiles.map(e => this._createProfileQuickPickItem(e)), defaultProfileName!));
 		}
 		const colorStyleDisposable = createColorStyleElement(this._themeService.getColorTheme());
@@ -253,12 +254,12 @@ export class TerminalProfileQuickpick {
 			// possible so the message is optimized for a single path.
 			const handle = this._notificationService.prompt(
 				Severity.Warning,
-				nls.localize('unsafePathWarning', 'This terminal profile uses a potentially unsafe path that can be modified by another user: {0}. Are you sure you want to use it?', `"${unsafePaths.join(',')}"`),
+				branding.isAnagu ? nls.localize('anagu.unsafePathWarning', 'Este perfil de terminal utiliza um caminho potencialmente inseguro que pode ser alterado por outro usuário: {0}. Tem certeza de que deseja utilizá-lo?') : nls.localize('unsafePathWarning', 'This terminal profile uses a potentially unsafe path that can be modified by another user: {0}. Are you sure you want to use it?', `"${unsafePaths.join(',')}"`),
 				[{
-					label: nls.localize('yes', 'Yes'),
+					label: branding.isAnagu ? nls.localize('anagu.yes','Sim') : nls.localize('yes','Yes'),
 					run: () => r(true)
 				}, {
-					label: nls.localize('cancel', 'Cancel'),
+					label: branding.isAnagu ? nls.localize('anagu.cancel','Cancelar') : nls.localize('cancel','Cancel'),
 					run: () => r(false)
 				}]
 			);
@@ -271,7 +272,7 @@ export class TerminalProfileQuickpick {
 	private _createProfileQuickPickItem(profile: ITerminalProfile): IProfileQuickPickItem {
 		const buttons: IQuickInputButton[] = [{
 			iconClass: ThemeIcon.asClassName(configureTerminalProfileIcon),
-			tooltip: nls.localize('createQuickLaunchProfile', "Configure Terminal Profile")
+			tooltip: branding.isAnagu ? nls.localize('anagu.createQuickLaunchProfile', "Configurar Perfil do Terminal") : nls.localize('createQuickLaunchProfile', "Configure Terminal Profile")
 		}];
 		const icon = (profile.icon && ThemeIcon.isThemeIcon(profile.icon)) ? profile.icon : Codicon.terminal;
 		const label = `$(${icon.id}) ${profile.profileName}`;

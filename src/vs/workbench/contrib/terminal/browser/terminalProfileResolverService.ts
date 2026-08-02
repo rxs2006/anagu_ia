@@ -23,6 +23,7 @@ import { deepClone } from '../../../../base/common/objects.js';
 import { ITerminalInstanceService } from './terminal.js';
 import { Disposable } from '../../../../base/common/lifecycle.js';
 import { isString, type SingleOrMany } from '../../../../base/common/types.js';
+import { branding } from '../../../../anagu/common/branding.js';
 
 export interface IProfileContextProvider {
 	getDefaultSystemShell(remoteAuthority: string | undefined, os: OperatingSystem): Promise<string>;
@@ -351,7 +352,7 @@ export abstract class BaseTerminalProfileResolverService extends Disposable impl
 		try {
 			value = await this._configurationResolverService.resolveWithEnvironment(env, lastActiveWorkspace, value);
 		} catch (e) {
-			this._logService.error(`Could not resolve shell`, e);
+			this._logService.error(branding.isAnagu ? 'Não foi possível resolver o shell' : 'Could not resolve shell', e);
 		}
 		return value;
 	}
