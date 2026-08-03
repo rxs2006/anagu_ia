@@ -30,6 +30,7 @@ import { ChatRequestTextPart } from '../../../common/requestParser/chatParserTyp
 import { ToolDataSource } from '../../../common/tools/languageModelToolsService.js';
 import { ChatEditorOptions } from '../../../browser/widget/chatOptions.js';
 import { MockChatService } from '../../common/chatService/mockChatService.js';
+import { branding } from '../../../../../../anagu/common/branding.js';
 
 suite('ChatListRenderer', () => {
 	const store = ensureNoDisposablesAreLeakedInTestSuite();
@@ -81,7 +82,11 @@ suite('ChatListRenderer', () => {
 					formatCompletedResponseDisclosureLabel(1, 83_000),
 					formatCompletedResponseDisclosureLabel(6, 83_000),
 					formatCompletedResponseDisclosureLabel(6, undefined),
-				], [
+				], branding.isAnagu ? [
+					'Concluiu 1 etapa em 1m 23s',
+					'Concluiu 6 etapas em 1m 23s',
+					'Concluiu 6 etapas',
+				] : [
 					'Completed 1 step in 1m 23s',
 					'Completed 6 steps in 1m 23s',
 					'Completed 6 steps',
