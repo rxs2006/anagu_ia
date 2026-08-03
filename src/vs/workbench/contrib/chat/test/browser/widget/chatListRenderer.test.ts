@@ -82,13 +82,19 @@ suite('ChatListRenderer', () => {
 					formatCompletedResponseDisclosureLabel(1, 83_000),
 					formatCompletedResponseDisclosureLabel(6, 83_000),
 					formatCompletedResponseDisclosureLabel(6, undefined),
+					formatCompletedResponseDisclosureLabel(1, 83_000, true),
+					formatCompletedResponseDisclosureLabel(6, undefined, true),
 				], branding.isAnagu ? [
 					'Concluiu 1 etapa em 1m 23s',
 					'Concluiu 6 etapas em 1m 23s',
 					'Concluiu 6 etapas',
+					'Falhou após 1 etapa em 1m 23s',
+					'Falhou após 6 etapas',
 				] : [
 					'Completed 1 step in 1m 23s',
 					'Completed 6 steps in 1m 23s',
+					'Completed 6 steps',
+					'Completed 1 step in 1m 23s',
 					'Completed 6 steps',
 				]);
 			});

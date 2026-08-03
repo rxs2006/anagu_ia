@@ -10,6 +10,11 @@ const MAX_TRANSIENT_MODEL_RETRIES = 2;
 const MAX_MODEL_TIMEOUT_RETRIES = 1;
 const MODEL_STAGE_TIMEOUT_MS = 75_000;
 const MODEL_STAGE_DETAIL_DELAY_MS = 25_000;
+const FILE_GENERATION_TIMEOUT_MS = 75_000;
+const FILE_GENERATION_MAX_ATTEMPTS = 2;
+const FILE_GENERATION_SYSTEM_CONTEXT_CHARS = 3_000;
+const FILE_GENERATION_PROJECT_CONTEXT_CHARS = 6_000;
+const FILE_GENERATION_EXISTING_CONTENT_CHARS = 12_000;
 const INSPECTION_TOOL_NAMES = new Set(['anagu_listar_arquivos', 'anagu_ler_arquivo', 'anagu_buscar_texto']);
 const SPRING_BOOT_PROJECT_TOOL_NAME = 'anagu_configurar_spring_boot';
 const PLAN_TOOL_NAME = 'anagu_planejar_tarefa';
@@ -395,6 +400,9 @@ async function generateAndWriteProjectFile(
 			throw new Error('o arquivo existente excede 1 MB e não pode ser reescrito com segurança');
 		}
 		existingContent = new TextDecoder().decode(await vscode.workspace.fs.readFile(uri));
+		if (existingContent.length > FILE_GENERATION_EXISTING_CONTENT_CHARS) {
+			throw new Error('o arquivo existente é grande demais para uma regravação completa segura; solicite uma edição localizada nesse arquivo');
+		}
 	} catch (error) {
 		if (error instanceof Error && !/FileNotFound|ENOENT|não é possível localizar/i.test(error.message)) {
 			throw error;
@@ -411,38 +419,59 @@ async function generateAndWriteProjectFile(
 		'Retorne somente o conteúdo completo e final desse arquivo, sem explicações, sem marcadores de início/fim e sem chamar ferramentas.',
 		'Não deixe o conteúdo vazio. Respeite o formato indicado pela extensão do arquivo e escreva em Português do Brasil quando for documentação.',
 	].join('\n\n');
-	const generationSource = new vscode.CancellationTokenSource();
-	const cancellation = token.onCancellationRequested(() => generationSource.cancel());
-	const timeout = setTimeout(() => generationSource.cancel(), 120_000);
 	let generated = '';
-	let lastReportedLines = 0;
-	try {
-		const response = await model.sendRequest([
-			...contextMessages,
-			vscode.LanguageModelChatMessage.User(focusedPrompt),
-		], {
-			justification: `Gerar o conteúdo de ${path} no projeto aberto.`,
-			modelOptions: { anaguPurpose: 'file-generation' },
-			tools: [],
-		}, generationSource.token);
-		for await (const part of response.stream) {
-			if (!(part instanceof vscode.LanguageModelTextPart)) {
-				continue;
+	for (let attempt = 0; attempt < FILE_GENERATION_MAX_ATTEMPTS; attempt++) {
+		const generationSource = new vscode.CancellationTokenSource();
+		let timedOut = false;
+		let interrupted = false;
+		const cancellation = token.onCancellationRequested(() => generationSource.cancel());
+		const timeout = setTimeout(() => {
+			timedOut = true;
+			generationSource.cancel();
+		}, FILE_GENERATION_TIMEOUT_MS);
+		let lastReportedLines = 0;
+		generated = '';
+		try {
+			const response = await model.sendRequest(buildFileGenerationMessages(contextMessages, focusedPrompt, attempt === 0), {
+				justification: `Gerar o conteúdo de ${path} no projeto aberto.`,
+				modelOptions: { anaguPurpose: 'file-generation' },
+				tools: [],
+			}, generationSource.token);
+			for await (const part of response.stream) {
+				if (!(part instanceof vscode.LanguageModelTextPart)) {
+					continue;
+				}
+				generated += part.value;
+				const lines = generated.split(/\r?\n/).length;
+				if (lines >= lastReportedLines + 20) {
+					lastReportedLines = lines;
+					stream.progress(`${path}: ${lines} linhas geradas; preparando a gravação...`);
+				}
 			}
-			generated += part.value;
-			const lines = generated.split(/\r?\n/).length;
-			if (lines >= lastReportedLines + 20) {
-				lastReportedLines = lines;
-				stream.progress(`${path}: ${lines} linhas geradas; preparando a gravação...`);
+		} catch (error) {
+			if (token.isCancellationRequested) {
+				throw new vscode.CancellationError();
 			}
+			if (!timedOut && !isCancellationError(error)) {
+				throw error;
+			}
+			interrupted = true;
+		} finally {
+			clearTimeout(timeout);
+			cancellation.dispose();
+			generationSource.dispose();
 		}
-	} finally {
-		clearTimeout(timeout);
-		cancellation.dispose();
-		generationSource.dispose();
-	}
-	if (token.isCancellationRequested) {
-		throw new vscode.CancellationError();
+		if (token.isCancellationRequested) {
+			throw new vscode.CancellationError();
+		}
+		if (!timedOut && !interrupted && generated.trim()) {
+			break;
+		}
+		if (attempt + 1 < FILE_GENERATION_MAX_ATTEMPTS) {
+			stream.progress(`${path}: a primeira geração não concluiu; retomando com somente o contexto essencial...`);
+			continue;
+		}
+		throw new Error('a Engine local não concluiu o conteúdo após duas tentativas; nenhum arquivo foi gravado');
 	}
 	const content = normalizeGeneratedFileContent(generated);
 	if (!content.trim()) {
@@ -454,6 +483,43 @@ async function generateAndWriteProjectFile(
 		'anagu_gravar_arquivos',
 		{ arquivos: [{ caminho: path, conteudo: content }] },
 	), request, stream, token);
+}
+
+function buildFileGenerationMessages(
+	contextMessages: readonly vscode.LanguageModelChatMessage[],
+	focusedPrompt: string,
+	includeProjectContext: boolean,
+): vscode.LanguageModelChatMessage[] {
+	const systemText = contextMessages
+		.filter(message => message.name === 'anagu-system')
+		.map(extractMessageText)
+		.join('\n')
+		.slice(0, FILE_GENERATION_SYSTEM_CONTEXT_CHARS);
+	const messages = [vscode.LanguageModelChatMessage.User(systemText || buildSystemPrompt(), 'anagu-system')];
+	if (includeProjectContext) {
+		const projectContext = contextMessages
+			.map(extractMessageText)
+			.filter(text => /^(?:Inspeção automática do projeto aberto|Documentação oficial consultada|A documentação oficial não pôde ser consultada)/.test(text))
+			.join('\n\n')
+			.slice(0, FILE_GENERATION_PROJECT_CONTEXT_CHARS);
+		if (projectContext) {
+			messages.push(vscode.LanguageModelChatMessage.User(`Contexto essencial do projeto:\n${projectContext}`));
+		}
+	}
+	messages.push(vscode.LanguageModelChatMessage.User(focusedPrompt));
+	return messages;
+}
+
+function extractMessageText(message: vscode.LanguageModelChatMessage): string {
+	return message.content
+		.filter((part): part is vscode.LanguageModelTextPart => part instanceof vscode.LanguageModelTextPart)
+		.map(part => part.value)
+		.join('\n');
+}
+
+function isCancellationError(error: unknown): boolean {
+	return error instanceof vscode.CancellationError
+		|| (error instanceof Error && /^(?:Canceled|Cancelled)$/i.test(error.message));
 }
 
 function normalizeGeneratedFileContent(value: string): string {

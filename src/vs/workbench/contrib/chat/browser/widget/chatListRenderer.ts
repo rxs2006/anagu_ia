@@ -266,8 +266,18 @@ export function getFinalResponseStartIndex(content: ReadonlyArray<IChatRendererC
 	return index;
 }
 
-export function formatCompletedResponseDisclosureLabel(stepCount: number, elapsedMs: number | undefined): string {
+export function formatCompletedResponseDisclosureLabel(stepCount: number, elapsedMs: number | undefined, didFail = false): string {
 	const elapsed = formatChatResponseElapsedTime(elapsedMs);
+	if (branding.isAnagu && didFail) {
+		if (stepCount === 1) {
+			return elapsed
+				? localize('anagu.chat.responseFailedOneStepIn', "Falhou após 1 etapa em {0}", elapsed)
+				: localize('anagu.chat.responseFailedOneStep', "Falhou após 1 etapa");
+		}
+		return elapsed
+			? localize('anagu.chat.responseFailedStepsIn', "Falhou após {0} etapas em {1}", stepCount, elapsed)
+			: localize('anagu.chat.responseFailedSteps', "Falhou após {0} etapas", stepCount);
+	}
 	if (stepCount === 1) {
 		return elapsed
 			? branding.isAnagu
@@ -2342,7 +2352,7 @@ export class ChatListItemRenderer extends Disposable implements ITreeRenderer<Ch
 		const label = button.appendChild($('span.monaco-button-mdlabel'));
 		const chevron = button.appendChild($('span.chat-collapsible-hover-chevron', { 'aria-hidden': 'true' }));
 		chevron.classList.add(...ThemeIcon.asClassNameArray(Codicon.chevronRight));
-		label.textContent = formatCompletedResponseDisclosureLabel(stepCount, element.model.elapsedMs);
+		label.textContent = formatCompletedResponseDisclosureLabel(stepCount, element.model.elapsedMs, !!element.errorDetails && !element.isCanceled);
 
 		const activeElement = dom.getActiveElement();
 		const keepOpenForFocus = nodesToCollapse.some(node => node.contains(activeElement));
