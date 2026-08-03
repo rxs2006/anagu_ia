@@ -2,25 +2,18 @@ import { homedir } from 'os';
 import { join } from 'path';
 import * as vscode from 'vscode';
 
-export async function ensureAnaguWorkspace(prompt: string, preferredFolders: readonly string[] = [], restorePreferred = false): Promise<void> {
+export async function ensureAnaguWorkspace(prompt: string, preferredFolders: readonly string[] = []): Promise<void> {
 	const currentFolders = vscode.workspace.workspaceFolders ?? [];
-	if (currentFolders.length && !restorePreferred) {
+	if (currentFolders.length) {
 		return;
 	}
 
 	const preferred = preferredFolders.find(Boolean);
-	if (restorePreferred && preferred) {
-		const normalizedPreferred = vscode.Uri.file(preferred).toString();
-		if (currentFolders.length === 1 && currentFolders[0].uri.toString() === normalizedPreferred) {
-			return;
-		}
-	}
-
 	const projectPath = preferred ?? createProjectPath(prompt);
 	const projectUri = vscode.Uri.file(projectPath);
 	await vscode.workspace.fs.createDirectory(projectUri);
 
-	const updated = vscode.workspace.updateWorkspaceFolders(0, restorePreferred ? currentFolders.length : 0, {
+	const updated = vscode.workspace.updateWorkspaceFolders(0, 0, {
 		uri: projectUri,
 		name: projectUri.path.split('/').filter(Boolean).at(-1),
 	});

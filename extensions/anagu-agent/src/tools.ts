@@ -1,6 +1,7 @@
 import { spawn } from 'child_process';
 import { dirname, isAbsolute, relative, resolve, sep } from 'path';
 import * as vscode from 'vscode';
+import { DocumentationQuery, DocumentationService } from './documentation';
 
 const FILE_EXCLUDE = '**/{.git,node_modules,.build,out,dist,target,build}/**';
 const MAX_FILE_BYTES = 2 * 1024 * 1024;
@@ -39,13 +40,20 @@ interface RunCommandInput {
 	readonly tempoLimiteSegundos?: number;
 }
 
+interface ChangeDirectoryInput {
+	readonly caminho: string;
+}
+
 export function registerAnaguTools(context: vscode.ExtensionContext): void {
+	const documentationService = new DocumentationService(context);
 	context.subscriptions.push(
 		vscode.lm.registerTool<ListFilesInput>('anagu_listar_arquivos', new ListFilesTool()),
 		vscode.lm.registerTool<ReadFileInput>('anagu_ler_arquivo', new ReadFileTool()),
 		vscode.lm.registerTool<SearchTextInput>('anagu_buscar_texto', new SearchTextTool()),
 		vscode.lm.registerTool<WriteFilesInput>('anagu_gravar_arquivos', new WriteFilesTool()),
 		vscode.lm.registerTool<RunCommandInput>('anagu_executar_comando', new RunCommandTool()),
+		vscode.lm.registerTool<ChangeDirectoryInput>('anagu_alterar_diretorio', new ChangeDirectoryTool()),
+		vscode.lm.registerTool<DocumentationQuery>('anagu_consultar_documentacao', new DocumentationTool(documentationService)),
 	);
 }
 
@@ -179,12 +187,67 @@ class RunCommandTool implements vscode.LanguageModelTool<RunCommandInput> {
 	}
 }
 
+class ChangeDirectoryTool implements vscode.LanguageModelTool<ChangeDirectoryInput> {
+	prepareInvocation(options: vscode.LanguageModelToolInvocationPrepareOptions<ChangeDirectoryInput>): vscode.PreparedToolInvocation {
+		return {
+			invocationMessage: `Alterando o diretório de trabalho para ${options.input.caminho}...`,
+			confirmationMessages: {
+				title: 'Permitir o uso de outro diretório?',
+				message: new vscode.MarkdownString(`O Agente Anagu deseja trocar o projeto aberto e passar a trabalhar em:\n\n\`${options.input.caminho}\``),
+			},
+		};
+	}
+
+	async invoke(options: vscode.LanguageModelToolInvocationOptions<ChangeDirectoryInput>): Promise<vscode.LanguageModelToolResult> {
+		const requestedPath = options.input.caminho?.trim();
+		if (!requestedPath) {
+			throw new Error('Informe o diretório que deve ser usado.');
+		}
+
+		const currentWorkspace = vscode.workspace.workspaceFolders?.length ? getWorkingWorkspace() : undefined;
+		const targetPath = isAbsolute(requestedPath)
+			? resolve(requestedPath)
+			: resolve(currentWorkspace?.uri.fsPath ?? process.cwd(), requestedPath);
+		const targetUri = vscode.Uri.file(targetPath);
+		const stat = await vscode.workspace.fs.stat(targetUri);
+		if (stat.type !== vscode.FileType.Directory) {
+			throw new Error(`${targetPath} não é um diretório.`);
+		}
+
+		const folders = vscode.workspace.workspaceFolders ?? [];
+		if (folders.length === 1 && resolve(folders[0].uri.fsPath) === targetPath) {
+			return textResult(`O diretório de trabalho já é ${targetPath}.`);
+		}
+		const updated = vscode.workspace.updateWorkspaceFolders(0, folders.length, {
+			uri: targetUri,
+			name: targetUri.path.split('/').filter(Boolean).at(-1),
+		});
+		if (!updated) {
+			throw new Error(`Não foi possível abrir o diretório ${targetPath}.`);
+		}
+		return textResult(`Diretório de trabalho alterado para ${targetPath}.`);
+	}
+}
+
+class DocumentationTool implements vscode.LanguageModelTool<DocumentationQuery> {
+	constructor(private readonly documentationService: DocumentationService) { }
+
+	async invoke(options: vscode.LanguageModelToolInvocationOptions<DocumentationQuery>, token: vscode.CancellationToken): Promise<vscode.LanguageModelToolResult> {
+		return textResult(await this.documentationService.search(options.input, token));
+	}
+}
+
 function ensureWorkspace(): vscode.WorkspaceFolder {
-	const workspace = vscode.workspace.workspaceFolders?.[0];
+	const workspace = getWorkingWorkspace();
 	if (!workspace) {
 		throw new Error('Abra uma pasta de projeto antes de usar esta ferramenta.');
 	}
 	return workspace;
+}
+
+function getWorkingWorkspace(): vscode.WorkspaceFolder | undefined {
+	const activeUri = vscode.window.activeTextEditor?.document.uri;
+	return (activeUri ? vscode.workspace.getWorkspaceFolder(activeUri) : undefined) ?? vscode.workspace.workspaceFolders?.[0];
 }
 
 function resolveWorkspaceUri(path: string): vscode.Uri {
@@ -192,7 +255,7 @@ function resolveWorkspaceUri(path: string): vscode.Uri {
 	if (!folders?.length) {
 		throw new Error('Abra uma pasta de projeto antes de usar esta ferramenta.');
 	}
-	const candidate = isAbsolute(path) ? resolve(path) : resolve(folders[0].uri.fsPath, path);
+	const candidate = isAbsolute(path) ? resolve(path) : resolve(ensureWorkspace().uri.fsPath, path);
 	const owner = folders.find(folder => isWithin(folder.uri.fsPath, candidate));
 	if (!owner) {
 		throw new Error(`O caminho ${path} está fora das pastas abertas no editor.`);

@@ -148,9 +148,16 @@ async function handleChat(request, response) {
 	const model = body.model || defaultModel;
 	const messageCharacters = body.messages.reduce((total, message) => total + String(message.content || '').length, 0);
 	process.stdout.write(`[Engine Anagu] Chat: ${body.messages.length} mensagens, ${messageCharacters} caracteres, ${body.tools?.length || 0} ferramentas, modelo ${model}.\n`);
+	const ollamaMessages = body.messages.map(toOllamaMessage);
+	if (body.toolMode === 'required' && Array.isArray(body.tools) && body.tools.length > 0) {
+		const lastUserMessage = [...ollamaMessages].reverse().find(message => message.role === 'user');
+		if (lastUserMessage) {
+			lastUserMessage.content += '\n\nINSTRUÇÃO OBRIGATÓRIA: execute a tarefa usando uma das ferramentas disponíveis nesta resposta. Não responda apenas com explicações e não finalize sem uma chamada de ferramenta.';
+		}
+	}
 	const ollamaRequest = {
 		model,
-		messages: body.messages.map(toOllamaMessage),
+		messages: ollamaMessages,
 		stream: true,
 		think: thinkingEnabled,
 		keep_alive: '30m',

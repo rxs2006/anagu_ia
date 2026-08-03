@@ -172,6 +172,38 @@
 						"tempoLimiteSegundos": { "type": "number", "description": "Tempo limite entre 1 e 600 segundos." }
 					}
 				}
+			},
+			{
+				"name": "anagu_alterar_diretorio",
+				"toolReferenceName": "alterarDiretorio",
+				"displayName": "Alterar diretório de trabalho",
+				"modelDescription": "Troca a pasta de projeto usada pelo agente. Use somente quando o usuário pedir para trabalhar em outro diretório. Exige confirmação, exceto no modo automático.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(folder-opened)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["caminho"],
+					"properties": {
+						"caminho": { "type": "string", "description": "Caminho absoluto do novo diretório de trabalho." }
+					}
+				}
+			},
+			{
+				"name": "anagu_consultar_documentacao",
+				"toolReferenceName": "consultarDocumentacao",
+				"displayName": "Consultar documentação oficial",
+				"modelDescription": "Consulta documentação oficial atualizada de Java, Maven, Gradle, Spring Boot, Spring Security, Spring Data, React, TypeScript, Vite e Next.js. Detecta tecnologias do projeto, seleciona fontes relevantes e usa cache local.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(book)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["consulta"],
+					"properties": {
+						"consulta": { "type": "string", "description": "Dúvida técnica específica que deve ser pesquisada." },
+						"tecnologia": { "type": "string", "description": "Tecnologia principal, por exemplo Spring Boot ou React." },
+						"versao": { "type": "string", "description": "Versão detectada ou solicitada, quando conhecida." }
+					}
+				}
 			}
 		],
 		"commands": [
