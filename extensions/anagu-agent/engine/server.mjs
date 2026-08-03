@@ -6,6 +6,7 @@ const host = process.env.ANAGU_HOST || '127.0.0.1';
 const port = parseInteger(process.env.ANAGU_PORT, 8765);
 const backendEndpoint = (process.env.ANAGU_OLLAMA_URL || 'http://127.0.0.1:11434').replace(/\/+$/, '');
 const defaultModel = process.env.ANAGU_MODEL || 'qwen3:8b';
+const focusedModel = process.env.ANAGU_ACTION_MODEL || process.env.ANAGU_PLANNING_MODEL || 'qwen2.5:3b-instruct';
 const thinkingEnabled = process.env.ANAGU_THINKING === 'true';
 const apiToken = process.env.ANAGU_API_TOKEN || '';
 const maxBodyBytes = parseInteger(process.env.ANAGU_MAX_BODY_BYTES, 4 * 1024 * 1024);
@@ -145,7 +146,13 @@ async function handleChat(request, response) {
 
 	const body = await readJsonBody(request);
 	validateChatRequest(body);
-	const model = body.model || defaultModel;
+	const requestedModel = body.model || defaultModel;
+	const requiredToolNames = body.toolMode === 'required' && Array.isArray(body.tools)
+		? body.tools.map(tool => String(tool?.function?.name || tool?.name || ''))
+		: [];
+	const isPlanningRequest = requiredToolNames.length === 1 && requiredToolNames[0] === 'anagu_planejar_tarefa';
+	const isFileGenerationRequest = body.purpose === 'file-generation';
+	let model = isPlanningRequest || isFileGenerationRequest ? focusedModel : requestedModel;
 	const messageCharacters = body.messages.reduce((total, message) => total + String(message.content || '').length, 0);
 	process.stdout.write(`[Engine Anagu] Chat: ${body.messages.length} mensagens, ${messageCharacters} caracteres, ${body.tools?.length || 0} ferramentas, modelo ${model}.\n`);
 	const ollamaMessages = body.messages.map(toOllamaMessage);
@@ -163,19 +170,51 @@ async function handleChat(request, response) {
 		keep_alive: '30m',
 		tools: Array.isArray(body.tools) && body.tools.length > 0 ? body.tools.map(toOllamaTool) : undefined,
 		options: {
-			num_ctx: parseInteger(process.env.ANAGU_CONTEXT_WINDOW, 16384),
+			num_ctx: body.toolMode === 'required' || isFileGenerationRequest
+				? parseInteger(process.env.ANAGU_ACTION_CONTEXT_WINDOW, 8192)
+				: parseInteger(process.env.ANAGU_CONTEXT_WINDOW, 16384),
+			num_predict: isFileGenerationRequest
+				? parseInteger(process.env.ANAGU_FILE_MAX_TOKENS, 3072)
+				: body.toolMode === 'required'
+				? isPlanningRequest
+					? parseInteger(process.env.ANAGU_PLAN_MAX_TOKENS, 512)
+					: parseInteger(process.env.ANAGU_ACTION_MAX_TOKENS, 3072)
+				: parseInteger(process.env.ANAGU_RESPONSE_MAX_TOKENS, 1024),
 			temperature: Number(process.env.ANAGU_TEMPERATURE || 0.2),
 		},
 	};
 
 	const abortController = new AbortController();
-	request.on('close', () => abortController.abort());
-	const backendResponse = await fetch(`${backendEndpoint}/api/chat`, {
-		method: 'POST',
-		headers: { 'content-type': 'application/json' },
-		body: JSON.stringify(ollamaRequest),
-		signal: abortController.signal,
+	request.on('aborted', () => abortController.abort());
+	response.on('close', () => {
+		if (!response.writableEnded) {
+			abortController.abort();
+		}
 	});
+	let backendResponse;
+	try {
+		backendResponse = await fetch(`${backendEndpoint}/api/chat`, {
+			method: 'POST',
+			headers: { 'content-type': 'application/json' },
+			body: JSON.stringify(ollamaRequest),
+			signal: abortController.signal,
+		});
+		if (!backendResponse.ok && model !== requestedModel && backendResponse.status === 404) {
+			await backendResponse.arrayBuffer();
+			model = requestedModel;
+			ollamaRequest.model = model;
+			process.stdout.write(`[Engine Anagu] Modelo de ações indisponível; usando ${model}.\n`);
+			backendResponse = await fetch(`${backendEndpoint}/api/chat`, {
+				method: 'POST',
+				headers: { 'content-type': 'application/json' },
+				body: JSON.stringify(ollamaRequest),
+				signal: abortController.signal,
+			});
+		}
+	} catch (error) {
+		const detail = error instanceof Error ? error.message : String(error);
+		throw new Error(`A Engine Anagu perdeu a conexão com o modelo local: ${detail}`);
+	}
 	if (!backendResponse.ok) {
 		const detail = await safeResponseText(backendResponse);
 		writeJson(response, 502, { error: formatBackendError(backendResponse.status, detail, model) });
@@ -266,11 +305,18 @@ function processOllamaChunk(response, line, toolCallCounter) {
 		if (!name) {
 			continue;
 		}
+		const argumentsValue = isObject(toolCall.function?.arguments) ? toolCall.function.arguments : {};
+		const filePaths = Array.isArray(argumentsValue.arquivos)
+			? argumentsValue.arquivos
+				.map(file => isObject(file) && typeof file.caminho === 'string' ? file.caminho : '')
+				.filter(Boolean)
+			: [];
+		process.stdout.write(`[Engine Anagu] Ferramenta solicitada: ${name}${filePaths.length > 0 ? `; arquivos: ${filePaths.join(', ')}` : ''}.\n`);
 		writeEvent(response, {
 			type: 'tool_call',
 			id: `anagu_tool_${Date.now()}_${toolCallCounter++}`,
 			name: String(name),
-			arguments: isObject(toolCall.function?.arguments) ? toolCall.function.arguments : {},
+			arguments: argumentsValue,
 		});
 	}
 	if (chunk.done) {

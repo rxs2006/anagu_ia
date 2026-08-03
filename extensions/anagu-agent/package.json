@@ -28,6 +28,16 @@
 		"watch": "gulp watch-extension:anagu-agent"
 	},
 	"contributes": {
+		"configuration": {
+			"title": "Anagu IA",
+			"properties": {
+				"anagu.engine.actionModel": {
+					"type": "string",
+					"default": "qwen2.5:3b-instruct",
+					"description": "Modelo local rápido usado para planejar e executar chamadas de ferramentas. Se não estiver instalado, a Engine usa o modelo principal."
+				}
+			}
+		},
 		"chatParticipants": [
 			{
 				"id": "anagu.agent",
@@ -133,7 +143,7 @@
 				"name": "anagu_gravar_arquivos",
 				"toolReferenceName": "gravarArquivos",
 				"displayName": "Criar ou alterar arquivos",
-				"modelDescription": "Cria ou substitui um ou vários arquivos no disco. Use para implementar projetos e alterações completas.",
+				"modelDescription": "Cria ou substitui exatamente um arquivo no disco por chamada. Use repetidamente para que cada arquivo apareça no progresso do usuário.",
 				"canBeReferencedInPrompt": true,
 				"icon": "$(edit)",
 				"inputSchema": {
@@ -143,13 +153,64 @@
 						"arquivos": {
 							"type": "array",
 							"minItems": 1,
-							"maxItems": 100,
+							"maxItems": 1,
 							"items": {
 								"type": "object",
 								"required": ["caminho", "conteudo"],
 								"properties": {
 									"caminho": { "type": "string", "description": "Caminho relativo ao projeto." },
 									"conteudo": { "type": "string", "description": "Conteúdo completo do arquivo." }
+								}
+							}
+						}
+					}
+				}
+			},
+			{
+				"name": "anagu_planejar_tarefa",
+				"toolReferenceName": "planejarTarefa",
+				"displayName": "Planejar alterações",
+				"modelDescription": "Cria um plano curto antes de uma tarefa com alterações. Liste todos os arquivos que serão criados ou editados, sem incluir conteúdo de código.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(list-ordered)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["resumo"],
+					"properties": {
+						"resumo": { "type": "string", "description": "Resumo curto da implementação." },
+						"arquivos": {
+							"type": "array",
+							"maxItems": 30,
+							"items": { "type": "string" },
+							"description": "Caminhos relativos de todos os arquivos que serão criados ou editados."
+						},
+						"validacao": { "type": "string", "description": "Comando ou verificação final planejada." }
+					}
+				}
+			},
+			{
+				"name": "anagu_editar_arquivo",
+				"toolReferenceName": "editarArquivo",
+				"displayName": "Editar arquivo",
+				"modelDescription": "Edita pontualmente um arquivo existente substituindo trechos exatos. Use após ler o arquivo e prefira esta ferramenta a reenviar todo o conteúdo.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(diff-modified)",
+				"inputSchema": {
+					"type": "object",
+					"required": ["caminho", "substituicoes"],
+					"properties": {
+						"caminho": { "type": "string", "description": "Caminho relativo do arquivo existente." },
+						"substituicoes": {
+							"type": "array",
+							"minItems": 1,
+							"maxItems": 20,
+							"items": {
+								"type": "object",
+								"required": ["textoAntigo", "textoNovo"],
+								"properties": {
+									"textoAntigo": { "type": "string", "description": "Trecho exato atualmente presente." },
+									"textoNovo": { "type": "string", "description": "Novo trecho que substituirá o anterior." },
+									"todas": { "type": "boolean", "description": "Substitui todas as ocorrências quando verdadeiro." }
 								}
 							}
 						}
@@ -185,6 +246,29 @@
 					"required": ["caminho"],
 					"properties": {
 						"caminho": { "type": "string", "description": "Caminho absoluto do novo diretório de trabalho." }
+					}
+				}
+			},
+			{
+				"name": "anagu_configurar_spring_boot",
+				"toolReferenceName": "configurarSpringBoot",
+				"displayName": "Configurar projeto Spring Boot",
+				"modelDescription": "Configura a pasta aberta como um projeto Maven com Spring Boot sem trocar o diretório de trabalho. Gera o POM oficial, a aplicação principal, recursos e teste básico, preservando arquivos existentes.",
+				"canBeReferencedInPrompt": true,
+				"icon": "$(package)",
+				"inputSchema": {
+					"type": "object",
+					"properties": {
+						"groupId": { "type": "string", "description": "Group ID Maven, por exemplo com.anagu." },
+						"artifactId": { "type": "string", "description": "Artifact ID Maven do projeto." },
+						"packageName": { "type": "string", "description": "Pacote Java da aplicação." },
+						"mainClassName": { "type": "string", "description": "Nome da classe principal Spring Boot." },
+						"javaVersion": { "type": "string", "description": "Versão do Java, como 17 ou 21." },
+						"dependencies": {
+							"type": "array",
+							"items": { "type": "string", "enum": ["web", "data-jpa", "validation", "security"] },
+							"description": "Dependências iniciais do projeto."
+						}
 					}
 				}
 			},

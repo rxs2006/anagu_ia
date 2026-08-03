@@ -24,6 +24,7 @@ export interface EngineTool {
 export interface EngineChatRequest {
 	readonly protocolVersion: number;
 	readonly model: string;
+	readonly purpose?: 'default' | 'planning' | 'file-generation';
 	readonly messages: readonly EngineMessage[];
 	readonly tools?: readonly EngineTool[];
 	readonly toolMode?: 'auto' | 'required';

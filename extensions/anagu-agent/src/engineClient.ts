@@ -6,6 +6,7 @@ import { ANAGU_ENGINE_PROTOCOL_VERSION, EngineChatEvent, EngineChatRequest, Engi
 const CONFIGURATION_SECTION = 'anagu.engine';
 const DEFAULT_LOCAL_ENDPOINT = 'http://127.0.0.1:8765';
 const DEFAULT_MODEL = 'qwen3:8b';
+const DEFAULT_ACTION_MODEL = 'qwen2.5:3b-instruct';
 
 export class EngineClient implements vscode.Disposable {
 	private localProcess: ChildProcessWithoutNullStreams | undefined;
@@ -31,6 +32,10 @@ export class EngineClient implements vscode.Disposable {
 
 	get thinking(): boolean {
 		return vscode.workspace.getConfiguration(CONFIGURATION_SECTION).get<boolean>('thinking', false);
+	}
+
+	get actionModel(): string {
+		return vscode.workspace.getConfiguration(CONFIGURATION_SECTION).get<string>('actionModel', DEFAULT_ACTION_MODEL).trim() || DEFAULT_ACTION_MODEL;
 	}
 
 	get endpoint(): string {
@@ -168,6 +173,7 @@ export class EngineClient implements vscode.Disposable {
 				ANAGU_HOST: endpoint.hostname === 'localhost' ? '127.0.0.1' : endpoint.hostname,
 				ANAGU_PORT: endpoint.port || '8765',
 				ANAGU_MODEL: this.model,
+				ANAGU_ACTION_MODEL: this.actionModel,
 				ANAGU_THINKING: String(this.thinking),
 			},
 			windowsHide: true,

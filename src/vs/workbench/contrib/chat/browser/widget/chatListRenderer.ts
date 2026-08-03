@@ -29,6 +29,7 @@ import { clamp } from '../../../../../base/common/numbers.js';
 import { ThemeIcon } from '../../../../../base/common/themables.js';
 import { URI } from '../../../../../base/common/uri.js';
 import { localize } from '../../../../../nls.js';
+import { branding } from '../../../../../anagu/common/branding.js';
 import { MenuEntryActionViewItem, createActionViewItem } from '../../../../../platform/actions/browser/menuEntryActionViewItem.js';
 import { MenuWorkbenchToolBar } from '../../../../../platform/actions/browser/toolbar.js';
 import { MenuId, MenuItemAction } from '../../../../../platform/actions/common/actions.js';
@@ -269,12 +270,20 @@ export function formatCompletedResponseDisclosureLabel(stepCount: number, elapse
 	const elapsed = formatChatResponseElapsedTime(elapsedMs);
 	if (stepCount === 1) {
 		return elapsed
-			? localize('chat.responseCompletedOneStepIn', "Completed 1 step in {0}", elapsed)
-			: localize('chat.responseCompletedOneStep', "Completed 1 step");
+			? branding.isAnagu
+				? localize('anagu.chat.responseCompletedOneStepIn', "Concluiu 1 etapa em {0}", elapsed)
+				: localize('chat.responseCompletedOneStepIn', "Completed 1 step in {0}", elapsed)
+			: branding.isAnagu
+				? localize('anagu.chat.responseCompletedOneStep', "Concluiu 1 etapa")
+				: localize('chat.responseCompletedOneStep', "Completed 1 step");
 	}
 	return elapsed
-		? localize('chat.responseCompletedStepsIn', "Completed {0} steps in {1}", stepCount, elapsed)
-		: localize('chat.responseCompletedSteps', "Completed {0} steps", stepCount);
+		? branding.isAnagu
+			? localize('anagu.chat.responseCompletedStepsIn', "Concluiu {0} etapas em {1}", stepCount, elapsed)
+			: localize('chat.responseCompletedStepsIn', "Completed {0} steps in {1}", stepCount, elapsed)
+		: branding.isAnagu
+			? localize('anagu.chat.responseCompletedSteps', "Concluiu {0} etapas", stepCount)
+			: localize('chat.responseCompletedSteps', "Completed {0} steps", stepCount);
 }
 
 export function getVisibleCompletedResponseItemCount(nodes: ReadonlyArray<Node>): number {

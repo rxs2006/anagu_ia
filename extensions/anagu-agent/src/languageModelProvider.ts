@@ -27,6 +27,7 @@ export class AnaguLanguageModelProvider implements vscode.LanguageModelChatProvi
 		const request: EngineChatRequest = {
 			protocolVersion: ANAGU_ENGINE_PROTOCOL_VERSION,
 			model: model.id,
+			purpose: options.modelOptions?.anaguPurpose === 'file-generation' ? 'file-generation' : 'default',
 			messages: convertMessages(messages),
 			tools: options.tools?.map(tool => ({
 				name: tool.name,
